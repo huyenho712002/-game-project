@@ -11,6 +11,7 @@ tags: [game, yeu-cau]
 > Ví dụ: `- [ ] Kỹ năng Băng tiễn: hồi chiêu 1.5 giây, làm chậm lâu hơn`
 
 ## Việc cần làm
-- [ ] 
+- [ ]  tôi muốn nhân vật bấm K là ra chiêu bắn từ xa, sửa lại hồi 2 giây, 
+- [ ] code thêm giao diện vào game
 
 ## Đã xong
