@@ -4,7 +4,7 @@ trang_thai: Xong
 giai_doan: 5
 he_thong: "Công cụ"
 nhanh: "tinh-nang/thong-so-obsidian"
-commit: ""
+commit: "c2234a8"
 ---
 # Thông số trong Obsidian
 
