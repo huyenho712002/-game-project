@@ -21,7 +21,7 @@ func _ready() -> void:
 	global_position = _blast_position()
 	_color = Elements.color(StringName(context.skill.element))
 	var circle := CircleShape2D.new()
-	circle.radius = maxf(4.0, context.skill.radius)
+	circle.radius = maxf(4.0, context.skill.radius * context.size)
 	_shape.shape = circle
 	configure_hitbox(_hitbox)
 	_hitbox.active = false
@@ -68,7 +68,7 @@ func _on_hit_landed(hurtbox: HurtboxComponent) -> void:
 
 
 func _draw() -> void:
-	var r := maxf(4.0, context.skill.radius)
+	var r := maxf(4.0, context.skill.radius * context.size)
 	if not _exploded:
 		var t := clampf(_time / maxf(0.01, context.skill.telegraph_time), 0.0, 1.0)
 		draw_circle(Vector2.ZERO, r, Color(_color, 0.12))

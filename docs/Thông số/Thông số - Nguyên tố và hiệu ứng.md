@@ -82,6 +82,32 @@ tags: [thong-so, tu-dong]
 | Sát thương mỗi nhịp | 3 |  | `damage_per_tick` |
 | Làm choáng | không | có/không | `stuns` |
 
+### Thần võ · `divine_form`
+
+%% res://data/status/divine_form.tres %%
+| Thông số | Giá trị | Giải thích | Mã |
+|---|---:|---|---|
+| Tên hiển thị | Thần võ |  | `display_name` |
+| Thời gian | 10 | giây | `duration` |
+| Nhịp gây sát thương | 0 | giây (0 = không gây) | `tick_interval` |
+| Sát thương mỗi nhịp | 0 |  | `damage_per_tick` |
+| Làm choáng | không | có/không | `stuns` |
+| Chỉ số #1 | attack_power | Sức tấn công · chọn: max_hp, move_speed, attack_power, armor, attack_speed, pickup_radius, skill_haste, crit_chance, crit_damage, skill_size | `modifiers/0/stat` |
+| #1 cộng thẳng | 0 | +5 = cộng 5 điểm | `modifiers/0/flat` |
+| #1 cộng % | 0.5 | 0.2 = +20%, -0.4 = -40% | `modifiers/0/percent` |
+| Chỉ số #2 | attack_speed | Tốc đánh · chọn: max_hp, move_speed, attack_power, armor, attack_speed, pickup_radius, skill_haste, crit_chance, crit_damage, skill_size | `modifiers/1/stat` |
+| #2 cộng thẳng | 0 | +5 = cộng 5 điểm | `modifiers/1/flat` |
+| #2 cộng % | 0.4 | 0.2 = +20%, -0.4 = -40% | `modifiers/1/percent` |
+| Chỉ số #3 | crit_chance | Tỉ lệ chí mạng · chọn: max_hp, move_speed, attack_power, armor, attack_speed, pickup_radius, skill_haste, crit_chance, crit_damage, skill_size | `modifiers/2/stat` |
+| #3 cộng thẳng | 0.2 | +5 = cộng 5 điểm | `modifiers/2/flat` |
+| #3 cộng % | 0 | 0.2 = +20%, -0.4 = -40% | `modifiers/2/percent` |
+| Chỉ số #4 | move_speed | Tốc độ chạy · chọn: max_hp, move_speed, attack_power, armor, attack_speed, pickup_radius, skill_haste, crit_chance, crit_damage, skill_size | `modifiers/3/stat` |
+| #4 cộng thẳng | 0 | +5 = cộng 5 điểm | `modifiers/3/flat` |
+| #4 cộng % | 0.2 | 0.2 = +20%, -0.4 = -40% | `modifiers/3/percent` |
+| Chỉ số #5 | skill_size | Cỡ kỹ năng · chọn: max_hp, move_speed, attack_power, armor, attack_speed, pickup_radius, skill_haste, crit_chance, crit_damage, skill_size | `modifiers/4/stat` |
+| #5 cộng thẳng | 0.4 | +5 = cộng 5 điểm | `modifiers/4/flat` |
+| #5 cộng % | 0 | 0.2 = +20%, -0.4 = -40% | `modifiers/4/percent` |
+
 ### Đóng băng · `freeze`
 
 %% res://data/status/freeze.tres %%
@@ -114,7 +140,7 @@ tags: [thong-so, tu-dong]
 | Nhịp gây sát thương | 0 | giây (0 = không gây) | `tick_interval` |
 | Sát thương mỗi nhịp | 0 |  | `damage_per_tick` |
 | Làm choáng | không | có/không | `stuns` |
-| Chỉ số #1 | armor | Giáp · chọn: max_hp, move_speed, attack_power, armor, attack_speed, pickup_radius, skill_haste, crit_chance, crit_damage | `modifiers/0/stat` |
+| Chỉ số #1 | armor | Giáp · chọn: max_hp, move_speed, attack_power, armor, attack_speed, pickup_radius, skill_haste, crit_chance, crit_damage, skill_size | `modifiers/0/stat` |
 | #1 cộng thẳng | -2 | +5 = cộng 5 điểm | `modifiers/0/flat` |
 | #1 cộng % | 0 | 0.2 = +20%, -0.4 = -40% | `modifiers/0/percent` |
 
@@ -128,7 +154,7 @@ tags: [thong-so, tu-dong]
 | Nhịp gây sát thương | 0 | giây (0 = không gây) | `tick_interval` |
 | Sát thương mỗi nhịp | 0 |  | `damage_per_tick` |
 | Làm choáng | không | có/không | `stuns` |
-| Chỉ số #1 | move_speed | Tốc độ chạy · chọn: max_hp, move_speed, attack_power, armor, attack_speed, pickup_radius, skill_haste, crit_chance, crit_damage | `modifiers/0/stat` |
+| Chỉ số #1 | move_speed | Tốc độ chạy · chọn: max_hp, move_speed, attack_power, armor, attack_speed, pickup_radius, skill_haste, crit_chance, crit_damage, skill_size | `modifiers/0/stat` |
 | #1 cộng thẳng | 0 | +5 = cộng 5 điểm | `modifiers/0/flat` |
 | #1 cộng % | -0.45 | 0.2 = +20%, -0.4 = -40% | `modifiers/0/percent` |
 

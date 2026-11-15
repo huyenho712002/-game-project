@@ -37,11 +37,16 @@ func make_damage_info(direction: Vector2) -> DamageInfo:
 	return info
 
 
+## Độ to cuối cùng = effect_scale của kỹ năng × size của context (chỉ số skill_size + nâng cấp).
+func size_factor() -> float:
+	return context.skill.effect_scale * context.size
+
+
 ## Ảnh thay thế + tỉ lệ từ SkillData (nếu có) cho sprite của effect.
 func apply_texture(sprite: Sprite2D) -> void:
 	if context.skill.effect_texture:
 		sprite.texture = context.skill.effect_texture
-	sprite.scale *= context.skill.effect_scale
+	sprite.scale *= size_factor()
 
 
 ## Giai đoạn 3: va chạm.

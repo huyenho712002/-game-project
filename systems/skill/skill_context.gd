@@ -15,6 +15,10 @@ var attack_power := 0.0
 ## Chí mạng của người thi triển lúc ra chiêu.
 var crit_chance := 0.0
 var crit_damage := 1.5
+## Hệ số kích thước (chỉ số skill_size + nâng cấp kỹ năng). 1 = gốc.
+var size := 1.0
+## Hệ số tầm bay / tầm lướt (nâng cấp kỹ năng). 1 = gốc.
+var reach := 1.0
 ## Sát thương thô đã tính từ chỉ số người dùng.
 var damage := 0.0
 var target_team: PhysicsLayers.Team = PhysicsLayers.Team.ENEMY
@@ -31,6 +35,7 @@ func derive(next_skill: SkillData, at: Vector2) -> SkillContext:
 	ctx.attack_power = attack_power
 	ctx.crit_chance = crit_chance
 	ctx.crit_damage = crit_damage
+	ctx.size = size
 	ctx.damage = next_skill.base_damage + attack_power * next_skill.power_ratio
 	ctx.target_team = target_team
 	return ctx

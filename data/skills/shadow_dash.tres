@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://systems/skill/skill_data.gd" id="1"]
+[ext_resource type="PackedScene" path="res://systems/skill/effects/dash_strike.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://systems/vfx/particles/slash_cut.tscn" id="3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/icons/shadow_dash.png" id="icon"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/dash.wav" id="sound"]
+
+[resource]
+script = ExtResource("1")
+id = &"shadow_dash"
+display_name = "Thiểm ảnh trảm"
+description = "Lướt vụt qua kẻ địch, để lại đường cắt. Một nhịp sau đường cắt loé sáng, gây sát thương lớn."
+icon = ExtResource("icon")
+cast_sound = ExtResource("sound")
+effect_scene = ExtResource("2")
+cooldown = 8.0
+base_damage = 30.0
+power_ratio = 2.4
+knockback = 60.0
+speed = 950.0
+max_distance = 150.0
+lifetime = 0.1
+radius = 14.0
+telegraph_time = 0.22
+impact_vfx = ExtResource("3")

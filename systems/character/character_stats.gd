@@ -14,6 +14,8 @@ extends Resource
 @export var crit_chance := 0.0
 ## Hệ số sát thương chí mạng (1.5 = 150%).
 @export var crit_damage := 1.5
+## Cỡ kỹ năng (0.4 = to hơn 40%). Thường 0, tăng nhờ biến hình / nâng cấp.
+@export var skill_size := 0.0
 
 
 func to_dictionary() -> Dictionary:
@@ -27,4 +29,5 @@ func to_dictionary() -> Dictionary:
 		StatIds.SKILL_HASTE: skill_haste,
 		StatIds.CRIT_CHANCE: crit_chance,
 		StatIds.CRIT_DAMAGE: crit_damage,
+		StatIds.SKILL_SIZE: skill_size,
 	}

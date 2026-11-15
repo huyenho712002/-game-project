@@ -10,10 +10,11 @@
 [ext_resource type="Resource" path="res://data/upgrades/magnet.tres" id="8"]
 [ext_resource type="Resource" path="res://data/upgrades/haste.tres" id="9"]
 [ext_resource type="Resource" path="res://data/upgrades/keen_eye.tres" id="10"]
+[ext_resource type="Resource" path="res://data/upgrades/sword_wave_mastery.tres" id="11"]
 
 [resource]
 script = ExtResource("1")
 base_exp = 4
 exp_growth = 1.35
 choices_per_level = 3
-upgrade_pool = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6"), ExtResource("7"), ExtResource("8"), ExtResource("9"), ExtResource("10")])
+upgrade_pool = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6"), ExtResource("7"), ExtResource("8"), ExtResource("9"), ExtResource("10"), ExtResource("11")])

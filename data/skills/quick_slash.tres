@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://systems/skill/skill_data.gd" id="1"]
+[ext_resource type="PackedScene" path="res://systems/skill/effects/melee_slash.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://systems/vfx/particles/slash_cut.tscn" id="3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/vfx/katana_arc.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/icons/quick_slash.png" id="icon"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/slash.wav" id="sound"]
+
+[resource]
+script = ExtResource("1")
+id = &"quick_slash"
+display_name = "Trảm"
+description = "Nhát katana mảnh, cực nhanh. Trúng địch để lại vết cắt."
+icon = ExtResource("icon")
+cast_sound = ExtResource("sound")
+effect_scene = ExtResource("2")
+cooldown = 0.26
+scales_with_attack_speed = true
+base_damage = 3.0
+power_ratio = 0.9
+knockback = 90.0
+spawn_distance = 3.0
+lifetime = 0.12
+effect_texture = ExtResource("4")
+effect_scale = 1.1
+impact_vfx = ExtResource("3")

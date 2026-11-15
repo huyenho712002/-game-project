@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="StatusEffectData" format=3]
+
+[ext_resource type="Script" path="res://systems/status/status_effect_data.gd" id="1"]
+[ext_resource type="Script" path="res://systems/character/stat_modifier.gd" id="2"]
+
+[sub_resource type="Resource" id="power"]
+script = ExtResource("2")
+stat = "attack_power"
+percent = 0.5
+
+[sub_resource type="Resource" id="speed"]
+script = ExtResource("2")
+stat = "attack_speed"
+percent = 0.4
+
+[sub_resource type="Resource" id="crit"]
+script = ExtResource("2")
+stat = "crit_chance"
+flat = 0.2
+
+[sub_resource type="Resource" id="move"]
+script = ExtResource("2")
+stat = "move_speed"
+percent = 0.2
+
+[sub_resource type="Resource" id="size"]
+script = ExtResource("2")
+stat = "skill_size"
+flat = 0.4
+
+[resource]
+script = ExtResource("1")
+id = &"divine_form"
+display_name = "Thần võ"
+duration = 10.0
+modifiers = Array[ExtResource("2")]([SubResource("power"), SubResource("speed"), SubResource("crit"), SubResource("move"), SubResource("size")])
+tint = Color(1.35, 1.2, 0.8, 1)

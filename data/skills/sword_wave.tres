@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://systems/skill/skill_data.gd" id="1"]
+[ext_resource type="PackedScene" path="res://systems/skill/effects/sword_wave.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://systems/vfx/particles/slash_cut.tscn" id="3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/icons/sword_wave.png" id="icon"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/slash.wav" id="sound"]
+
+[resource]
+script = ExtResource("1")
+id = &"sword_wave"
+display_name = "Kiếm khí"
+description = "Chém mạnh ra trước, phóng lưỡi kiếm khí xuyên qua mọi kẻ địch. Nâng cấp: dài và to hơn."
+icon = ExtResource("icon")
+cast_sound = ExtResource("sound")
+effect_scene = ExtResource("2")
+cooldown = 3.0
+base_damage = 14.0
+power_ratio = 1.6
+knockback = 160.0
+spawn_distance = 10.0
+speed = 380.0
+max_distance = 190.0
+pierce = 99
+impact_vfx = ExtResource("3")

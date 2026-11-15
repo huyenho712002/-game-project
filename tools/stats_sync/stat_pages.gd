@@ -123,6 +123,11 @@ func _page_progression() -> String:
 	p.heading(2, "Thẻ nâng cấp")
 	for u: UpgradeData in _load_dir("res://data/upgrades"):
 		var rows := p.fields(u, F.NAMED) + p.modifiers(u, F.STAT_NAMES)
+		if u.required_skill:
+			rows.append(p.info("Nâng cấp kỹ năng", _name(u.required_skill)))
+		if u.skill_bonus:
+			rows += p.fields(u.skill_bonus, F.SKILL_BONUS, "skill_bonus/")
+		rows += p.fields(u, F.UPGRADE_LIMIT)
 		rows.append(p.info("Có trong bể lên cấp", "có" if prog.upgrade_pool.has(u) else "không (phần thưởng NPC...)"))
 		p.section(3, _title(u), u, rows)
 	return p.text()

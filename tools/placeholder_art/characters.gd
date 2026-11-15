@@ -2,8 +2,9 @@ extends RefCounted
 ## Vẽ placeholder nhân vật/quái + ghi SpriteFrames.
 ## Bố cục sheet (9 khung nằm ngang):
 ##   0-1 idle | 2-3 run | 4-5 attack | 6 hurt | 7-8 death
-## Kiểu dáng (c["style"]): knight (mặc định), robe (áo choàng dài), hood (mũ trùm), beast (lom khom), boss (sừng).
-## Vũ khí (c["weapon_kind"]): sword (mặc định), staff, bow, claw, none.
+## Kiểu dáng (c["style"]): knight (mặc định), robe (áo choàng dài), hood (mũ trùm), beast (lom khom), boss (sừng),
+##   samurai (nón lá c["hat"], quần hakama, đai trắng = accent).
+## Vũ khí (c["weapon_kind"]): sword (mặc định), katana (dài mảnh + vỏ kiếm c["scabbard"]), staff, bow, claw, none.
 
 const P := preload("res://tools/placeholder_art/painter.gd")
 
@@ -109,6 +110,8 @@ static func draw_humanoid(img: Image, size: Vector2i, c: Dictionary, pose: int) 
 			var spread := (y - torso_bot) / 3
 			P.rect(img, cx - torso_w / 2 - spread, y, torso_w + spread * 2, 1, c["cloth"])
 		P.rect(img, cx - torso_w / 2 - 2, foot_y - 1, torso_w + 4, 2, (c["cloth"] as Color).darkened(0.3))
+	elif style == "samurai":
+		_draw_hakama(img, c, cx, torso_w, torso_bot, foot_y, leg_w, stride)
 	else:
 		var left_x := cx - leg_w - 1
 		var right_x := cx + 1
@@ -123,6 +126,11 @@ static func draw_humanoid(img: Image, size: Vector2i, c: Dictionary, pose: int) 
 	P.rect(img, cx - torso_w / 2, torso_top, 1, torso_bot - torso_top, (c["armor"] as Color).lightened(0.25))
 	P.rect(img, cx - torso_w / 2 + 2, torso_top + 2, torso_w - 4, maxi(2, (torso_bot - torso_top) / 3), c["cloth"])
 	P.rect(img, cx - torso_w / 2, torso_bot - 2, torso_w, 1, c["accent"])
+	if style == "samurai":
+		_draw_kimono(img, c, cx, torso_w, torso_top, torso_bot)
+	if c.get("weapon_kind", "") == "katana":
+		var hip := Vector2i(cx - torso_w / 2, torso_bot - 2)
+		P.line(img, hip + Vector2i(2, -1), hip + Vector2i(-5, 5), c.get("scabbard", Color("3a1a1a")), 2)
 	# Tay
 	_draw_arms_and_weapon(img, g, c, cx, torso_w, torso_top, arm_w)
 	# Đầu
@@ -136,6 +144,8 @@ static func draw_humanoid(img: Image, size: Vector2i, c: Dictionary, pose: int) 
 	if style == "hood":
 		P.rect(img, cx - head_r - 1, head_cy - head_r, 1, head_r * 2, c["hair"])
 		P.rect(img, cx + head_r + 1, head_cy - head_r, 1, head_r * 2, c["hair"])
+	if style == "samurai":
+		_draw_kasa(img, c, cx, head_cy, head_r)
 	if style == "boss":
 		for side in [-1, 1]:
 			P.line(img, Vector2i(cx + side * (head_r - 1), head_cy - head_r), Vector2i(cx + side * (head_r + 3), head_cy - head_r - 5), c["accent"], 2)
@@ -177,6 +187,16 @@ static func _draw_arms_and_weapon(img: Image, g: Dictionary, c: Dictionary, cx: 
 			else:
 				P.line(img, Vector2i(hand.x + arm_w, hand.y), Vector2i(hand.x + arm_w, maxi(0, torso_top - int(g["head_r"]))), weapon, maxi(1, w / 24))
 			P.rect(img, hand.x - 1, hand.y - 1, 3, 1, c["accent"])
+		"katana":
+			var blade := arm_len * 4 / 3
+			var tip := Vector2i(hand.x + arm_w, maxi(0, hand.y - blade))
+			if mode == "forward":
+				tip = Vector2i(mini(w - 1, hand.x + blade), hand.y - 1)
+			elif mode == "raised":
+				tip = Vector2i(maxi(0, hand.x - blade / 2), maxi(0, hand.y - blade))
+			P.line(img, hand, tip, weapon, 1)
+			P.rect(img, hand.x - 1, hand.y - 1, 3, 3, c["accent"])
+			P.rect(img, hand.x, hand.y, 1, 1, (c["boots"] as Color))
 		"staff":
 			var top := Vector2i(hand.x + arm_w, maxi(1, torso_top - int(g["head_r"]) * 2))
 			if mode == "forward":
@@ -217,3 +237,34 @@ static func lying_frame(src: Image) -> Image:
 			if p.a > 0.0:
 				out.set_pixel(x, y, p.darkened(0.25))
 	return out
+
+
+## Samurai: quần hakama ống rộng xoè dần, có đường xẻ giữa; bàn chân lộ dưới gấu quần.
+static func _draw_hakama(img: Image, c: Dictionary, cx: int, torso_w: int, torso_bot: int, foot_y: int, leg_w: int, stride: int) -> void:
+	var pants: Color = c["pants"]
+	for y in range(torso_bot, foot_y - 1):
+		var spread := (y - torso_bot) / 4
+		P.rect(img, cx - torso_w / 2 - 1 - spread, y, torso_w + 2 + spread * 2, 1, pants)
+	P.rect(img, cx, torso_bot + 3, 1, maxi(1, foot_y - torso_bot - 4), pants.darkened(0.4))
+	P.rect(img, cx - leg_w - 1 + stride, foot_y - 1, leg_w, 2, c["boots"])
+	P.rect(img, cx + 1 - stride, foot_y - 1, leg_w, 2, c["boots"])
+
+
+## Samurai: cổ áo chữ V (lớp áo trong màu cloth) + đai trắng to.
+static func _draw_kimono(img: Image, c: Dictionary, cx: int, torso_w: int, torso_top: int, torso_bot: int) -> void:
+	var collar := (c["cloth"] as Color)
+	for i in range(0, mini(5, (torso_bot - torso_top) / 2)):
+		P.rect(img, cx - 2 + i / 2, torso_top + i, 1, 1, collar)
+		P.rect(img, cx + 1 - i / 2, torso_top + i, 1, 1, collar.lightened(0.15))
+	P.rect(img, cx - torso_w / 2, torso_bot - 4, torso_w, 3, c["accent"])
+	P.rect(img, cx - torso_w / 2, torso_bot - 2, torso_w, 1, (c["accent"] as Color).darkened(0.3))
+
+
+## Samurai: nón lá hình chóp rộng hơn đầu, che tóc, có viền tối bên dưới.
+static func _draw_kasa(img: Image, c: Dictionary, cx: int, head_cy: int, head_r: int) -> void:
+	var hat: Color = c.get("hat", Color("c8a060"))
+	var top := head_cy - head_r - 2
+	for i in 5:
+		var half := 1 + i * 2
+		P.rect(img, cx - half, top + i, half * 2 + 1, 1, hat if i < 4 else hat.darkened(0.35))
+	P.rect(img, cx - 1, top - 1, 3, 1, hat.lightened(0.2))
