@@ -33,6 +33,10 @@ Không đoán. Nếu tài liệu và code mâu thuẫn: **code là sự thật**
 ## 4. QUY TRÌNH MỖI LẦN THAY ĐỔI
 
 0. `git status` — nếu còn thay đổi chưa commit từ trước, hỏi người dùng có commit lại thành mốc trước khi làm không. KHÔNG bắt đầu sửa trên nền chưa có mốc.
+   - Thay đổi đó thường là **người dùng tự sửa** (Godot editor, Obsidian). Đọc `git diff`, tóm tắt bằng lời cho họ, hỏi commit thành mốc `[Người dùng] mô tả`, rồi chạy import + smoke test (bước 3) để kiểm tra.
+   - Người dùng sửa con số trong note thiết kế (`docs/Hệ thống/*.md`) → cập nhật `data/*.tres` cho khớp (dữ liệu là sự thật).
+   - Người dùng nói *"làm yêu cầu trong Obsidian"* → đọc `docs/Yêu cầu cho AI.md`, làm từng mục `- [ ]`, xong đánh `- [x]` + ghi mã commit.
+   - Thay đổi lớn (tính năng, nhiều file) → tạo nhánh trước: `git switch -c tinh-nang/<he-thong>-<mo-ta>` (chữ không dấu, gạch nối). Sửa nhỏ / chỉ tài liệu được commit thẳng `main`.
 1. Đọc tài liệu (mục 1) → nói ngắn cho người dùng sẽ sửa gì, ở hệ thống nào.
 2. Sửa code / dữ liệu.
 3. Kiểm tra (chạy trong thư mục project):
@@ -44,16 +48,19 @@ Không đoán. Nếu tài liệu và code mâu thuẫn: **code là sự thật**
    Muốn xem hình: bỏ `--headless`, thêm `--smoke-screenshot=<đường_dẫn.png>`.
 4. **Cập nhật tài liệu**: note của hệ thống đã sửa (API/file/trạng thái) + thêm 1 dòng vào `docs/07 Nhật ký thay đổi.md` (ngày, hệ thống, nội dung, file).
 5. Smoke test qua → **commit** (1 thay đổi = 1 commit), message tiếng Việt dạng `[Hệ thống] mô tả ngắn`, ví dụ `[Skill] Thêm kỹ năng Hoả cầu`.
-6. Báo người dùng: đã làm gì, đã kiểm tra thế nào, mã commit, còn gì chưa xong.
+6. Đang ở nhánh tính năng và tính năng đã xong → `git switch main` → `git merge --no-ff <nhánh>` (giữ hình nhánh trong sơ đồ) → smoke test lại → `git push origin main <nhánh>`.
+7. Báo người dùng: đã làm gì, đã kiểm tra thế nào, mã commit, nhánh, đã push chưa, còn gì chưa xong.
 
 ### Git — luật an toàn
 - Không bao giờ: `git push --force`, `git reset --hard`, `git clean`, xoá nhánh, sửa lịch sử — trừ khi người dùng yêu cầu rõ ràng.
 - Quay về code cũ: dùng `git revert <commit>` (tạo commit đảo ngược, không mất lịch sử). Hướng dẫn cho người dùng: `docs/09 Git - quay về code cũ.md`.
-- Chỉ push khi người dùng yêu cầu.
+- Push lên GitHub (`origin`, repo private): **sau mỗi lần merge vào `main`** và sau commit thẳng trên `main` (người dùng cho phép 2026-11-15). Push nhánh phụ khi người dùng yêu cầu.
+- Hook `tools/git_hooks/` (bật bằng `git config core.hooksPath tools/git_hooks`) tự sinh `docs/10 Lịch sử nhánh.md` — file này bị `.gitignore`, không sửa tay.
 
 ## 5. CÔNG CỤ
 
 - Godot: `D:\Tools\Godot\Godot_v4.7.2-stable_win64.exe`
-- MCP server `godot` (khai báo trong `.mcp.json`): chạy/dừng project, đọc debug output, tạo scene/node.
+- MCP server `godot` (khai báo trong `.mcp.json`, cần Node.js): chạy/dừng project, đọc debug output, tạo scene/node.
+- Godot editor có thể đang mở: sửa `.tscn`/`.tres` xong nhắc người dùng chọn **Reload** trong Godot; đừng sửa file mà họ đang sửa dở chưa lưu.
 - Tài liệu = vault Obsidian (`D:\Project Game`), thư mục `docs/` (Godot bỏ qua nhờ `docs/.gdignore`).
 - Art tạm: `tools/generate_placeholder_art.gd` — KHÔNG chạy lại khi đã có art thật (ghi đè).

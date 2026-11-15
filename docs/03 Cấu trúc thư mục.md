@@ -39,7 +39,9 @@ tags: [game, thu-muc]
 │
 ├── tools/                    ← công cụ phát triển (không thuộc game)
 │   ├── generate_placeholder_art.gd   ← vẽ art tạm
-│   └── smoke_test.gd                 ← bot tự chơi để kiểm tra lỗi
+│   ├── smoke_test.gd                 ← bot tự chơi để kiểm tra lỗi
+│   ├── git/update_branch_note.ps1    ← sinh note [[10 Lịch sử nhánh]]
+│   └── git_hooks/                    ← hook git gọi script trên sau commit/merge/đổi nhánh
 │
 └── docs/                     ← TÀI LIỆU (Obsidian) — Godot bỏ qua nhờ .gdignore
     └── Hệ thống/             ← mỗi hệ thống 1 note

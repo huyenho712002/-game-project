@@ -10,3 +10,6 @@
 Thumbs.db
 .DS_Store
 
+# Note tự sinh bởi tools/git/update_branch_note.ps1 (không commit)
+/docs/10 Lịch sử nhánh.md
+

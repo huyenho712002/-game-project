@@ -41,6 +41,29 @@ git switch main               # quay lại bản mới nhất
 - *"Kỹ năng Hoả cầu bị lỗi, revert commit đó"*
 - *"Cho tôi xem lịch sử commit của Skill System"*
 
+## Nhánh — làm tính năng mới mà không phá bản đang chạy
+> [!tip] Hình dung
+> `main` = **bản chính, luôn chơi được**. Làm tính năng mới thì tách ra một **nhánh phụ** (bản sao để thử). Xong và chạy ổn mới **merge** (gộp) vào `main`. Hỏng thì bỏ nhánh, `main` không sao.
+
+Tên nhánh: `tinh-nang/<hệ-thống>-<mô-tả>` (không dấu), ví dụ `tinh-nang/skill-hoa-cau`.
+```powershell
+git switch -c tinh-nang/skill-hoa-cau   # tạo nhánh mới và chuyển sang
+git switch main                         # quay về nhánh chính
+git merge --no-ff tinh-nang/skill-hoa-cau  # gộp nhánh vào main
+git branch                              # xem các nhánh, dấu * = đang ở đâu
+```
+VS Code: góc dưới bên trái có tên nhánh đang ở → bấm vào để đổi nhánh.
+Nói với AI: *"làm Hoả cầu trên nhánh mới"*, *"xong rồi, gộp vào main"*, *"bỏ nhánh này, quay về main"*.
+
+**Xem sơ đồ nhánh trong Obsidian:** [[10 Lịch sử nhánh]] — tự cập nhật sau mỗi commit.
+
 ## GitHub (lưu trên mạng)
-Git trên máy đã đủ để quay về code cũ. Đẩy lên GitHub để **mất máy vẫn còn code**:
-VS Code → Source Control → **Publish Branch** → đăng nhập GitHub → chọn *private repository*.
+Git trên máy đã đủ để quay về code cũ. Đẩy lên GitHub để **mất máy vẫn còn code**.
+
+**Lần đầu (chỉ 1 lần):** VS Code → Source Control (`Ctrl+Shift+G`) → **Publish Branch** → đăng nhập GitHub → chọn **private repository**.
+Từ đó AI tự đẩy (push) sau mỗi lần gộp vào `main`.
+
+**Xem chỗ đã sửa trên web:** github.com → repo → **Commits** → bấm 1 commit → dòng **xanh** = thêm, **đỏ** = xoá.
+**Xem chỗ đang sửa (chưa commit):** VS Code → Source Control → bấm vào file → hiện 2 cột cũ/mới.
+
+**Máy khác / cài lại máy:** `git clone <link repo>` → chạy `git config core.hooksPath tools/git_hooks` để bật sơ đồ nhánh tự động.
