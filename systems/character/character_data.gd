@@ -4,6 +4,8 @@ extends Resource
 
 @export var id: StringName
 @export var display_name := ""
+## Mô tả ngắn hiện ở menu chọn lớp.
+@export_multiline var description := ""
 @export var sprite_frames: SpriteFrames
 @export var base_stats: CharacterStats
 ## Gia tốc di chuyển (px/s²). Cao = phản hồi nhanh.

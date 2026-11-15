@@ -10,7 +10,8 @@ tags: [game, huong-dan]
 3. Lần đầu mở, Godot sẽ import ảnh mất vài giây.
 
 ## Chạy game
-- Bấm **F5** (hoặc nút ▶ góc trên phải). Main scene là `core/game/game.tscn`.
+- Bấm **F5** (hoặc nút ▶ góc trên phải). Main scene là `core/app/app.tscn` → vào **Menu chính** → Chơi → chọn lớp + đấu trường → Vào trận.
+- Tiến trình (đấu trường đã thắng, kỷ lục) + cài đặt lưu ở `%APPDATA%Godotpp_userdataGame Projectsave.cfg`. Xoá file này = chơi lại từ đầu.
 - Dừng: **F8** hoặc đóng cửa sổ game.
 
 ## Điều khiển
@@ -23,6 +24,8 @@ tags: [game, huong-dan]
 | I / C | Kỹ năng 3 |
 | Shift | Lướt né (bất tử trong lúc lướt) |
 | Chuột / Enter | Chọn nâng cấp khi lên cấp |
+| F | Nói chuyện với NPC / sang trang hội thoại |
+| Esc / P | Tạm dừng (Tiếp tục, Cài đặt, Chơi lại, Về menu) |
 | R | Chơi lại khi thắng/thua |
 
 > [!tip] Ngắm
@@ -33,7 +36,7 @@ Chiến binh (mặc định), Pháp sư, Thợ săn — mỗi lớp 1 đòn cơ 
 Kết hợp nguyên tố để tạo **phản ứng**: ví dụ Băng tiễn làm chậm → Chém lửa = **TAN CHẢY** (×2 sát thương).
 
 ## Mục tiêu
-Sống sót qua **4 đợt quái**. Đợt cuối có **Kỵ sĩ xương** (quái tinh anh).
+Thắng **Hầm mộ** → mở **Đầm lầy độc** → thắng tiếp → mở **Ngai Tro tàn** (boss Chúa tể Tro tàn, 3 pha). Kỵ sĩ xương và boss rơi **rương trang bị**. Đập thùng gỗ có thể ra bình máu; thùng đỏ phát nổ gây sát thương quái.
 Slime tím gây **độc** (nhân vật nhuộm xanh lá, mất máu dần).
 
 ## Kiểm tra tự động
@@ -53,6 +56,9 @@ Tham số thêm (đặt sau `--smoke-test`):
 | `--smoke-arena=arena_03` | Chọn đấu trường |
 | `--smoke-wave=3` | Bắt đầu từ đợt 3 (thử boss nhanh) |
 | `--smoke-god` | Bot bất tử (để đi hết các pha boss) |
+
+Chụp ảnh màn chọn lớp + đấu trường: `... --path . -- --smoke-menu-shot=D:/anh/menu.png` (không dùng `--headless`).
+Bot còn tự thử: nói chuyện NPC, mở/đóng menu tạm dừng, chơi lại → về menu → vào lại trận.
 
 Ví dụ thử boss: `... -- --smoke-test --smoke-class=mage --smoke-arena=arena_03 --smoke-wave=3 --smoke-god --smoke-seconds=120`
 

@@ -6,7 +6,7 @@ extends Node
 
 @export var data: GameFeelData
 
-## Tắt rung (cài đặt trợ năng). Game gán từ cài đặt người chơi.
+## Tắt rung (cài đặt trợ năng) — đọc từ GameSettings.
 var shake_enabled := true
 
 var _hitstop_until := 0.0
@@ -15,6 +15,8 @@ var _last_hitstop := -100.0
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	_read_settings()
+	EventBus.settings_changed.connect(_read_settings)
 	EventBus.damage_taken.connect(_on_damage_taken)
 	EventBus.enemy_died.connect(_on_enemy_died)
 	EventBus.player_dashed.connect(_on_player_dashed)
@@ -22,6 +24,10 @@ func _ready() -> void:
 		if index > 0:
 			_shake(data.big_kill_shake, data.big_kill_shake_time))
 	EventBus.reaction_triggered.connect(func(_n: String, _p: Vector2, _c: Color) -> void: _shake(data.reaction_shake, data.reaction_shake_time))
+
+
+func _read_settings() -> void:
+	shake_enabled = bool(GameSettings.get_value(GameSettings.SCREEN_SHAKE))
 
 
 func _exit_tree() -> void:

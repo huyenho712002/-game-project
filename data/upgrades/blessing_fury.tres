@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Script" path="res://systems/progression/upgrade_data.gd" id="1"]
+[ext_resource type="Script" path="res://systems/character/stat_modifier.gd" id="2"]
+
+[sub_resource type="Resource" id="power"]
+script = ExtResource("2")
+stat = "attack_power"
+percent = 0.25
+
+[sub_resource type="Resource" id="speed"]
+script = ExtResource("2")
+stat = "move_speed"
+percent = 0.1
+
+[resource]
+script = ExtResource("1")
+id = &"blessing_fury"
+display_name = "Phước lành đầm lầy"
+description = "+25% sức tấn công, +10% tốc chạy (chỉ trong trận)"
+modifiers = Array[ExtResource("2")]([SubResource("power"), SubResource("speed")])

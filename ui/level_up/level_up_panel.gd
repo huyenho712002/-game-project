@@ -37,5 +37,6 @@ func _on_level_up(new_level: int, choices: Array) -> void:
 
 
 func _choose(upgrade: UpgradeData) -> void:
+	EventBus.ui_sound_requested.emit()
 	visible = false
 	EventBus.upgrade_chosen.emit(upgrade)

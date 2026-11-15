@@ -22,6 +22,7 @@ attack_speed = 1.0
 script = ExtResource("1")
 id = &"mage"
 display_name = "Pháp sư"
+description = "Phép từ xa, đủ lửa - sét - băng. Máu mỏng, kết hợp phản ứng để gây sát thương lớn."
 sprite_frames = ExtResource("3")
 base_stats = SubResource("stats")
 acceleration = 1400.0

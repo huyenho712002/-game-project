@@ -27,7 +27,18 @@ func setup(arena_data: ArenaData) -> void:
 	_floor.region_rect = Rect2(Vector2.ZERO, Vector2(data.size))
 	_build_walls()
 	_spawner.setup(data, self)
+	_spawn_props()
 	queue_redraw()
+
+
+func _spawn_props() -> void:
+	for placement in data.props:
+		if placement == null or placement.scene == null:
+			continue
+		var node := placement.scene.instantiate() as Node2D
+		if placement.data and "data" in node:
+			node.set(&"data", placement.data)
+		add_entity(node, placement.position)
 
 
 func start(first_wave: int = 0) -> void:

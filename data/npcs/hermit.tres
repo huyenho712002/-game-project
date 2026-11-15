@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="NpcData" format=3]
+
+[ext_resource type="Script" path="res://systems/npc/npc_data.gd" id="1"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/characters/npc_seer_frames.tres" id="2"]
+[ext_resource type="Resource" path="res://data/upgrades/blessing_fury.tres" id="3"]
+
+[resource]
+script = ExtResource("1")
+id = &"hermit"
+display_name = "Ẩn sĩ đầm lầy"
+sprite_frames = ExtResource("2")
+lines = PackedStringArray("Sương độc dày đặc thế này mà ngươi vẫn tới được đây.", "Linh hồn đầm lầy có thể tiếp sức cho ngươi.")
+offer_text = "Nhận phước lành của đầm lầy? (+25% tấn công, +10% tốc chạy)"
+done_lines = PackedStringArray("Phước lành đã ở trong ngươi. Đi đi.")
+service = "blessing"
+blessing = ExtResource("3")
+uses = 1

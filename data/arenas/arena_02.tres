@@ -1,0 +1,147 @@
+[gd_resource type="Resource" script_class="ArenaData" format=3]
+
+[ext_resource type="Script" path="res://systems/arena/arena_data.gd" id="1"]
+[ext_resource type="Script" path="res://systems/arena/wave_data.gd" id="2"]
+[ext_resource type="Script" path="res://systems/arena/wave_entry.gd" id="3"]
+[ext_resource type="Texture2D" path="res://assets/tiles/floor_swamp.png" id="4"]
+[ext_resource type="Resource" path="res://data/enemies/venom_slime.tres" id="5"]
+[ext_resource type="Resource" path="res://data/enemies/skeleton_archer.tres" id="6"]
+[ext_resource type="Resource" path="res://data/enemies/ghoul.tres" id="7"]
+[ext_resource type="Resource" path="res://data/enemies/bone_knight.tres" id="8"]
+[ext_resource type="Resource" path="res://data/enemies/skeleton.tres" id="9"]
+[ext_resource type="Script" path="res://systems/arena/prop_placement.gd" id="pp"]
+[ext_resource type="PackedScene" path="res://systems/props/explosive_barrel.tscn" id="prop_barrel"]
+[ext_resource type="PackedScene" path="res://systems/props/crate.tscn" id="prop_crate"]
+[ext_resource type="PackedScene" path="res://systems/npc/npc.tscn" id="prop_npc"]
+[ext_resource type="PackedScene" path="res://systems/props/spike_trap.tscn" id="prop_spike"]
+[ext_resource type="Resource" path="res://data/npcs/hermit.tres" id="npcdata_hermit"]
+
+[sub_resource type="Resource" id="w1_venom"]
+script = ExtResource("3")
+enemy = ExtResource("5")
+count = 10
+spawn_interval = 0.6
+
+[sub_resource type="Resource" id="wave_1"]
+script = ExtResource("2")
+entries = Array[ExtResource("3")]([SubResource("w1_venom")])
+
+[sub_resource type="Resource" id="w2_ghoul"]
+script = ExtResource("3")
+enemy = ExtResource("7")
+count = 5
+spawn_interval = 1.4
+
+[sub_resource type="Resource" id="w2_archer"]
+script = ExtResource("3")
+enemy = ExtResource("6")
+count = 4
+spawn_interval = 1.2
+start_delay = 2.0
+
+[sub_resource type="Resource" id="wave_2"]
+script = ExtResource("2")
+entries = Array[ExtResource("3")]([SubResource("w2_ghoul"), SubResource("w2_archer")])
+
+[sub_resource type="Resource" id="w3_skeleton"]
+script = ExtResource("3")
+enemy = ExtResource("9")
+count = 8
+spawn_interval = 0.7
+
+[sub_resource type="Resource" id="w3_venom"]
+script = ExtResource("3")
+enemy = ExtResource("5")
+count = 8
+spawn_interval = 0.6
+start_delay = 1.5
+
+[sub_resource type="Resource" id="w3_archer"]
+script = ExtResource("3")
+enemy = ExtResource("6")
+count = 4
+spawn_interval = 1.5
+start_delay = 3.0
+
+[sub_resource type="Resource" id="wave_3"]
+script = ExtResource("2")
+entries = Array[ExtResource("3")]([SubResource("w3_skeleton"), SubResource("w3_venom"), SubResource("w3_archer")])
+
+[sub_resource type="Resource" id="w4_knight"]
+script = ExtResource("3")
+enemy = ExtResource("8")
+count = 2
+spawn_interval = 4.0
+
+[sub_resource type="Resource" id="w4_ghoul"]
+script = ExtResource("3")
+enemy = ExtResource("7")
+count = 6
+spawn_interval = 1.0
+start_delay = 2.0
+
+[sub_resource type="Resource" id="wave_4"]
+script = ExtResource("2")
+entries = Array[ExtResource("3")]([SubResource("w4_knight"), SubResource("w4_ghoul")])
+
+[sub_resource type="Resource" id="prop_1"]
+script = ExtResource("pp")
+scene = ExtResource("prop_npc")
+position = Vector2(110, 110)
+data = ExtResource("npcdata_hermit")
+
+[sub_resource type="Resource" id="prop_2"]
+script = ExtResource("pp")
+scene = ExtResource("prop_spike")
+position = Vector2(350, 350)
+
+[sub_resource type="Resource" id="prop_3"]
+script = ExtResource("pp")
+scene = ExtResource("prop_spike")
+position = Vector2(550, 350)
+
+[sub_resource type="Resource" id="prop_4"]
+script = ExtResource("pp")
+scene = ExtResource("prop_spike")
+position = Vector2(450, 250)
+
+[sub_resource type="Resource" id="prop_5"]
+script = ExtResource("pp")
+scene = ExtResource("prop_spike")
+position = Vector2(450, 450)
+
+[sub_resource type="Resource" id="prop_6"]
+script = ExtResource("pp")
+scene = ExtResource("prop_barrel")
+position = Vector2(200, 560)
+
+[sub_resource type="Resource" id="prop_7"]
+script = ExtResource("pp")
+scene = ExtResource("prop_barrel")
+position = Vector2(720, 170)
+
+[sub_resource type="Resource" id="prop_8"]
+script = ExtResource("pp")
+scene = ExtResource("prop_crate")
+position = Vector2(760, 570)
+
+[sub_resource type="Resource" id="prop_9"]
+script = ExtResource("pp")
+scene = ExtResource("prop_crate")
+position = Vector2(240, 180)
+
+[resource]
+script = ExtResource("1")
+id = &"arena_02"
+display_name = "Đầm lầy độc"
+description = "Đầm lầy sương độc, bẫy gai và quỷ đói. Ẩn sĩ ban phước sức mạnh."
+required_arena = &"arena_01"
+size = Vector2i(900, 700)
+floor_texture = ExtResource("4")
+ambient_color = Color(0.42, 0.56, 0.42, 1)
+props = Array[ExtResource("pp")]([SubResource("prop_1"), SubResource("prop_2"), SubResource("prop_3"), SubResource("prop_4"), SubResource("prop_5"), SubResource("prop_6"), SubResource("prop_7"), SubResource("prop_8"), SubResource("prop_9")])
+
+waves = Array[ExtResource("2")]([SubResource("wave_1"), SubResource("wave_2"), SubResource("wave_3"), SubResource("wave_4")])
+time_between_waves = 3.5
+min_spawn_distance = 220.0
+spawn_margin = 28.0

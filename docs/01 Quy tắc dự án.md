@@ -12,8 +12,17 @@ tags: [game, quy-tac]
 - Sửa chức năng nào → chỉ mở ngăn kéo đó. Muốn đụng ngăn khác → AI phải báo trước.
 - Xem danh sách ngăn kéo: [[03 Cấu trúc thư mục]].
 
+## 0. Tài liệu chia 3 tầng
+| Tầng | Ai viết | Nội dung |
+|---|---|---|
+| `Thiết kế/` | Bạn | Game **nên** thế nào — lời người chơi, không code |
+| `Tính năng/` | Bạn tạo, AI cập nhật | Mỗi việc 1 phiếu: Ý tưởng → Sẵn sàng → Đang làm → Xong |
+| `Hệ thống/` | AI | Code **đang** thế nào — file, API, tín hiệu |
+
+Con số cân bằng **cuối cùng** nằm trong `data/*.tres` (code là sự thật). Sửa số trong note thiết kế → AI cập nhật data cho khớp.
+
 ## 2. Hệ thống nói chuyện qua "loa phát thanh" EventBus
-- Ví dụ: quái chết → phát `enemy_died` → Progression cộng EXP, VFX nổ hạt. Quái **không biết** Progression tồn tại.
+- Ví dụ: quái chết → phát `enemy_died` → rơi ngọc EXP, VFX nổ hạt, phát âm thanh. Quái **không biết** các hệ thống đó tồn tại.
 - Nhờ vậy sửa/xoá một hệ thống không làm vỡ hệ thống khác.
 - Danh sách tín hiệu: [[02 Kiến trúc tổng thể#EventBus]].
 

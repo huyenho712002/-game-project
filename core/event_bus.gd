@@ -93,5 +93,26 @@ signal ui_sound_requested
 signal toast_requested(text: String)
 ## Game -> EndScreen
 signal game_ended(victory: bool)
-## EndScreen -> Game
+## Game (ngay trước game_ended) -> EndScreen. summary: { victory, seconds, kills, level, arena_name,
+##   newly_cleared, new_best, unlocked: Array[String] }
+signal run_finished(summary: Dictionary)
+## EndScreen, PauseMenu -> App (chơi lại trận vừa rồi)
 signal restart_requested
+## MainMenu -> App (bắt đầu trận với lớp + đấu trường đã chọn)
+signal play_requested(character: CharacterData, arena: ArenaData)
+## PauseMenu, EndScreen -> App
+signal main_menu_requested
+## MainMenu -> App
+signal quit_requested
+## PauseMenu (phím Esc / nút Tiếp tục) -> Game (Game quyết định có dừng được không)
+signal pause_toggle_requested
+## Game -> PauseMenu (mở/đóng menu tạm dừng)
+signal pause_menu_changed(open: bool)
+## GameSettings -> GameFeel, SettingsPanel
+signal settings_changed
+
+# ---------------------------------------------------------------- NPC
+## Npc -> DialogueBox (hiện hội thoại), Game (tạm dừng). offer_text rỗng = không có lựa chọn
+signal dialogue_requested(npc_id: StringName, speaker: String, lines: PackedStringArray, offer_text: String)
+## DialogueBox -> Npc (áp dịch vụ nếu đồng ý), Game (bỏ tạm dừng)
+signal dialogue_closed(npc_id: StringName, accepted: bool)

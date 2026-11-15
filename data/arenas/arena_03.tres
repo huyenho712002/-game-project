@@ -9,6 +9,9 @@
 [ext_resource type="Resource" path="res://data/enemies/ghoul.tres" id="7"]
 [ext_resource type="Resource" path="res://data/enemies/bone_knight.tres" id="8"]
 [ext_resource type="Resource" path="res://data/enemies/ash_lord.tres" id="9"]
+[ext_resource type="Script" path="res://systems/arena/prop_placement.gd" id="pp"]
+[ext_resource type="PackedScene" path="res://systems/props/explosive_barrel.tscn" id="prop_barrel"]
+[ext_resource type="PackedScene" path="res://systems/props/crate.tscn" id="prop_crate"]
 
 [sub_resource type="Resource" id="w1_ember"]
 script = ExtResource("3")
@@ -59,13 +62,47 @@ count = 1
 script = ExtResource("2")
 entries = Array[ExtResource("3")]([SubResource("w3_boss")])
 
+[sub_resource type="Resource" id="prop_1"]
+script = ExtResource("pp")
+scene = ExtResource("prop_barrel")
+position = Vector2(200, 200)
+
+[sub_resource type="Resource" id="prop_2"]
+script = ExtResource("pp")
+scene = ExtResource("prop_barrel")
+position = Vector2(600, 200)
+
+[sub_resource type="Resource" id="prop_3"]
+script = ExtResource("pp")
+scene = ExtResource("prop_barrel")
+position = Vector2(200, 460)
+
+[sub_resource type="Resource" id="prop_4"]
+script = ExtResource("pp")
+scene = ExtResource("prop_barrel")
+position = Vector2(600, 460)
+
+[sub_resource type="Resource" id="prop_5"]
+script = ExtResource("pp")
+scene = ExtResource("prop_crate")
+position = Vector2(100, 320)
+
+[sub_resource type="Resource" id="prop_6"]
+script = ExtResource("pp")
+scene = ExtResource("prop_crate")
+position = Vector2(700, 320)
+
 [resource]
 script = ExtResource("1")
 id = &"arena_03"
 display_name = "Ngai Tro tàn"
+description = "Ngai vàng tro tàn — nơi Chúa tể Tro tàn chờ đợi."
+required_arena = &"arena_02"
 size = Vector2i(800, 640)
 floor_texture = ExtResource("4")
 ambient_color = Color(0.62, 0.4, 0.36, 1)
+props = Array[ExtResource("pp")]([SubResource("prop_1"), SubResource("prop_2"), SubResource("prop_3"), SubResource("prop_4"), SubResource("prop_5"), SubResource("prop_6")])
+
 waves = Array[ExtResource("2")]([SubResource("wave_1"), SubResource("wave_2"), SubResource("wave_3")])
 time_between_waves = 4.0
 min_spawn_distance = 220.0
