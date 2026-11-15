@@ -16,7 +16,10 @@ tags: [game, trang-chu]
 - [[05 Thêm nội dung bằng dữ liệu]] — thêm quái/kỹ năng/nâng cấp KHÔNG cần code
 - [[06 Lộ trình]] — việc tiếp theo
 - [[07 Nhật ký thay đổi]] — lịch sử thay đổi
-- [[09 Git - quay về code cũ]] — lưu mốc & quay về khi sửa hỏng
+- [[09 Git - quay về code cũ]] — lưu mốc, nhánh, GitHub, quay về khi sửa hỏng
+- [[10 Lịch sử nhánh]] — sơ đồ nhánh & commit (tự sinh)
+- [[11 Làm việc với Godot, Obsidian, AI]] — sửa cái gì ở công cụ nào
+- [[Yêu cầu cho AI]] — ghi việc muốn AI làm ở đây
 
 ## Bảng trạng thái hệ thống
 

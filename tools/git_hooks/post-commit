@@ -1,0 +1,5 @@
+#!/bin/sh
+# Cập nhật note Obsidian "docs/10 Lịch sử nhánh.md" (sơ đồ nhánh). Lỗi không chặn git.
+[ -f tools/git/update_branch_note.ps1 ] || exit 0
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/git/update_branch_note.ps1 >/dev/null 2>&1 || true
+exit 0
