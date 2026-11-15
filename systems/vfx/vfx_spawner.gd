@@ -9,6 +9,7 @@ const DASH_DUST := preload("res://systems/vfx/particles/dash_dust.tscn")
 
 const PLAYER_DAMAGE_COLOR := Color(1.0, 0.35, 0.35)
 const ENEMY_DAMAGE_COLOR := Color(1.0, 0.95, 0.8)
+const CRIT_COLOR := Color(1.0, 0.8, 0.15)
 
 
 func _ready() -> void:
@@ -27,10 +28,13 @@ func spawn(scene: PackedScene, at: Vector2, angle: float = 0.0) -> Node2D:
 	return node
 
 
-func _on_damage_taken(target: Node2D, amount: float, at: Vector2) -> void:
+func _on_damage_taken(target: Node2D, amount: float, at: Vector2, is_critical: bool) -> void:
 	var number := spawn(DAMAGE_NUMBER, at + Vector2(randf_range(-4, 4), -8)) as DamageNumber
 	var is_player := is_instance_valid(target) and target.is_in_group(Groups.PLAYER)
-	number.show_amount(amount, PLAYER_DAMAGE_COLOR if is_player else ENEMY_DAMAGE_COLOR)
+	if is_critical:
+		number.show_critical(amount, CRIT_COLOR)
+	else:
+		number.show_amount(amount, PLAYER_DAMAGE_COLOR if is_player else ENEMY_DAMAGE_COLOR)
 
 
 func _on_enemy_died(_enemy_id: StringName, at: Vector2, _exp_reward: int) -> void:

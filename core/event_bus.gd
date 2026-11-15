@@ -27,7 +27,7 @@ signal player_equipment_changed(slot: String, item_name: String)
 
 # ---------------------------------------------------------------- Combat
 ## HurtboxComponent, StatusComponent (độc) -> VfxSpawner (hiện số sát thương)
-signal damage_taken(target: Node2D, amount: float, position: Vector2)
+signal damage_taken(target: Node2D, amount: float, position: Vector2, is_critical: bool)
 
 ## HurtboxComponent (khi phản ứng nguyên tố xảy ra) -> VfxSpawner (chữ bay), AudioSystem, GameFeel
 signal reaction_triggered(reaction_name: String, position: Vector2, color: Color)

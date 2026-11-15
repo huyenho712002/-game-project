@@ -7,6 +7,8 @@ tags: [game, nhat-ky]
 
 | Ngày | Hệ thống | Thay đổi | File chính |
 |---|---|---|---|
+| 2026-11-15 | Công cụ | Thông số trong Obsidian: 8 note `docs/Thông số/` tự sinh từ data, sửa cột Giá trị rồi --import ghi vào .tres (kiểm lỗi, không ghi đè sửa chưa áp dụng), file .bat nhấp đúp | tools/stats_sync/, docs/Thông số/, CLAUDE.md |
+| 2026-11-15 | Combat | Chí mạng: chỉ số crit_chance + crit_damage, tung xúc xắc trong DamageCalculator, số vàng to "!", nâng cấp Mắt ưng (+8%), damage_taken thêm is_critical | systems/combat, systems/skill, systems/vfx, core/stat_ids, data/characters, data/upgrades/keen_eye |
 | 2026-11-15 | Giai đoạn 4 | App (menu ↔ trận), menu chính chọn lớp + đấu trường, menu tạm dừng, cài đặt, lưu tiến trình + mở khoá đấu trường, màn kết thúc có thống kê, Đầm lầy độc, thùng gỗ/thùng nổ/bẫy gai, NPC + hộp thoại | core/app, core/save, systems/props, systems/npc, ui/*, data/* |
 | 2026-11-15 | Giai đoạn 3 | Nguyên tố + 5 phản ứng, nổ vùng/sét chuỗi/bắn quạt/xuyên/kỹ năng nối tiếp, quái dùng kỹ năng, brain bắn xa + lao tới, boss 3 pha + thanh máu boss, trang bị đổi hình + rơi đồ, lớp Pháp sư + Thợ săn, đấu trường boss, chờ nhặt đồ trước khi thắng | systems/combat, skill, enemy_ai, equipment, arena, ui/hud, data/* |
 | 2026-11-15 | Giai đoạn 2 | Lướt né, rung màn hình + hit-stop, ngọc EXP phải nhặt, hệ thống âm thanh + âm tạm, thanh kỹ năng, phím K/L/I, tự ngắm bàn phím, art tạm 9 khung, chỉ số pickup_radius/skill_haste | systems/pickup, systems/audio, systems/vfx, systems/character, ui/hud, core, tools |

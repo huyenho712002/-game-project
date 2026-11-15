@@ -31,7 +31,7 @@ thu-muc: systems/character/
 | `upgrades` | ProgressionSystem |
 
 ## Chỉ số
-`max_hp`, `move_speed`, `attack_power`, `armor`, `attack_speed`, `pickup_radius` (tầm hút vật phẩm), `skill_haste` (giảm hồi chiêu)
+`max_hp`, `move_speed`, `attack_power`, `armor`, `attack_speed`, `pickup_radius` (tầm hút vật phẩm), `skill_haste` (giảm hồi chiêu), `crit_chance` (tỉ lệ chí mạng), `crit_damage` (hệ số chí mạng)
 
 ## Tín hiệu EventBus
 Phát: `player_spawned`, `player_health_changed`, `player_died`, `player_skills_changed`, `player_dashed`, `dash_cooldown_changed`

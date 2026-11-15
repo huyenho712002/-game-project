@@ -1,6 +1,6 @@
 class_name HurtboxComponent
 extends Area2D
-## Vùng NHẬN đòn. Phản ứng nguyên tố + trừ giáp (DamageCalculator) -> trừ máu -> gắn hiệu ứng -> báo EventBus.
+## Vùng NHẬN đòn. Phản ứng nguyên tố + chí mạng + trừ giáp (DamageCalculator) -> trừ máu -> gắn hiệu ứng -> báo EventBus.
 ## Layer tự đặt theo team — không chỉnh tay trong scene.
 
 signal hit_received(info: DamageInfo, final_amount: float)
@@ -33,6 +33,7 @@ func receive_hit(info: DamageInfo) -> bool:
 	var armor: float = stats.get_stat(StatIds.ARMOR) if stats else 0.0
 	var reaction := DamageCalculator.find_reaction(info.element, status)
 	var multiplier := reaction.damage_multiplier if reaction else 1.0
+	multiplier *= DamageCalculator.roll_critical(info)
 	var amount := DamageCalculator.final_damage(info.amount, armor, multiplier)
 	health.take_damage(amount)
 	if reaction:
@@ -42,7 +43,7 @@ func receive_hit(info: DamageInfo) -> bool:
 			status.apply(effect)
 	_invincible_left = invincibility_time
 	hit_received.emit(info, amount)
-	EventBus.damage_taken.emit(get_parent() as Node2D, amount, global_position)
+	EventBus.damage_taken.emit(get_parent() as Node2D, amount, global_position, info.is_critical)
 	return true
 
 

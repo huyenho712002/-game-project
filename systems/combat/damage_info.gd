@@ -14,3 +14,8 @@ var knockback := 0.0
 var statuses: Array[StatusEffectData] = []
 ## Nguyên tố (Elements.FIRE ...).
 var element: StringName = Elements.NONE
+## Tỉ lệ / hệ số chí mạng của người gây đòn (DamageCalculator tung xúc xắc khi trúng).
+var crit_chance := 0.0
+var crit_damage := 1.5
+## true nếu đòn này đã ra chí mạng (DamageCalculator đặt).
+var is_critical := false

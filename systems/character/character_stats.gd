@@ -10,6 +10,10 @@ extends Resource
 @export var attack_speed := 1.0
 @export var pickup_radius := 48.0
 @export var skill_haste := 0.0
+## Tỉ lệ chí mạng (0.1 = 10%). Quái để 0.
+@export var crit_chance := 0.0
+## Hệ số sát thương chí mạng (1.5 = 150%).
+@export var crit_damage := 1.5
 
 
 func to_dictionary() -> Dictionary:
@@ -21,4 +25,6 @@ func to_dictionary() -> Dictionary:
 		StatIds.ATTACK_SPEED: attack_speed,
 		StatIds.PICKUP_RADIUS: pickup_radius,
 		StatIds.SKILL_HASTE: skill_haste,
+		StatIds.CRIT_CHANCE: crit_chance,
+		StatIds.CRIT_DAMAGE: crit_damage,
 	}

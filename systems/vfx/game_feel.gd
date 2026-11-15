@@ -40,7 +40,7 @@ func _process(_delta: float) -> void:
 		Engine.time_scale = 1.0
 
 
-func _on_damage_taken(target: Node2D, amount: float, _position: Vector2) -> void:
+func _on_damage_taken(target: Node2D, amount: float, _position: Vector2, _is_critical: bool) -> void:
 	if is_instance_valid(target) and target.is_in_group(Groups.PLAYER):
 		_shake(data.player_hurt_shake, data.player_hurt_shake_time)
 		_hitstop(data.player_hurt_hitstop)

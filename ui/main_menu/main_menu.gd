@@ -106,7 +106,7 @@ func _build_select() -> VBoxContainer:
 func _select_character(character: CharacterData) -> void:
 	_character = character
 	var s := character.base_stats
-	_character_info.text = "%s\nMáu %d · Tốc %d · Công %d" % [character.description, s.max_hp, s.move_speed, s.attack_power]
+	_character_info.text = "%s\nMáu %d · Tốc %d · Công %d · Chí mạng %d%%" % [character.description, s.max_hp, s.move_speed, s.attack_power, roundi(s.crit_chance * 100.0)]
 	_refresh_start()
 
 
