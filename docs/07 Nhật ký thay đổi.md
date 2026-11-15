@@ -7,6 +7,7 @@ tags: [game, nhat-ky]
 
 | Ngày | Hệ thống | Thay đổi | File chính |
 |---|---|---|---|
+| 2026-11-15 | Lớp Samurai | Lớp thứ 4: Trảm (vết cắt), Kiếm khí (nâng cấp to/dài), Thiểm ảnh trảm (lướt chém), Thần võ (biến hình + hào quang). Hệ thống mới: nâng cấp kỹ năng (SkillBonus), chỉ số skill_size, DashComponent.force_dash, effect dash_strike/self_buff, VFX vết cắt. Art tạm samurai | systems/skill, systems/progression, systems/character, systems/vfx, data/*, tools/placeholder_art/samurai.gd |
 | 2026-11-15 | Công cụ | Thông số trong Obsidian: 8 note `docs/Thông số/` tự sinh từ data, sửa cột Giá trị rồi --import ghi vào .tres (kiểm lỗi, không ghi đè sửa chưa áp dụng), file .bat nhấp đúp | tools/stats_sync/, docs/Thông số/, CLAUDE.md |
 | 2026-11-15 | Combat | Chí mạng: chỉ số crit_chance + crit_damage, tung xúc xắc trong DamageCalculator, số vàng to "!", nâng cấp Mắt ưng (+8%), damage_taken thêm is_critical | systems/combat, systems/skill, systems/vfx, core/stat_ids, data/characters, data/upgrades/keen_eye |
 | 2026-11-15 | Giai đoạn 4 | App (menu ↔ trận), menu chính chọn lớp + đấu trường, menu tạm dừng, cài đặt, lưu tiến trình + mở khoá đấu trường, màn kết thúc có thống kê, Đầm lầy độc, thùng gỗ/thùng nổ/bẫy gai, NPC + hộp thoại | core/app, core/save, systems/props, systems/npc, ui/*, data/* |

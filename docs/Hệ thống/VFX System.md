@@ -19,6 +19,7 @@ thu-muc: systems/vfx/
 | `shake_camera.gd` | `ShakeCamera` — Camera2D của Player, rung khi nhận `camera_shake_requested` |
 | `game_feel.gd` + `game_feel_data.gd` | `GameFeel` — rung màn hình + dừng hình (hit-stop). Thông số: `data/feel/game_feel.tres` |
 | `particles/dash_dust.tscn` | Bụi khi lướt |
+| `slash_cut.gd` + `particles/slash_cut.tscn` | Vết cắt: đường sáng mảnh vạch qua mục tiêu khi bị chém (impact_vfx của Trảm, Kiếm khí, Thiểm ảnh trảm) |
 
 ## Luật
 - Không hệ thống nào tự `instantiate` VFX → gửi `EventBus.vfx_requested(scene, pos, rot)`.

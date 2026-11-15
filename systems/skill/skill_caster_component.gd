@@ -18,6 +18,8 @@ const BASIC_SLOT := 0
 var _skills: Array[SkillData] = []
 var _cooldowns: Array[float] = []
 var _cooldown_totals: Array[float] = []
+## Nâng cấp kỹ năng đã nhận: SkillData -> {"damage", "size", "reach"} (cộng dồn).
+var _bonuses := {}
 
 
 func setup(basic_attack: SkillData, skills: Array[SkillData]) -> void:
@@ -47,6 +49,20 @@ func is_ready(slot: int) -> bool:
 	return get_skill(slot) != null and _cooldowns[slot] <= 0.0
 
 
+func has_skill(skill: SkillData) -> bool:
+	return skill != null and skill in _skills
+
+
+## Cộng nâng cấp [param bonus] vào kỹ năng [param skill] (thẻ nâng cấp kỹ năng khi lên cấp).
+func add_skill_bonus(skill: SkillData, bonus: SkillBonus) -> void:
+	if skill == null or bonus == null:
+		return
+	var b: Dictionary = _bonuses.get_or_add(skill, {"damage": 0.0, "size": 0.0, "reach": 0.0})
+	b["damage"] += bonus.damage_percent
+	b["size"] += bonus.size_percent
+	b["reach"] += bonus.reach_percent
+
+
 ## Thi triển kỹ năng ở [param slot] về [param direction].
 ## [param target]: điểm mục tiêu toàn cục (cho nổ vùng at_target); Vector2.INF = không có.
 func try_cast(slot: int, direction: Vector2, target: Vector2 = Vector2.INF) -> bool:
@@ -60,6 +76,9 @@ func try_cast(slot: int, direction: Vector2, target: Vector2 = Vector2.INF) -> b
 	var origin := caster.global_position + cast_offset
 	var aim := direction.normalized() if not direction.is_zero_approx() else Vector2.RIGHT
 	var power := _stat(StatIds.ATTACK_POWER)
+	var bonus: Dictionary = _bonuses.get(skill, {})
+	# Tính hồi chiêu TRƯỚC khi effect chạy (effect tự cường hoá không làm giảm hồi chiêu của chính nó).
+	var total := _cooldown_for(skill)
 	for dir in _fan_directions(skill, aim):
 		var ctx := SkillContext.new()
 		ctx.skill = skill
@@ -70,7 +89,9 @@ func try_cast(slot: int, direction: Vector2, target: Vector2 = Vector2.INF) -> b
 		ctx.attack_power = power
 		ctx.crit_chance = _stat(StatIds.CRIT_CHANCE)
 		ctx.crit_damage = _stat(StatIds.CRIT_DAMAGE)
-		ctx.damage = skill.base_damage + power * skill.power_ratio
+		ctx.damage = (skill.base_damage + power * skill.power_ratio) * (1.0 + bonus.get("damage", 0.0))
+		ctx.size = (1.0 + _stat(StatIds.SKILL_SIZE)) * (1.0 + bonus.get("size", 0.0))
+		ctx.reach = 1.0 + bonus.get("reach", 0.0)
 		ctx.target_team = PhysicsLayers.opponent(team)
 		var effect := skill.effect_scene.instantiate() as SkillEffect
 		effect.setup(ctx)
@@ -80,7 +101,6 @@ func try_cast(slot: int, direction: Vector2, target: Vector2 = Vector2.INF) -> b
 		EventBus.vfx_requested.emit(skill.cast_vfx, origin, aim.angle())
 	EventBus.skill_cast.emit(skill, origin)
 
-	var total := _cooldown_for(skill)
 	_cooldowns[slot] = total
 	_cooldown_totals[slot] = total
 	return true

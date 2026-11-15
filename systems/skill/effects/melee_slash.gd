@@ -13,7 +13,7 @@ func _ready() -> void:
 	global_position = context.origin + context.direction * context.skill.spawn_distance
 	rotation = context.direction.angle()
 	apply_texture(_sprite)
-	_hitbox.scale = Vector2.ONE * context.skill.effect_scale
+	_hitbox.scale = Vector2.ONE * size_factor()
 	configure_hitbox(_hitbox)
 	_hitbox.hit_landed.connect(_on_hit_landed)
 

@@ -7,6 +7,7 @@ const STAT_NAMES := {
 	"max_hp": "Máu tối đa", "move_speed": "Tốc độ chạy", "attack_power": "Sức tấn công",
 	"armor": "Giáp", "attack_speed": "Tốc đánh", "pickup_radius": "Tầm hút đồ",
 	"skill_haste": "Giảm hồi chiêu", "crit_chance": "Tỉ lệ chí mạng", "crit_damage": "Sát thương chí mạng",
+	"skill_size": "Cỡ kỹ năng",
 }
 
 const STATS := [
@@ -19,6 +20,7 @@ const STATS := [
 	["skill_haste", "Giảm hồi chiêu", "0.25 → hồi chiêu chia 1.25", false],
 	["crit_chance", "Tỉ lệ chí mạng", "0.05 = 5%", true],
 	["crit_damage", "Sát thương chí mạng", "1.5 = 150% sát thương", true],
+	["skill_size", "Cỡ kỹ năng", "0.4 = mọi đòn/kỹ năng to hơn 40%", false],
 ]
 
 const ENEMY_STATS := [
@@ -175,4 +177,14 @@ const GAME_FEEL := [
 	["reaction_shake_time", "Phản ứng nguyên tố: thời gian rung", "giây", true],
 	["dash_shake", "Lướt: rung", "px", true],
 	["dash_shake_time", "Lướt: thời gian rung", "giây", true],
+]
+
+const UPGRADE_LIMIT := [
+	["max_stacks", "Chọn tối đa", "số lần trong 1 trận (0 = không giới hạn)", false],
+]
+
+const SKILL_BONUS := [
+	["damage_percent", "Kỹ năng: + sát thương", "0.15 = +15% mỗi lần chọn", true],
+	["size_percent", "Kỹ năng: + kích thước", "0.25 = to hơn 25% mỗi lần chọn", true],
+	["reach_percent", "Kỹ năng: + tầm bay/lướt", "0.25 = xa hơn 25% mỗi lần chọn", true],
 ]

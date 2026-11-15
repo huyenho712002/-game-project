@@ -16,10 +16,10 @@ tags: [thong-so, tu-dong]
 | Tên hiển thị | Giáp xương |  | `display_name` |
 | Ô trang bị | armor | chọn: weapon, armor, helmet, accessory | `slot` |
 | Mô tả | +30 máu, +1 giáp |  | `description` |
-| Chỉ số #1 | max_hp | Máu tối đa · chọn: max_hp, move_speed, attack_power, armor, attack_speed, pickup_radius, skill_haste, crit_chance, crit_damage | `modifiers/0/stat` |
+| Chỉ số #1 | max_hp | Máu tối đa · chọn: max_hp, move_speed, attack_power, armor, attack_speed, pickup_radius, skill_haste, crit_chance, crit_damage, skill_size | `modifiers/0/stat` |
 | #1 cộng thẳng | 30 | +5 = cộng 5 điểm | `modifiers/0/flat` |
 | #1 cộng % | 0 | 0.2 = +20%, -0.4 = -40% | `modifiers/0/percent` |
-| Chỉ số #2 | armor | Giáp · chọn: max_hp, move_speed, attack_power, armor, attack_speed, pickup_radius, skill_haste, crit_chance, crit_damage | `modifiers/1/stat` |
+| Chỉ số #2 | armor | Giáp · chọn: max_hp, move_speed, attack_power, armor, attack_speed, pickup_radius, skill_haste, crit_chance, crit_damage, skill_size | `modifiers/1/stat` |
 | #2 cộng thẳng | 1 | +5 = cộng 5 điểm | `modifiers/1/flat` |
 | #2 cộng % | 0 | 0.2 = +20%, -0.4 = -40% | `modifiers/1/percent` |
 | Lấy ở đâu | rơi từ: Kỵ sĩ xương | *(chỉ xem)* |  |
@@ -32,10 +32,10 @@ tags: [thong-so, tu-dong]
 | Tên hiển thị | Lưỡi lửa |  | `display_name` |
 | Ô trang bị | weapon | chọn: weapon, armor, helmet, accessory | `slot` |
 | Mô tả | +7 tấn công, +10% tốc đánh |  | `description` |
-| Chỉ số #1 | attack_power | Sức tấn công · chọn: max_hp, move_speed, attack_power, armor, attack_speed, pickup_radius, skill_haste, crit_chance, crit_damage | `modifiers/0/stat` |
+| Chỉ số #1 | attack_power | Sức tấn công · chọn: max_hp, move_speed, attack_power, armor, attack_speed, pickup_radius, skill_haste, crit_chance, crit_damage, skill_size | `modifiers/0/stat` |
 | #1 cộng thẳng | 7 | +5 = cộng 5 điểm | `modifiers/0/flat` |
 | #1 cộng % | 0 | 0.2 = +20%, -0.4 = -40% | `modifiers/0/percent` |
-| Chỉ số #2 | attack_speed | Tốc đánh · chọn: max_hp, move_speed, attack_power, armor, attack_speed, pickup_radius, skill_haste, crit_chance, crit_damage | `modifiers/1/stat` |
+| Chỉ số #2 | attack_speed | Tốc đánh · chọn: max_hp, move_speed, attack_power, armor, attack_speed, pickup_radius, skill_haste, crit_chance, crit_damage, skill_size | `modifiers/1/stat` |
 | #2 cộng thẳng | 0 | +5 = cộng 5 điểm | `modifiers/1/flat` |
 | #2 cộng % | 0.1 | 0.2 = +20%, -0.4 = -40% | `modifiers/1/percent` |
 | Lấy ở đâu | rơi từ: Kỵ sĩ xương, rơi từ: Chúa tể Tro tàn | *(chỉ xem)* |  |
@@ -48,7 +48,7 @@ tags: [thong-so, tu-dong]
 | Tên hiển thị | Mũ sắt |  | `display_name` |
 | Ô trang bị | helmet | chọn: weapon, armor, helmet, accessory | `slot` |
 | Mô tả | +3 giáp |  | `description` |
-| Chỉ số #1 | armor | Giáp · chọn: max_hp, move_speed, attack_power, armor, attack_speed, pickup_radius, skill_haste, crit_chance, crit_damage | `modifiers/0/stat` |
+| Chỉ số #1 | armor | Giáp · chọn: max_hp, move_speed, attack_power, armor, attack_speed, pickup_radius, skill_haste, crit_chance, crit_damage, skill_size | `modifiers/0/stat` |
 | #1 cộng thẳng | 3 | +5 = cộng 5 điểm | `modifiers/0/flat` |
 | #1 cộng % | 0 | 0.2 = +20%, -0.4 = -40% | `modifiers/0/percent` |
 | Lấy ở đâu | rơi từ: Kỵ sĩ xương | *(chỉ xem)* |  |
@@ -61,10 +61,10 @@ tags: [thong-so, tu-dong]
 | Tên hiển thị | Giáp da |  | `display_name` |
 | Ô trang bị | armor | chọn: weapon, armor, helmet, accessory | `slot` |
 | Mô tả |  |  | `description` |
-| Chỉ số #1 | armor | Giáp · chọn: max_hp, move_speed, attack_power, armor, attack_speed, pickup_radius, skill_haste, crit_chance, crit_damage | `modifiers/0/stat` |
+| Chỉ số #1 | armor | Giáp · chọn: max_hp, move_speed, attack_power, armor, attack_speed, pickup_radius, skill_haste, crit_chance, crit_damage, skill_size | `modifiers/0/stat` |
 | #1 cộng thẳng | 1 | +5 = cộng 5 điểm | `modifiers/0/flat` |
 | #1 cộng % | 0 | 0.2 = +20%, -0.4 = -40% | `modifiers/0/percent` |
-| Chỉ số #2 | max_hp | Máu tối đa · chọn: max_hp, move_speed, attack_power, armor, attack_speed, pickup_radius, skill_haste, crit_chance, crit_damage | `modifiers/1/stat` |
+| Chỉ số #2 | max_hp | Máu tối đa · chọn: max_hp, move_speed, attack_power, armor, attack_speed, pickup_radius, skill_haste, crit_chance, crit_damage, skill_size | `modifiers/1/stat` |
 | #2 cộng thẳng | 10 | +5 = cộng 5 điểm | `modifiers/1/flat` |
 | #2 cộng % | 0 | 0.2 = +20%, -0.4 = -40% | `modifiers/1/percent` |
 | Lấy ở đâu | khởi đầu: Chiến binh, khởi đầu: Thợ săn | *(chỉ xem)* |  |
@@ -77,7 +77,7 @@ tags: [thong-so, tu-dong]
 | Tên hiển thị | Kiếm gỉ |  | `display_name` |
 | Ô trang bị | weapon | chọn: weapon, armor, helmet, accessory | `slot` |
 | Mô tả |  |  | `description` |
-| Chỉ số #1 | attack_power | Sức tấn công · chọn: max_hp, move_speed, attack_power, armor, attack_speed, pickup_radius, skill_haste, crit_chance, crit_damage | `modifiers/0/stat` |
+| Chỉ số #1 | attack_power | Sức tấn công · chọn: max_hp, move_speed, attack_power, armor, attack_speed, pickup_radius, skill_haste, crit_chance, crit_damage, skill_size | `modifiers/0/stat` |
 | #1 cộng thẳng | 4 | +5 = cộng 5 điểm | `modifiers/0/flat` |
 | #1 cộng % | 0 | 0.2 = +20%, -0.4 = -40% | `modifiers/0/percent` |
 | Lấy ở đâu | khởi đầu: Chiến binh | *(chỉ xem)* |  |
@@ -90,10 +90,10 @@ tags: [thong-so, tu-dong]
 | Tên hiển thị | Áo choàng gió |  | `display_name` |
 | Ô trang bị | accessory | chọn: weapon, armor, helmet, accessory | `slot` |
 | Mô tả | +12% tốc chạy, -15% hồi chiêu |  | `description` |
-| Chỉ số #1 | move_speed | Tốc độ chạy · chọn: max_hp, move_speed, attack_power, armor, attack_speed, pickup_radius, skill_haste, crit_chance, crit_damage | `modifiers/0/stat` |
+| Chỉ số #1 | move_speed | Tốc độ chạy · chọn: max_hp, move_speed, attack_power, armor, attack_speed, pickup_radius, skill_haste, crit_chance, crit_damage, skill_size | `modifiers/0/stat` |
 | #1 cộng thẳng | 0 | +5 = cộng 5 điểm | `modifiers/0/flat` |
 | #1 cộng % | 0.12 | 0.2 = +20%, -0.4 = -40% | `modifiers/0/percent` |
-| Chỉ số #2 | skill_haste | Giảm hồi chiêu · chọn: max_hp, move_speed, attack_power, armor, attack_speed, pickup_radius, skill_haste, crit_chance, crit_damage | `modifiers/1/stat` |
+| Chỉ số #2 | skill_haste | Giảm hồi chiêu · chọn: max_hp, move_speed, attack_power, armor, attack_speed, pickup_radius, skill_haste, crit_chance, crit_damage, skill_size | `modifiers/1/stat` |
 | #2 cộng thẳng | 0.15 | +5 = cộng 5 điểm | `modifiers/1/flat` |
 | #2 cộng % | 0 | 0.2 = +20%, -0.4 = -40% | `modifiers/1/percent` |
 | Lấy ở đâu | rơi từ: Kỵ sĩ xương, rơi từ: Chúa tể Tro tàn | *(chỉ xem)* |  |

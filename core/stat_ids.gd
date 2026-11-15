@@ -22,3 +22,5 @@ const SKILL_HASTE := &"skill_haste"
 const CRIT_CHANCE := &"crit_chance"
 ## Hệ số sát thương chí mạng: 1.5 = đòn chí mạng gây 150% sát thương.
 const CRIT_DAMAGE := &"crit_damage"
+## Cỡ kỹ năng: 0.4 = mọi đòn/kỹ năng to hơn 40% (hình + vùng trúng).
+const SKILL_SIZE := &"skill_size"

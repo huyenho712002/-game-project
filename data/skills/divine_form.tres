@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://systems/skill/skill_data.gd" id="1"]
+[ext_resource type="PackedScene" path="res://systems/skill/effects/self_buff.tscn" id="2"]
+[ext_resource type="Script" path="res://systems/status/status_effect_data.gd" id="3"]
+[ext_resource type="Resource" path="res://data/status/divine_form.tres" id="4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/icons/divine_form.png" id="icon"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/level_up.wav" id="sound"]
+
+[resource]
+script = ExtResource("1")
+id = &"divine_form"
+display_name = "Thần võ"
+description = "Biến hình: hào quang thần thánh bao quanh, mọi đòn và kỹ năng mạnh hơn, nhanh hơn, to hơn."
+icon = ExtResource("icon")
+cast_sound = ExtResource("sound")
+effect_scene = ExtResource("2")
+cooldown = 30.0
+statuses = Array[ExtResource("3")]([ExtResource("4")])

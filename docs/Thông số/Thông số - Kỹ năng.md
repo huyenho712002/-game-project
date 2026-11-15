@@ -235,6 +235,78 @@ Thông số hiếm (xuyên, nảy, số đạn...) chỉ hiện khi kỹ năng c
 | Kỹ năng nối tiếp | Tia sét lan | *(chỉ xem)* |  |
 | Dùng bởi | Thợ săn | *(chỉ xem)* |  |
 
+## Lớp Samurai
+
+### Trảm · `quick_slash`
+
+%% res://data/skills/quick_slash.tres %%
+| Thông số | Giá trị | Giải thích | Mã |
+|---|---:|---|---|
+| Tên hiển thị | Trảm |  | `display_name` |
+| Mô tả | Nhát katana mảnh, cực nhanh. Trúng địch để lại vết cắt. |  | `description` |
+| Hồi chiêu | 0.26 | giây | `cooldown` |
+| Sát thương gốc | 3 | sát thương = gốc + công × hệ số | `base_damage` |
+| Hệ số công | 0.9 | 1 = 100% sức tấn công | `power_ratio` |
+| Đẩy lùi | 90 | px/giây | `knockback` |
+| Nguyên tố | none | chọn: none, fire, ice, lightning | `element` |
+| Theo tốc đánh | có | có = hồi chiêu giảm theo Tốc đánh | `scales_with_attack_speed` |
+| Thời gian tồn tại | 0.12 | giây | `lifetime` |
+| Khoảng cách ra chiêu | 3 | px tính từ người | `spawn_distance` |
+| Độ to hiệu ứng | 1.1 | 1 = gốc | `effect_scale` |
+| Dùng bởi | Samurai | *(chỉ xem)* |  |
+
+### Kiếm khí · `sword_wave`
+
+%% res://data/skills/sword_wave.tres %%
+| Thông số | Giá trị | Giải thích | Mã |
+|---|---:|---|---|
+| Tên hiển thị | Kiếm khí |  | `display_name` |
+| Mô tả | Chém mạnh ra trước, phóng lưỡi kiếm khí xuyên qua mọi kẻ địch. Nâng cấp: dài và to hơn. |  | `description` |
+| Hồi chiêu | 3 | giây | `cooldown` |
+| Sát thương gốc | 14 | sát thương = gốc + công × hệ số | `base_damage` |
+| Hệ số công | 1.6 | 1 = 100% sức tấn công | `power_ratio` |
+| Đẩy lùi | 160 | px/giây | `knockback` |
+| Nguyên tố | none | chọn: none, fire, ice, lightning | `element` |
+| Xuyên | 99 | số mục tiêu xuyên qua thêm | `pierce` |
+| Tốc độ bay | 380 | px/giây | `speed` |
+| Tầm bay | 190 | px | `max_distance` |
+| Khoảng cách ra chiêu | 10 | px tính từ người | `spawn_distance` |
+| Dùng bởi | Samurai | *(chỉ xem)* |  |
+
+### Thiểm ảnh trảm · `shadow_dash`
+
+%% res://data/skills/shadow_dash.tres %%
+| Thông số | Giá trị | Giải thích | Mã |
+|---|---:|---|---|
+| Tên hiển thị | Thiểm ảnh trảm |  | `display_name` |
+| Mô tả | Lướt vụt qua kẻ địch, để lại đường cắt. Một nhịp sau đường cắt loé sáng, gây sát thương lớn. |  | `description` |
+| Hồi chiêu | 8 | giây | `cooldown` |
+| Sát thương gốc | 30 | sát thương = gốc + công × hệ số | `base_damage` |
+| Hệ số công | 2.4 | 1 = 100% sức tấn công | `power_ratio` |
+| Đẩy lùi | 60 | px/giây | `knockback` |
+| Nguyên tố | none | chọn: none, fire, ice, lightning | `element` |
+| Tốc độ bay | 950 | px/giây | `speed` |
+| Tầm bay | 150 | px | `max_distance` |
+| Thời gian tồn tại | 0.1 | giây | `lifetime` |
+| Bán kính | 14 | px (nổ vùng) | `radius` |
+| Báo trước | 0.22 | giây hiện vòng cảnh báo trước khi nổ | `telegraph_time` |
+| Dùng bởi | Samurai | *(chỉ xem)* |  |
+
+### Thần võ · `divine_form`
+
+%% res://data/skills/divine_form.tres %%
+| Thông số | Giá trị | Giải thích | Mã |
+|---|---:|---|---|
+| Tên hiển thị | Thần võ |  | `display_name` |
+| Mô tả | Biến hình: hào quang thần thánh bao quanh, mọi đòn và kỹ năng mạnh hơn, nhanh hơn, to hơn. |  | `description` |
+| Hồi chiêu | 30 | giây | `cooldown` |
+| Sát thương gốc | 0 | sát thương = gốc + công × hệ số | `base_damage` |
+| Hệ số công | 1 | 1 = 100% sức tấn công | `power_ratio` |
+| Đẩy lùi | 0 | px/giây | `knockback` |
+| Nguyên tố | none | chọn: none, fire, ice, lightning | `element` |
+| Gây hiệu ứng | Thần võ | *(chỉ xem)* |  |
+| Dùng bởi | Samurai | *(chỉ xem)* |  |
+
 ## Kỹ năng quái và boss
 
 ### Tên xương · `bone_arrow`

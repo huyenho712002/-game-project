@@ -18,6 +18,7 @@ func _ready() -> void:
 	rotation = context.direction.angle()
 	apply_texture(_sprite)
 	_tint_by_element()
+	_hitbox.scale = Vector2.ONE * size_factor()
 	configure_hitbox(_hitbox)
 	_hitbox.hit_landed.connect(_on_hit_landed)
 	_hitbox.body_entered.connect(_on_body_entered)
@@ -42,7 +43,7 @@ func _physics_process(delta: float) -> void:
 	var step := context.skill.speed * delta
 	global_position += context.direction * step
 	_traveled += step
-	if _traveled >= context.skill.max_distance:
+	if _traveled >= context.skill.max_distance * context.reach:
 		_finish(false)
 
 

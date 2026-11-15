@@ -7,9 +7,11 @@ extends Node
 
 ## Đổi thời lượng: thêm --smoke-seconds=120 sau --smoke-test
 ## Thử lớp/đấu trường/đợt: --smoke-class=mage --smoke-arena=arena_03 --smoke-wave=3 ; bất tử: --smoke-god
-## Chụp màn hình (KHÔNG dùng --headless): thêm --smoke-screenshot=D:/duong/dan/anh.png
+## Chụp màn hình (KHÔNG dùng --headless): thêm --smoke-screenshot=D:/duong/dan/anh.png [--smoke-shot-at=14]
 const DEFAULT_DURATION := 40.0
 const SCREENSHOT_AT := 9.0
+## Giây chụp ảnh (đổi bằng --smoke-shot-at=14).
+var _shot_at := SCREENSHOT_AT
 
 var _duration := DEFAULT_DURATION
 var _screenshot_path := ""
@@ -41,6 +43,8 @@ func _ready() -> void:
 			_duration = arg.get_slice("=", 1).to_float()
 		elif arg.begins_with("--smoke-screenshot="):
 			_screenshot_path = arg.get_slice("=", 1)
+		elif arg.begins_with("--smoke-shot-at="):
+			_shot_at = arg.get_slice("=", 1).to_float()
 		elif arg == "--smoke-god":
 			_god = true
 	EventBus.enemy_died.connect(func(_id: StringName, _p: Vector2, _e: int) -> void: _kills += 1)
@@ -76,7 +80,7 @@ func _process(delta: float) -> void:
 	_elapsed += delta
 	_drive_bot()
 	_test_ui()
-	if _screenshot_path != "" and _elapsed >= SCREENSHOT_AT:
+	if _screenshot_path != "" and _elapsed >= _shot_at:
 		get_viewport().get_texture().get_image().save_png(_screenshot_path)
 		print("[SMOKE] đã chụp màn hình: ", _screenshot_path)
 		_screenshot_path = ""

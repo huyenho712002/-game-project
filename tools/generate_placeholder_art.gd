@@ -12,6 +12,7 @@ const P := preload("res://tools/placeholder_art/painter.gd")
 const Characters := preload("res://tools/placeholder_art/characters.gd")
 const Items := preload("res://tools/placeholder_art/items.gd")
 const Equipment := preload("res://tools/placeholder_art/equipment.gd")
+const Samurai := preload("res://tools/placeholder_art/samurai.gd")
 
 
 func _init() -> void:
@@ -21,6 +22,7 @@ func _init() -> void:
 	_icons()
 	_vfx()
 	Equipment.generate_all()
+	Samurai.generate_all()
 	Items.floor_tile("tiles/floor_stone.png", Color("231d2b"), Color("110d16"), 1337)
 	Items.floor_tile("tiles/floor_swamp.png", Color("1e2a22"), Color("0c120e"), 4242, Color("2f4a26"))
 	Items.floor_tile("tiles/floor_ash.png", Color("2c1e1c"), Color("140a0a"), 777, Color("4a2418"))

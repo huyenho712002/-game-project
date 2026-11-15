@@ -21,7 +21,7 @@ thu-muc: systems/character/
 - `StatsComponent.setup(base)`, `get_stat(StatIds.X)`, `add_modifiers(source, mods)`, `set_modifiers(source, mods)`, `remove_source(source)`; signal `stat_changed(stat, value)`
 - `HealthComponent.take_damage(amount)`, `heal(amount)`, `current`, `maximum`, `is_dead`; signals `health_changed`, `damaged`, `died`
 - `Player.set_camera_limits(rect)`, `facing`, `stats`, `health`, `equipment`, `caster`, `dash`
-- `DashComponent.try_dash(dir)`, `is_dashing()`, `get_velocity()`; signal `dash_started`
+- `DashComponent.try_dash(dir)`, `force_dash(dir, speed, time, invincible)` (kỹ năng lướt — không tốn hồi chiêu lướt), `is_dashing()`, `get_velocity()`; signal `dash_started`
 
 ## Nguồn modifier
 | Nguồn | Ai đặt |
@@ -31,7 +31,7 @@ thu-muc: systems/character/
 | `upgrades` | ProgressionSystem |
 
 ## Chỉ số
-`max_hp`, `move_speed`, `attack_power`, `armor`, `attack_speed`, `pickup_radius` (tầm hút vật phẩm), `skill_haste` (giảm hồi chiêu), `crit_chance` (tỉ lệ chí mạng), `crit_damage` (hệ số chí mạng)
+`max_hp`, `move_speed`, `attack_power`, `armor`, `attack_speed`, `pickup_radius` (tầm hút vật phẩm), `skill_haste` (giảm hồi chiêu), `crit_chance` (tỉ lệ chí mạng), `crit_damage` (hệ số chí mạng), `skill_size` (cỡ kỹ năng — Thần võ +0.4)
 
 ## Tín hiệu EventBus
 Phát: `player_spawned`, `player_health_changed`, `player_died`, `player_skills_changed`, `player_dashed`, `dash_cooldown_changed`
