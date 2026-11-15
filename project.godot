@@ -11,8 +11,8 @@ config_version=5
 [application]
 
 config/name="Game Project"
-run/main_scene="res://core/app/app.tscn"
 config/description="Đấu trường Tro tàn — pixel action RPG"
+run/main_scene="res://core/app/app.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
