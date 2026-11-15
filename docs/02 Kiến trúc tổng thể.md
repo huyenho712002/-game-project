@@ -94,7 +94,7 @@ File: `core/event_bus.gd`. **Thêm/sửa signal phải cập nhật bảng này.
 | `player_dashed(position, direction)` | Player | AudioSystem, VfxSpawner, GameFeel |
 | `dash_cooldown_changed(remaining, total)` | Player (DashComponent) | HUD |
 | `player_equipment_changed(slot, item_name)` | Player | HUD (thông báo) |
-| `damage_taken(target, amount, position)` | HurtboxComponent, StatusComponent | VfxSpawner |
+| `damage_taken(target, amount, position, is_critical)` | HurtboxComponent, StatusComponent | VfxSpawner, GameFeel, AudioSystem |
 | `enemy_died(enemy_id, position, exp_reward)` | Enemy | PickupSpawner, VfxSpawner, AudioSystem, GameFeel |
 | `equipment_dropped(item, position)` | Enemy | PickupSpawner |
 | `enemy_spawn_requested(enemy, position)` | BossBrain | WaveSpawner |

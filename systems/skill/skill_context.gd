@@ -12,6 +12,9 @@ var direction := Vector2.RIGHT
 var target_point := Vector2.INF
 ## Sức tấn công của người thi triển lúc ra chiêu (để tính sát thương kỹ năng nối tiếp).
 var attack_power := 0.0
+## Chí mạng của người thi triển lúc ra chiêu.
+var crit_chance := 0.0
+var crit_damage := 1.5
 ## Sát thương thô đã tính từ chỉ số người dùng.
 var damage := 0.0
 var target_team: PhysicsLayers.Team = PhysicsLayers.Team.ENEMY
@@ -26,6 +29,8 @@ func derive(next_skill: SkillData, at: Vector2) -> SkillContext:
 	ctx.direction = direction
 	ctx.target_point = at
 	ctx.attack_power = attack_power
+	ctx.crit_chance = crit_chance
+	ctx.crit_damage = crit_damage
 	ctx.damage = next_skill.base_damage + attack_power * next_skill.power_ratio
 	ctx.target_team = target_team
 	return ctx

@@ -19,6 +19,8 @@ move_speed = 95.0
 attack_power = 10.0
 armor = 0.0
 attack_speed = 1.0
+crit_chance = 0.05
+crit_damage = 1.5
 
 [resource]
 script = ExtResource("1")

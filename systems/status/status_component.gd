@@ -77,7 +77,7 @@ func _deal_tick_damage(data: StatusEffectData) -> void:
 	health.take_damage(data.damage_per_tick)
 	var owner_node := get_parent() as Node2D
 	if owner_node:
-		EventBus.damage_taken.emit(owner_node, data.damage_per_tick, owner_node.global_position)
+		EventBus.damage_taken.emit(owner_node, data.damage_per_tick, owner_node.global_position, false)
 
 
 func _remove(id: StringName) -> void:

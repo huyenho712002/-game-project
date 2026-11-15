@@ -17,6 +17,7 @@ var _elapsed := 0.0
 var _kills := 0
 var _level_ups := 0
 var _damage_events := 0
+var _crits := 0
 var _waves := 0
 var _pickups := 0
 var _dashes := 0
@@ -43,7 +44,10 @@ func _ready() -> void:
 		elif arg == "--smoke-god":
 			_god = true
 	EventBus.enemy_died.connect(func(_id: StringName, _p: Vector2, _e: int) -> void: _kills += 1)
-	EventBus.damage_taken.connect(func(_t: Node2D, _a: float, _p: Vector2) -> void: _damage_events += 1)
+	EventBus.damage_taken.connect(func(_t: Node2D, _a: float, _p: Vector2, crit: bool) -> void:
+		_damage_events += 1
+		if crit:
+			_crits += 1)
 	EventBus.wave_started.connect(func(_n: int, _t: int) -> void: _waves += 1)
 	EventBus.pickup_collected.connect(func(_k: StringName, _p: Vector2) -> void: _pickups += 1)
 	EventBus.player_dashed.connect(func(_p: Vector2, _d: Vector2) -> void: _dashes += 1)
@@ -166,8 +170,8 @@ func _finish() -> void:
 	_finishing = true
 	set_process(false)
 	_release_all()
-	print("[SMOKE] %.1fs | kết quả: %s | đợt: %d | giết: %d | lên cấp: %d | lượt trúng đòn: %d | nhặt: %d | lướt: %d | phản ứng: %d | pha boss: %d | trang bị: %d | hội thoại: %d | tạm dừng: %d | số trận: %d" % [
-		_elapsed, _result, _waves, _kills, _level_ups, _damage_events, _pickups, _dashes, _reactions, _boss_phases, _items, _dialogues, _pause_opened, _games_started])
+	print("[SMOKE] %.1fs | kết quả: %s | đợt: %d | giết: %d | lên cấp: %d | lượt trúng đòn: %d | chí mạng: %d | nhặt: %d | lướt: %d | phản ứng: %d | pha boss: %d | trang bị: %d | hội thoại: %d | tạm dừng: %d | số trận: %d" % [
+		_elapsed, _result, _waves, _kills, _level_ups, _damage_events, _crits, _pickups, _dashes, _reactions, _boss_phases, _items, _dialogues, _pause_opened, _games_started])
 	# Công cụ kiểm tra (không phải code game): đóng băng trận để không phát thêm âm thanh,
 	# dừng hết âm và chờ AudioServer giải phóng trước khi thoát (tránh báo rò rỉ).
 	get_tree().paused = true

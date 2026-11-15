@@ -16,6 +16,14 @@ func show_text(text: String, color: Color) -> void:
 	_label.text = text
 
 
+## Số chí mạng: to hơn, vàng, có dấu "!".
+func show_critical(amount: float, color: Color) -> void:
+	z_index += 1
+	scale = Vector2(1.5, 1.5)
+	show_amount(amount, color)
+	_label.text += "!"
+
+
 func show_amount(amount: float, color: Color) -> void:
 	_label.text = str(roundi(amount))
 	_label.modulate = color

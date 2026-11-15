@@ -96,7 +96,7 @@ func _on_skill_cast(skill: SkillData, _position: Vector2) -> void:
 	play(skill.cast_sound, 0.08)
 
 
-func _on_damage_taken(target: Node2D, _amount: float, _position: Vector2) -> void:
+func _on_damage_taken(target: Node2D, _amount: float, _position: Vector2, _is_critical: bool) -> void:
 	if is_instance_valid(target) and target.is_in_group(Groups.PLAYER):
 		play(bank.player_hurt, 0.03)
 	else:

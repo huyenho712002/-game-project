@@ -18,3 +18,7 @@ const ATTACK_SPEED := &"attack_speed"
 const PICKUP_RADIUS := &"pickup_radius"
 ## Giảm hồi chiêu kỹ năng: 0.25 = hồi chiêu chia cho 1.25.
 const SKILL_HASTE := &"skill_haste"
+## Tỉ lệ chí mạng: 0.1 = 10% mỗi đòn trúng gây chí mạng.
+const CRIT_CHANCE := &"crit_chance"
+## Hệ số sát thương chí mạng: 1.5 = đòn chí mạng gây 150% sát thương.
+const CRIT_DAMAGE := &"crit_damage"

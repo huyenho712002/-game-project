@@ -18,6 +18,8 @@ func configure_hitbox(hitbox: HitboxComponent) -> void:
 	hitbox.knockback = context.skill.knockback
 	hitbox.statuses = context.skill.statuses
 	hitbox.element = StringName(context.skill.element)
+	hitbox.crit_chance = context.crit_chance
+	hitbox.crit_damage = context.crit_damage
 	hitbox.source = context.caster
 
 
@@ -30,6 +32,8 @@ func make_damage_info(direction: Vector2) -> DamageInfo:
 	info.knockback = context.skill.knockback
 	info.statuses = context.skill.statuses
 	info.element = StringName(context.skill.element)
+	info.crit_chance = context.crit_chance
+	info.crit_damage = context.crit_damage
 	return info
 
 
