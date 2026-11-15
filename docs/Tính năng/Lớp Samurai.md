@@ -4,7 +4,7 @@ trang_thai: Xong
 giai_doan: 5
 he_thong: "[[Skill System]]"
 nhanh: "tinh-nang/character-samurai"
-commit: ""
+commit: "96cdc5b"
 ---
 # Lớp Samurai
 
