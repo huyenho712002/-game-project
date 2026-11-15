@@ -38,6 +38,7 @@ Không đoán. Nếu tài liệu và code mâu thuẫn: **code là sự thật**
 0. `git status` — nếu còn thay đổi chưa commit từ trước, hỏi người dùng có commit lại thành mốc trước khi làm không. KHÔNG bắt đầu sửa trên nền chưa có mốc.
    - Thay đổi đó thường là **người dùng tự sửa** (Godot editor, Obsidian). Đọc `git diff`, tóm tắt bằng lời cho họ, hỏi commit thành mốc `[Người dùng] mô tả`, rồi chạy import + smoke test (bước 3) để kiểm tra.
    - Người dùng sửa con số trong note (`docs/Thiết kế/`, `docs/Hệ thống/`) → cập nhật `data/*.tres` cho khớp (dữ liệu là sự thật).
+   - **Thông số** (`docs/Thông số/*.md`, tự sinh): chạy `stats_sync --check` (mục 5). Có khác biệt → note bị sửa trong git = người dùng sửa note → `--import`; `.tres` bị sửa (Godot/VS Code) → `--export`. Người dùng nói *"áp dụng thông số"* → `--import` → smoke test → commit `[Thông số] ...`.
    - Người dùng nói *"làm yêu cầu trong Obsidian"* → đọc `docs/Yêu cầu cho AI.md`, làm từng mục `- [ ]`, xong đánh `- [x]` + ghi mã commit.
    - Người dùng nói *"làm phiếu <tên>"* → đọc `docs/Tính năng/<tên>.md`, đặt `trang_thai: Đang làm` + `nhanh`, làm xong đặt `trang_thai: Xong` + `commit`. Phiếu thiếu thông tin (Mục tiêu / Cách hoạt động / Con số) → hỏi lại trước khi làm.
    - Tính năng mới người dùng nói miệng → tạo phiếu trong `docs/Tính năng/` (theo `docs/Mẫu/Phiếu tính năng.md`) rồi mới làm.
@@ -51,7 +52,7 @@ Không đoán. Nếu tài liệu và code mâu thuẫn: **code là sự thật**
    ```
    Smoke test phải in dòng `[SMOKE] ...` và không có `SCRIPT ERROR` / `ERROR`.
    Muốn xem hình: bỏ `--headless`, thêm `--smoke-screenshot=<đường_dẫn.png>`.
-4. **Cập nhật tài liệu**: note của hệ thống đã sửa (API/file/trạng thái) + thêm 1 dòng vào `docs/07 Nhật ký thay đổi.md` (ngày, hệ thống, nội dung, file).
+4. **Cập nhật tài liệu**: đã sửa `data/*.tres` hoặc thêm thuộc tính dữ liệu → `stats_sync --export` (thuộc tính mới: thêm nhãn vào `tools/stats_sync/field_specs.gd`). Note của hệ thống đã sửa (API/file/trạng thái) + thêm 1 dòng vào `docs/07 Nhật ký thay đổi.md` (ngày, hệ thống, nội dung, file).
 5. Smoke test qua → **commit** (1 thay đổi = 1 commit), message tiếng Việt dạng `[Hệ thống] mô tả ngắn`, ví dụ `[Skill] Thêm kỹ năng Hoả cầu`.
 6. Đang ở nhánh tính năng và tính năng đã xong → `git switch main` → `git merge --no-ff <nhánh>` (giữ hình nhánh trong sơ đồ) → smoke test lại → `git push origin main <nhánh>`.
 7. Báo người dùng: đã làm gì, đã kiểm tra thế nào, mã commit, nhánh, đã push chưa, còn gì chưa xong.
@@ -66,6 +67,7 @@ Không đoán. Nếu tài liệu và code mâu thuẫn: **code là sự thật**
 
 - Godot: `D:\Tools\Godot\Godot_v4.7.2-stable_win64.exe`. Main scene: `core/app/app.tscn` (App: menu ↔ trận).
 - Smoke test thêm tham số: `--smoke-class=mage --smoke-arena=arena_03 --smoke-wave=3 --smoke-god --smoke-seconds=120`; ảnh menu (không headless): `--smoke-menu-shot=<png>`. Đụng tới boss / lớp / đấu trường → chạy đúng tham số đó.
+- Thông số Obsidian ↔ data: `Godot --headless --path . res://tools/stats_sync/stats_sync.tscn -- --check | --import | --export [--force]`. Import có lỗi → không ghi gì. Export bỏ qua note có sửa tay chưa áp dụng (trừ `--force`). Người dùng tự chạy được: `tools/stats_sync/ap_dung_thong_so.bat`.
 - Art/âm tạm: `tools/generate_placeholder_art.gd`, `tools/generate_placeholder_sfx.gd` — KHÔNG chạy lại khi đã có art/âm thật (ghi đè).
 - MCP server `godot` (khai báo trong `.mcp.json`, cần Node.js): chạy/dừng project, đọc debug output, tạo scene/node.
 - Godot editor có thể đang mở: sửa `.tscn`/`.tres` xong nhắc người dùng chọn **Reload** trong Godot; đừng sửa file mà họ đang sửa dở chưa lưu.

@@ -1,10 +1,10 @@
 ---
 tags: [tinh-nang]
-trang_thai: Đang làm
+trang_thai: Xong
 giai_doan: 5
 he_thong: "[[Combat System]]"
 nhanh: "tinh-nang/thong-so-obsidian"
-commit: ""
+commit: "3a936b9"
 ---
 # Chí mạng
 

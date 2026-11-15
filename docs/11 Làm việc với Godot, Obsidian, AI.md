@@ -10,7 +10,7 @@ tags: [game, huong-dan, cong-cu]
 | Muốn làm | Dùng | Ghi chú |
 |---|---|---|
 | Kéo thả node, đổi vị trí, va chạm, ánh sáng | **Godot** — mở file `.tscn` | Nhấn **Ctrl+S** để lưu ra file |
-| Chỉnh chỉ số (máu, sát thương, tốc độ, đợt quái) | **Godot** — bấm file `data/*.tres` → bảng **Inspector** | Không cần code — xem [[05 Thêm nội dung bằng dữ liệu]] |
+| Chỉnh chỉ số (máu, sát thương, chí mạng, hồi chiêu, đợt quái) | **Obsidian** — note `Thông số/` · hoặc **Godot** Inspector · hoặc **VS Code** sửa `data/*.tres` | Xem [[00 Cách chỉnh thông số]] |
 | Gán hình / animation cho nhân vật | **Godot** — `assets/sprites/characters/<tên>_frames.tres` (SpriteFrames) | Nhân vật dùng hình nào khai báo trong `data/characters/warrior.tres` |
 | Vẽ pixel art | **Pixelorama** (miễn phí) / Aseprite / LibreSprite | Godot không vẽ được. Lưu PNG vào `assets/sprites/<loại>/` theo [[04 Quy chuẩn đồ hoạ pixel]] |
 | Code `.gd` | **VS Code** (hoặc nhờ AI) | Obsidian không hiện file `.gd` |

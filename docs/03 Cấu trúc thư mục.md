@@ -50,6 +50,7 @@ tags: [game, thu-muc]
 │   ├── generate_placeholder_art.gd   ← vẽ art tạm (code vẽ: placeholder_art/)
 │   ├── generate_placeholder_sfx.gd   ← tạo âm thanh tạm (code: placeholder_sfx/)
 │   ├── smoke_test.gd                 ← bot tự chơi để kiểm tra lỗi
+│   ├── stats_sync/                   ← đồng bộ note docs/Thông số ↔ data/*.tres (+ ap_dung_thong_so.bat)
 │   ├── git/update_branch_note.ps1    ← sinh note [[10 Lịch sử nhánh]]
 │   └── git_hooks/                    ← hook git gọi script trên sau commit/merge/đổi nhánh
 │

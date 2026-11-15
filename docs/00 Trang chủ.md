@@ -13,11 +13,13 @@ tags: [game, trang-chu]
 | 🎨 **Thiết kế** | `Thiết kế/` | Game **nên** thế nào? (lời người chơi) | **Bạn** |
 | 📋 **Tính năng** | `Tính năng/` | Việc gì cần làm, đang ở đâu? (mỗi việc 1 phiếu) | Bạn tạo, AI cập nhật |
 | ⚙️ **Hệ thống** | `Hệ thống/` | Code **đang** thế nào? (file, API, tín hiệu) | **AI** |
+| 🔢 **Thông số** | `Thông số/` | Con số **đang** đặt bao nhiêu? (sửa được) | Công cụ tự sinh, **bạn sửa** |
 
 - Bắt đầu: [[Tầm nhìn game]]
 - Bảng quản lý: [[Bảng tính năng.base|📋 Bảng tính năng]] (xem dạng bảng / thẻ, lọc *Việc cần làm*)
 - Thêm việc mới: tạo note trong `Tính năng/` từ mẫu `Mẫu/Phiếu tính năng` (Ctrl+P → *Templates: Insert template*), điền **Mục tiêu / Cách hoạt động / Con số**, đổi trạng thái thành `Sẵn sàng` → nói với AI *"làm phiếu <tên>"*.
 - Việc nhỏ, nhanh: ghi vào [[Yêu cầu cho AI]].
+- Chỉnh con số (máu, sát thương, chí mạng, hồi chiêu...): [[00 Cách chỉnh thông số]] → sửa cột **Giá trị** → nói *"áp dụng thông số"*.
 
 ## Tài liệu chung
 - [[08 Hướng dẫn chạy thử]] — mở và chơi thử game
