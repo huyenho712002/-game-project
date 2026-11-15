@@ -4,8 +4,9 @@ extends Resource
 
 @export var id: StringName
 @export var display_name := ""
-@export_enum("weapon", "armor", "accessory") var slot: String = "weapon"
+@export_enum("weapon", "armor", "helmet", "accessory") var slot: String = "weapon"
+@export_multiline var description := ""
 @export var modifiers: Array[StatModifier] = []
 @export var icon: Texture2D
-## (Dự kiến) Lớp sprite chồng lên nhân vật để đổi hình khi mặc đồ. Chưa dùng.
+## Lớp sprite chồng lên nhân vật khi mặc (EquipmentVisualComponent). Cùng bố cục sheet với nhân vật 32×48.
 @export var overlay_frames: SpriteFrames

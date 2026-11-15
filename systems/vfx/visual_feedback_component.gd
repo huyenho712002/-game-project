@@ -12,6 +12,11 @@ extends Node
 @export var flash_time := 0.12
 
 var _tween: Tween
+var _warning := false
+var _warning_time := 0.0
+
+## Màu nhấp nháy cảnh báo (quái sắp lao tới / tung chiêu).
+@export var warning_color := Color(2.2, 0.5, 0.4)
 
 
 func _ready() -> void:
@@ -20,6 +25,22 @@ func _ready() -> void:
 	if status:
 		status.status_added.connect(_on_status_changed)
 		status.status_removed.connect(_on_status_changed)
+
+
+## Bật/tắt nhấp nháy cảnh báo.
+func set_warning(on: bool) -> void:
+	_warning = on
+	_warning_time = 0.0
+	if not on and not (_tween and _tween.is_running()):
+		sprite.modulate = _current_tint()
+
+
+func _process(delta: float) -> void:
+	if not _warning or (_tween and _tween.is_running()):
+		return
+	_warning_time += delta
+	var pulse := (sin(_warning_time * 22.0) + 1.0) * 0.5
+	sprite.modulate = _current_tint().lerp(warning_color, pulse)
 
 
 func _on_damaged(_amount: float) -> void:

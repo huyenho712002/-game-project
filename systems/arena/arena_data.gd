@@ -15,6 +15,8 @@ extends Resource
 @export var waves: Array[WaveData] = []
 ## Nghỉ giữa các đợt (giây).
 @export var time_between_waves := 3.0
+## Chờ bao lâu (giây) sau đợt cuối rồi mới báo thắng — để vật phẩm kịp bay về người chơi.
+@export var victory_delay := 2.5
 ## Quái không sinh gần người chơi hơn khoảng này (px).
 @export var min_spawn_distance := 200.0
 ## Quái không sinh sát tường hơn khoảng này (px).

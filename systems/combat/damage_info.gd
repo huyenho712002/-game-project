@@ -12,3 +12,5 @@ var direction := Vector2.ZERO
 var knockback := 0.0
 ## Hiệu ứng gây kèm theo đòn.
 var statuses: Array[StatusEffectData] = []
+## Nguyên tố (Elements.FIRE ...).
+var element: StringName = Elements.NONE

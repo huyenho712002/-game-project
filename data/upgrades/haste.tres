@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Script" path="res://systems/progression/upgrade_data.gd" id="1"]
+[ext_resource type="Script" path="res://systems/character/stat_modifier.gd" id="2"]
+
+[sub_resource type="Resource" id="mod"]
+script = ExtResource("2")
+stat = "skill_haste"
+flat = 0.15
+
+[resource]
+script = ExtResource("1")
+id = &"haste"
+display_name = "Thần tốc"
+description = "-15% hồi chiêu kỹ năng"
+modifiers = Array[ExtResource("2")]([SubResource("mod")])

@@ -46,6 +46,12 @@ func get_tint() -> Color:
 	return tint
 
 
+## Gỡ hiệu ứng [param id] nếu đang có (phản ứng nguyên tố "tiêu thụ" hiệu ứng).
+func remove(id: StringName) -> void:
+	if _active.has(id):
+		_remove(id)
+
+
 func clear_all() -> void:
 	for id: StringName in _active.keys():
 		_remove(id)

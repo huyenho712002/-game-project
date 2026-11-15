@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://systems/equipment/equipment_data.gd" id="1"]
+[ext_resource type="Script" path="res://systems/character/stat_modifier.gd" id="2"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/equipment/wind_cape_frames.tres" id="3"]
+
+[sub_resource type="Resource" id="m1"]
+script = ExtResource("2")
+stat = "move_speed"
+percent = 0.12
+
+[sub_resource type="Resource" id="m2"]
+script = ExtResource("2")
+stat = "skill_haste"
+flat = 0.15
+
+[resource]
+script = ExtResource("1")
+id = &"wind_cape"
+display_name = "Áo choàng gió"
+slot = "accessory"
+description = "+12% tốc chạy, -15% hồi chiêu"
+modifiers = Array[ExtResource("2")]([SubResource("m1"), SubResource("m2")])
+overlay_frames = ExtResource("3")

@@ -22,14 +22,31 @@ signal player_skills_changed(skills: Array)
 signal player_dashed(position: Vector2, direction: Vector2)
 ## Player -> HUD (ô lướt trên thanh kỹ năng)
 signal dash_cooldown_changed(remaining: float, total: float)
+## Player (EquipmentComponent đổi đồ) -> HUD (thông báo). item_name rỗng = tháo
+signal player_equipment_changed(slot: String, item_name: String)
 
 # ---------------------------------------------------------------- Combat
 ## HurtboxComponent, StatusComponent (độc) -> VfxSpawner (hiện số sát thương)
 signal damage_taken(target: Node2D, amount: float, position: Vector2)
 
+## HurtboxComponent (khi phản ứng nguyên tố xảy ra) -> VfxSpawner (chữ bay), AudioSystem, GameFeel
+signal reaction_triggered(reaction_name: String, position: Vector2, color: Color)
+
 # ---------------------------------------------------------------- Enemy
-## Enemy._on_died -> ProgressionSystem, VfxSpawner
+## Enemy._on_died -> PickupSpawner (ngọc EXP), VfxSpawner, AudioSystem, GameFeel
 signal enemy_died(enemy_id: StringName, position: Vector2, exp_reward: int)
+## Enemy (rơi trang bị khi chết) -> PickupSpawner
+signal equipment_dropped(item: EquipmentData, position: Vector2)
+## BossBrain (gọi đệ tử) -> WaveSpawner
+signal enemy_spawn_requested(enemy: EnemyData, position: Vector2)
+## Enemy (tier boss) -> HUD (thanh máu boss), AudioSystem (nhạc boss)
+signal boss_spawned(boss_name: String, max_hp: float)
+## Enemy (tier boss) -> HUD
+signal boss_health_changed(current: float, maximum: float)
+## BossBrain -> HUD, AudioSystem, GameFeel
+signal boss_phase_changed(phase_index: int, phase_name: String)
+## Enemy (tier boss chết) -> HUD, AudioSystem
+signal boss_defeated
 
 # ---------------------------------------------------------------- Progression
 ## Pickup (ngọc EXP được nhặt) -> ProgressionSystem
@@ -72,6 +89,8 @@ signal camera_shake_requested(strength: float, duration: float)
 signal music_requested(track: StringName)
 ## UI (bấm nút) -> AudioSystem
 signal ui_sound_requested
+## Hệ thống bất kỳ -> HUD (dòng thông báo giữa màn hình)
+signal toast_requested(text: String)
 ## Game -> EndScreen
 signal game_ended(victory: bool)
 ## EndScreen -> Game

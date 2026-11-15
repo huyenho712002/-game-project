@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://systems/skill/skill_data.gd" id="1"]
+[ext_resource type="PackedScene" path="res://systems/skill/effects/projectile.tscn" id="scene"]
+[ext_resource type="Texture2D" path="res://assets/sprites/icons/arrow.png" id="icon"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/arrow.wav" id="sound"]
+[ext_resource type="Texture2D" path="res://assets/sprites/vfx/arrow.png" id="tex"]
+[ext_resource type="PackedScene" path="res://systems/vfx/particles/hit_spark.tscn" id="spark"]
+
+[resource]
+script = ExtResource("1")
+id = &"arrow"
+display_name = "Mũi tên"
+description = "Bắn một mũi tên."
+icon = ExtResource("icon")
+cast_sound = ExtResource("sound")
+effect_scene = ExtResource("scene")
+cooldown = 0.45
+scales_with_attack_speed = true
+base_damage = 3.0
+power_ratio = 1.0
+knockback = 50.0
+spawn_distance = 6.0
+speed = 340.0
+max_distance = 300.0
+effect_texture = ExtResource("tex")
+impact_vfx = ExtResource("spark")

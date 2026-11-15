@@ -8,6 +8,14 @@ const DURATION := 0.6
 @onready var _label: Label = $Label
 
 
+## Chữ bay lên (tên phản ứng nguyên tố...). To hơn và bay lâu hơn số sát thương.
+func show_text(text: String, color: Color) -> void:
+	z_index += 1
+	scale = Vector2(1.3, 1.3)
+	show_amount(0.0, color)
+	_label.text = text
+
+
 func show_amount(amount: float, color: Color) -> void:
 	_label.text = str(roundi(amount))
 	_label.modulate = color

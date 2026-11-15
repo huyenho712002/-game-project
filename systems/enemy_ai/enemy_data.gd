@@ -34,3 +34,15 @@ extends Resource
 @export var brain_scene: PackedScene
 ## Khoảng cách bắt đầu đuổi người chơi.
 @export var aggro_range := 2000.0
+## Kỹ năng quái dùng (brain quyết định khi nào dùng). slot 0 = phần tử đầu.
+@export var skills: Array[SkillData] = []
+
+@export_group("Loot")
+## Trang bị có thể rơi khi chết (chọn ngẫu nhiên 1 món).
+@export var loot_table: Array[EquipmentData] = []
+## Xác suất rơi trang bị (0..1).
+@export_range(0.0, 1.0) var loot_chance := 0.0
+
+@export_group("Boss")
+## Các pha của boss (BossBrain). Pha i bắt đầu khi máu <= hp_ratio của pha đó.
+@export var phases: Array[BossPhaseData] = []

@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/shared/shadow.png" id="10"]
 [ext_resource type="Script" path="res://systems/character/dash_component.gd" id="11"]
 [ext_resource type="Script" path="res://systems/vfx/shake_camera.gd" id="12"]
+[ext_resource type="Script" path="res://systems/equipment/equipment_visual_component.gd" id="13"]
 
 [sub_resource type="CircleShape2D" id="body_shape"]
 radius = 6.0
@@ -87,6 +88,11 @@ script = ExtResource("9")
 sprite = NodePath("../Sprite")
 health = NodePath("../HealthComponent")
 status = NodePath("../StatusComponent")
+
+[node name="EquipmentVisualComponent" type="Node" parent="." node_paths=PackedStringArray("sprite", "equipment")]
+script = ExtResource("13")
+sprite = NodePath("../Sprite")
+equipment = NodePath("../EquipmentComponent")
 
 [node name="DashComponent" type="Node" parent="." node_paths=PackedStringArray("hurtbox")]
 script = ExtResource("11")

@@ -1,6 +1,6 @@
 class_name HurtboxComponent
 extends Area2D
-## Vùng NHẬN đòn. Trừ giáp (DamageCalculator) -> trừ máu -> gắn hiệu ứng -> báo EventBus.
+## Vùng NHẬN đòn. Phản ứng nguyên tố + trừ giáp (DamageCalculator) -> trừ máu -> gắn hiệu ứng -> báo EventBus.
 ## Layer tự đặt theo team — không chỉnh tay trong scene.
 
 signal hit_received(info: DamageInfo, final_amount: float)
@@ -31,9 +31,13 @@ func receive_hit(info: DamageInfo) -> bool:
 	if health == null or health.is_dead or _invincible_left > 0.0:
 		return false
 	var armor: float = stats.get_stat(StatIds.ARMOR) if stats else 0.0
-	var amount := DamageCalculator.final_damage(info.amount, armor)
+	var reaction := DamageCalculator.find_reaction(info.element, status)
+	var multiplier := reaction.damage_multiplier if reaction else 1.0
+	var amount := DamageCalculator.final_damage(info.amount, armor, multiplier)
 	health.take_damage(amount)
-	if status:
+	if reaction:
+		_apply_reaction(reaction)
+	if status and not health.is_dead:
 		for effect in info.statuses:
 			status.apply(effect)
 	_invincible_left = invincibility_time
@@ -49,6 +53,15 @@ func grant_invincibility(seconds: float) -> void:
 
 func is_invincible() -> bool:
 	return _invincible_left > 0.0
+
+
+func _apply_reaction(reaction: ReactionData) -> void:
+	if status:
+		if reaction.consume_status:
+			status.remove(reaction.required_status)
+		if reaction.applied_status and not health.is_dead:
+			status.apply(reaction.applied_status)
+	EventBus.reaction_triggered.emit(reaction.display_name, global_position, reaction.color)
 
 
 func set_enabled(enabled: bool) -> void:

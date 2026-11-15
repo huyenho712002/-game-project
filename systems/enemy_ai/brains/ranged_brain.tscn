@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://systems/enemy_ai/brains/ranged_brain.gd" id="1"]
+
+[node name="RangedBrain" type="Node"]
+script = ExtResource("1")

@@ -12,6 +12,7 @@ extends Node
 func _ready() -> void:
 	EventBus.enemy_died.connect(_on_enemy_died)
 	EventBus.heal_dropped.connect(_on_heal_dropped)
+	EventBus.equipment_dropped.connect(spawn_item)
 	EventBus.wave_cleared.connect(_on_wave_cleared)
 
 

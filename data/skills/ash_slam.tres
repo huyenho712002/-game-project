@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://systems/skill/skill_data.gd" id="1"]
+[ext_resource type="PackedScene" path="res://systems/skill/effects/area_blast.tscn" id="scene"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/slam.wav" id="sound"]
+[ext_resource type="Script" path="res://systems/status/status_effect_data.gd" id="st"]
+[ext_resource type="Resource" path="res://data/status/burn.tres" id="burn"]
+
+[resource]
+script = ExtResource("1")
+id = &"ash_slam"
+display_name = "Nện tro"
+description = "Boss nện xuống vị trí người chơi sau khi báo trước."
+cast_sound = ExtResource("sound")
+effect_scene = ExtResource("scene")
+cooldown = 3.0
+base_damage = 18.0
+power_ratio = 0.0
+knockback = 200.0
+statuses = Array[ExtResource("st")]([ExtResource("burn")])
+element = "fire"
+radius = 46.0
+telegraph_time = 0.9
+at_target = true
+max_distance = 420.0
+lifetime = 0.12

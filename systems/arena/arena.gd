@@ -30,8 +30,8 @@ func setup(arena_data: ArenaData) -> void:
 	queue_redraw()
 
 
-func start() -> void:
-	_spawner.start()
+func start(first_wave: int = 0) -> void:
+	_spawner.start(first_wave)
 
 
 ## Thêm nhân vật/quái vào lớp y-sort.

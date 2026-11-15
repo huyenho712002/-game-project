@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://systems/skill/skill_data.gd" id="1"]
+[ext_resource type="PackedScene" path="res://systems/skill/effects/area_blast.tscn" id="scene"]
+[ext_resource type="Texture2D" path="res://assets/sprites/icons/ground_slam.png" id="icon"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/slam.wav" id="sound"]
+[ext_resource type="Script" path="res://systems/status/status_effect_data.gd" id="st"]
+[ext_resource type="Resource" path="res://data/status/stun.tres" id="stun"]
+
+[resource]
+script = ExtResource("1")
+id = &"ground_slam"
+display_name = "Đập đất"
+description = "Nện xuống đất, gây sát thương và choáng quái xung quanh."
+icon = ExtResource("icon")
+cast_sound = ExtResource("sound")
+effect_scene = ExtResource("scene")
+cooldown = 6.0
+base_damage = 10.0
+power_ratio = 1.3
+knockback = 220.0
+statuses = Array[ExtResource("st")]([ExtResource("stun")])
+spawn_distance = 0.0
+radius = 46.0
+lifetime = 0.12

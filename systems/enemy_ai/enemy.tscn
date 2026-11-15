@@ -9,6 +9,7 @@
 [ext_resource type="Script" path="res://systems/animation/animation_component.gd" id="7"]
 [ext_resource type="Script" path="res://systems/vfx/visual_feedback_component.gd" id="8"]
 [ext_resource type="Texture2D" path="res://assets/sprites/shared/shadow.png" id="9"]
+[ext_resource type="Script" path="res://systems/skill/skill_caster_component.gd" id="10"]
 
 [node name="Enemy" type="CharacterBody2D"]
 motion_mode = 1
@@ -48,6 +49,12 @@ target_team = 0
 one_hit_per_target = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ContactHitbox"]
+
+[node name="SkillCasterComponent" type="Node" parent="." node_paths=PackedStringArray("stats", "caster")]
+script = ExtResource("10")
+stats = NodePath("../StatsComponent")
+caster = NodePath("..")
+team = 1
 
 [node name="AnimationComponent" type="Node" parent="." node_paths=PackedStringArray("sprite")]
 script = ExtResource("7")

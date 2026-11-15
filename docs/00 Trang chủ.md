@@ -26,13 +26,13 @@ tags: [game, trang-chu]
 | Hệ thống | Trạng thái | Ghi chú |
 |---|---|---|
 | [[Core]] | ✅ Chạy | EventBus, phím, scene gốc |
-| [[Character System]] | ✅ Chạy | Chỉ số, máu, người chơi |
-| [[Combat System]] | ✅ Chạy | Hitbox/Hurtbox, công thức sát thương |
-| [[Skill System]] | ✅ Chạy | Chém, Băng tiễn; VFX 4 giai đoạn |
-| [[Enemy AI System]] | ✅ Cơ bản | Đuổi theo; chưa có boss nhiều pha |
-| [[Status System]] | ✅ Chạy | Chậm, độc, choáng |
+| [[Character System]] | ✅ Chạy | Chỉ số, máu, lướt, 3 lớp nhân vật |
+| [[Combat System]] | ✅ Chạy | Hitbox/Hurtbox, sát thương, nguyên tố + phản ứng |
+| [[Skill System]] | ✅ Chạy | 12 kỹ năng: chém, đạn, nổ vùng, sét chuỗi, bắn quạt |
+| [[Enemy AI System]] | ✅ Chạy | Đuổi, bắn xa, lao tới, boss 3 pha |
+| [[Status System]] | ✅ Chạy | Chậm, độc, choáng, bỏng, điện, đóng băng |
 | [[Animation System]] | 🟡 Khung sẵn | Hỗ trợ 8 hướng; art tạm có idle/run/attack/hurt/death |
-| [[Equipment System]] | 🟡 Cơ bản | Cộng chỉ số; chưa đổi hình ảnh |
+| [[Equipment System]] | ✅ Chạy | Cộng chỉ số, đổi hình ảnh, rơi đồ |
 | [[Progression System]] | ✅ Chạy | EXP, lên cấp, chọn nâng cấp |
 | [[Arena System]] | ✅ Chạy | 1 đấu trường, 4 đợt |
 | [[VFX System]] | ✅ Chạy | Hạt, số sát thương, rung màn hình, hit-stop |

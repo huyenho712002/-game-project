@@ -20,6 +20,8 @@ extends Resource
 @export var power_ratio := 1.0
 @export var knockback := 0.0
 @export var statuses: Array[StatusEffectData] = []
+## Nguyên tố — kết hợp với hiệu ứng trên mục tiêu tạo phản ứng (data/combat/reactions.tres).
+@export_enum("none", "fire", "ice", "lightning") var element: String = "none"
 
 @export_group("Shape")
 ## Khoảng cách từ người dùng tới điểm xuất hiện.
@@ -30,6 +32,28 @@ extends Resource
 @export var max_distance := 0.0
 ## Thời gian tồn tại (chém).
 @export var lifetime := 0.2
+## Số đạn/đòn mỗi lần dùng (bắn hình quạt).
+@export var projectile_count := 1
+## Góc quạt (độ). >= 360 = toả đều vòng tròn.
+@export var spread_degrees := 0.0
+## Đạn xuyên qua bao nhiêu mục tiêu trước khi nổ.
+@export var pierce := 0
+## Bán kính vùng (nổ vùng).
+@export var radius := 0.0
+## Vòng báo hiệu trước khi nổ (giây). 0 = nổ ngay.
+@export var telegraph_time := 0.0
+## true: nổ vùng tại điểm mục tiêu (quái nhắm người chơi) thay vì trước mặt.
+@export var at_target := false
+## Sét chuỗi: số lần nhảy thêm + tầm nhảy (px).
+@export var chain_count := 0
+@export var chain_range := 0.0
+## Ảnh thay thế cho effect_scene (vd chém lửa dùng ảnh khác chém thường). Để trống = ảnh mặc định của scene.
+@export var effect_texture: Texture2D
+@export var effect_scale := 1.0
+
+@export_group("Follow-up")
+## Kỹ năng phát sinh khi đòn kết thúc (vd: cầu lửa nổ vùng). Dùng chỉ số của người thi triển.
+@export var followup_skill: SkillData
 
 @export_group("VFX — 4 giai đoạn")
 ## 1. Trước thi triển (tụ lực) — tại tay người dùng.

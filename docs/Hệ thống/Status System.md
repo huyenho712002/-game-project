@@ -20,14 +20,15 @@ thu-muc: systems/status/
 - Màu (`tint`) — [[VFX System]] nhuộm sprite.
 
 ## API công khai
-`apply(data)`, `has_status(id)`, `is_stunned()`, `get_tint()`, `clear_all()`; signals `status_added`, `status_removed`
+`apply(data)`, `remove(id)`, `has_status(id)`, `is_stunned()`, `get_tint()`, `clear_all()`; signals `status_added`, `status_removed`
 
 ## Dữ liệu có sẵn
-`slow` (−45% tốc chạy), `poison` (2 sát thương / 0.5s, 3s), `stun` (0.6s — chưa có kỹ năng nào dùng)
+`slow` (−45% tốc chạy), `poison` (2 sát thương / 0.5s, 3s), `stun` (0.6s — Đập đất, phản ứng Quá tải), `burn` (3 sát thương / 0.5s, 3s), `shock` (−2 giáp, 2.5s), `freeze` (khống chế 1.4s — phản ứng Đóng băng)
 
 ## Ghi chú
 Đẩy lùi KHÔNG phải status — là `knockback` trong DamageInfo ([[Combat System]]).
 
 ## Việc tiếp theo
-- [ ] Cộng dồn tầng (stack), đóng băng, bỏng, nguyền
+- [x] Đóng băng, bỏng, nhiễm điện
+- [ ] Cộng dồn tầng (stack), nguyền
 - [ ] Icon hiệu ứng trên HUD

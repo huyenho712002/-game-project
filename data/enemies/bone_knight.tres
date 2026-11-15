@@ -3,6 +3,11 @@
 [ext_resource type="Script" path="res://systems/enemy_ai/enemy_data.gd" id="1"]
 [ext_resource type="Script" path="res://systems/character/character_stats.gd" id="2"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/enemies/bone_knight_frames.tres" id="3"]
+[ext_resource type="Script" path="res://systems/equipment/equipment_data.gd" id="4"]
+[ext_resource type="Resource" path="res://data/equipment/iron_helmet.tres" id="5"]
+[ext_resource type="Resource" path="res://data/equipment/bone_armor.tres" id="6"]
+[ext_resource type="Resource" path="res://data/equipment/flame_blade.tres" id="7"]
+[ext_resource type="Resource" path="res://data/equipment/wind_cape.tres" id="8"]
 
 [sub_resource type="Resource" id="stats"]
 script = ExtResource("2")
@@ -26,3 +31,6 @@ body_radius = 11.0
 hurtbox_size = Vector2(26, 44)
 contact_damage = 18.0
 contact_knockback = 140.0
+
+loot_table = Array[ExtResource("4")]([ExtResource("5"), ExtResource("6"), ExtResource("7"), ExtResource("8")])
+loot_chance = 1.0

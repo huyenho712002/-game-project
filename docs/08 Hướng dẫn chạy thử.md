@@ -28,6 +28,10 @@ tags: [game, huong-dan]
 > [!tip] Ngắm
 > Ra đòn bằng **chuột** → bắn về phía con trỏ. Bằng **bàn phím** (J/K/L/I) → bắn theo hướng nhân vật đang nhìn, tự ngắm vào quái gần nhất phía trước.
 
+## Lớp nhân vật
+Chiến binh (mặc định), Pháp sư, Thợ săn — mỗi lớp 1 đòn cơ bản + 3 kỹ năng (K, L, I).
+Kết hợp nguyên tố để tạo **phản ứng**: ví dụ Băng tiễn làm chậm → Chém lửa = **TAN CHẢY** (×2 sát thương).
+
 ## Mục tiêu
 Sống sót qua **4 đợt quái**. Đợt cuối có **Kỵ sĩ xương** (quái tinh anh).
 Slime tím gây **độc** (nhân vật nhuộm xanh lá, mất máu dần).
@@ -41,7 +45,16 @@ Kết quả mẫu:
 ```
 [SMOKE] 40.0s | kết quả: đang chạy | đợt: 3 | giết: 21 | lên cấp: 4 | lượt trúng đòn: 35 | nhặt: 35 | lướt: 15
 ```
-Thêm `--smoke-seconds=180` để chạy lâu hơn.
+Tham số thêm (đặt sau `--smoke-test`):
+| Tham số | Tác dụng |
+|---|---|
+| `--smoke-seconds=180` | Chạy lâu hơn |
+| `--smoke-class=mage` | Chọn lớp (`warrior`, `mage`, `ranger`) |
+| `--smoke-arena=arena_03` | Chọn đấu trường |
+| `--smoke-wave=3` | Bắt đầu từ đợt 3 (thử boss nhanh) |
+| `--smoke-god` | Bot bất tử (để đi hết các pha boss) |
+
+Ví dụ thử boss: `... -- --smoke-test --smoke-class=mage --smoke-arena=arena_03 --smoke-wave=3 --smoke-god --smoke-seconds=120`
 
 ## Gặp lỗi?
 - Godot báo lỗi đỏ ở tab **Output / Debugger** → copy nguyên văn gửi cho AI.

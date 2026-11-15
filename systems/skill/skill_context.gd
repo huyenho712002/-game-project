@@ -8,6 +8,24 @@ var caster: Node2D
 var origin := Vector2.ZERO
 ## Hướng thi triển (đã chuẩn hoá).
 var direction := Vector2.RIGHT
+## Điểm mục tiêu (toàn cục) — Vector2.INF nếu không có. Dùng cho nổ vùng at_target.
+var target_point := Vector2.INF
+## Sức tấn công của người thi triển lúc ra chiêu (để tính sát thương kỹ năng nối tiếp).
+var attack_power := 0.0
 ## Sát thương thô đã tính từ chỉ số người dùng.
 var damage := 0.0
 var target_team: PhysicsLayers.Team = PhysicsLayers.Team.ENEMY
+
+
+## Tạo context cho [param next_skill] tiếp nối từ context này tại [param at].
+func derive(next_skill: SkillData, at: Vector2) -> SkillContext:
+	var ctx := SkillContext.new()
+	ctx.skill = next_skill
+	ctx.caster = caster
+	ctx.origin = at
+	ctx.direction = direction
+	ctx.target_point = at
+	ctx.attack_power = attack_power
+	ctx.damage = next_skill.base_damage + attack_power * next_skill.power_ratio
+	ctx.target_team = target_team
+	return ctx

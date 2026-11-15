@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://systems/skill/skill_data.gd" id="1"]
+[ext_resource type="PackedScene" path="res://systems/skill/effects/projectile.tscn" id="scene"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/fire.wav" id="sound"]
+[ext_resource type="Texture2D" path="res://assets/sprites/vfx/fireball.png" id="tex"]
+
+[resource]
+script = ExtResource("1")
+id = &"ash_volley"
+display_name = "Loạt cầu lửa"
+description = "Boss bắn 3 cầu lửa về phía người chơi."
+cast_sound = ExtResource("sound")
+effect_scene = ExtResource("scene")
+cooldown = 2.5
+base_damage = 12.0
+power_ratio = 0.0
+knockback = 80.0
+element = "fire"
+spawn_distance = 12.0
+speed = 190.0
+max_distance = 440.0
+projectile_count = 3
+spread_degrees = 30.0
+effect_texture = ExtResource("tex")

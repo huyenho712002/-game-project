@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://systems/skill/skill_data.gd" id="1"]
+[ext_resource type="PackedScene" path="res://systems/skill/effects/projectile.tscn" id="scene"]
+[ext_resource type="Texture2D" path="res://assets/sprites/icons/fireball.png" id="icon"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/fire.wav" id="sound"]
+[ext_resource type="Texture2D" path="res://assets/sprites/vfx/fireball.png" id="tex"]
+[ext_resource type="Resource" path="res://data/skills/fireball_blast.tres" id="follow"]
+
+[resource]
+script = ExtResource("1")
+id = &"fireball"
+display_name = "Cầu lửa"
+description = "Quả cầu lửa nổ tung khi trúng, gây bỏng vùng xung quanh."
+icon = ExtResource("icon")
+cast_sound = ExtResource("sound")
+effect_scene = ExtResource("scene")
+cooldown = 3.0
+base_damage = 8.0
+power_ratio = 1.0
+knockback = 60.0
+element = "fire"
+spawn_distance = 6.0
+speed = 210.0
+max_distance = 300.0
+effect_texture = ExtResource("tex")
+followup_skill = ExtResource("follow")

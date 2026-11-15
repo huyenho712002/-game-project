@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://systems/enemy_ai/enemy_data.gd" id="1"]
+[ext_resource type="Script" path="res://systems/character/character_stats.gd" id="2"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/enemies/skeleton_archer_frames.tres" id="3"]
+[ext_resource type="PackedScene" path="res://systems/enemy_ai/brains/ranged_brain.tscn" id="4"]
+[ext_resource type="Script" path="res://systems/skill/skill_data.gd" id="5"]
+[ext_resource type="Resource" path="res://data/skills/bone_arrow.tres" id="6"]
+
+[sub_resource type="Resource" id="stats"]
+script = ExtResource("2")
+max_hp = 26.0
+move_speed = 48.0
+armor = 0.0
+
+[resource]
+script = ExtResource("1")
+id = &"skeleton_archer"
+display_name = "Cung thủ xương"
+tier = "normal"
+base_stats = SubResource("stats")
+exp_reward = 4
+sprite_frames = ExtResource("3")
+sprite_offset = Vector2(0, -18)
+shadow_scale = 1.2
+body_radius = 7.0
+hurtbox_size = Vector2(16, 30)
+contact_damage = 5.0
+contact_knockback = 40.0
+brain_scene = ExtResource("4")
+skills = Array[ExtResource("5")]([ExtResource("6")])

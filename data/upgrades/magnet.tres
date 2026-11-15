@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Script" path="res://systems/progression/upgrade_data.gd" id="1"]
+[ext_resource type="Script" path="res://systems/character/stat_modifier.gd" id="2"]
+
+[sub_resource type="Resource" id="mod"]
+script = ExtResource("2")
+stat = "pickup_radius"
+percent = 0.4
+
+[resource]
+script = ExtResource("1")
+id = &"magnet"
+display_name = "Nam châm"
+description = "+40% tầm hút vật phẩm"
+modifiers = Array[ExtResource("2")]([SubResource("mod")])

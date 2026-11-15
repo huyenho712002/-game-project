@@ -21,7 +21,7 @@ Lên nhiều cấp một lúc → hiện bảng lần lượt.
 Nghe: `player_spawned`, `exp_collected`, `upgrade_chosen` · Phát: `exp_changed`, `level_up`
 
 ## Nâng cấp có sẵn
-Sức mạnh (+20% tấn công), Da sắt (+2 giáp), Nhanh nhẹn (+12% tốc chạy), Sinh lực (+25 máu), Cuồng nộ (+20% tốc đánh)
+Sức mạnh (+20% tấn công), Da sắt (+2 giáp), Nhanh nhẹn (+12% tốc chạy), Sinh lực (+25 máu), Cuồng nộ (+20% tốc đánh), Nam châm (+40% tầm hút), Thần tốc (−15% hồi chiêu)
 
 ## Việc tiếp theo
 - [x] Ngọc EXP rơi ra phải nhặt

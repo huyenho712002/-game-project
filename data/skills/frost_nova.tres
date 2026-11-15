@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://systems/skill/skill_data.gd" id="1"]
+[ext_resource type="PackedScene" path="res://systems/skill/effects/area_blast.tscn" id="scene"]
+[ext_resource type="Texture2D" path="res://assets/sprites/icons/frost_nova.png" id="icon"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/frost.wav" id="sound"]
+[ext_resource type="Script" path="res://systems/status/status_effect_data.gd" id="st"]
+[ext_resource type="Resource" path="res://data/status/slow.tres" id="slow"]
+[ext_resource type="PackedScene" path="res://systems/vfx/particles/frost_burst.tscn" id="frost"]
+
+[resource]
+script = ExtResource("1")
+id = &"frost_nova"
+display_name = "Vòng băng"
+description = "Bùng nổ băng quanh người, đẩy lùi và làm chậm."
+icon = ExtResource("icon")
+cast_sound = ExtResource("sound")
+effect_scene = ExtResource("scene")
+cooldown = 7.0
+base_damage = 5.0
+power_ratio = 0.8
+knockback = 160.0
+statuses = Array[ExtResource("st")]([ExtResource("slow")])
+element = "ice"
+spawn_distance = 0.0
+radius = 62.0
+lifetime = 0.12
+impact_vfx = ExtResource("frost")

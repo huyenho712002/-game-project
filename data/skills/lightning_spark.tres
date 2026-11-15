@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://systems/skill/skill_data.gd" id="1"]
+[ext_resource type="PackedScene" path="res://systems/skill/effects/chain_lightning.tscn" id="scene"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/lightning.wav" id="sound"]
+[ext_resource type="Script" path="res://systems/status/status_effect_data.gd" id="st"]
+[ext_resource type="Resource" path="res://data/status/shock.tres" id="shock"]
+
+[resource]
+script = ExtResource("1")
+id = &"lightning_spark"
+display_name = "Tia sét lan"
+description = "Sét lan ra từ mũi tên sét."
+cast_sound = ExtResource("sound")
+effect_scene = ExtResource("scene")
+base_damage = 4.0
+power_ratio = 0.6
+statuses = Array[ExtResource("st")]([ExtResource("shock")])
+element = "lightning"
+max_distance = 60.0
+chain_count = 3
+chain_range = 100.0

@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://systems/skill/skill_data.gd" id="1"]
+[ext_resource type="PackedScene" path="res://systems/skill/effects/projectile.tscn" id="scene"]
+[ext_resource type="Texture2D" path="res://assets/sprites/icons/lightning_arrow.png" id="icon"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/arrow.wav" id="sound"]
+[ext_resource type="Script" path="res://systems/status/status_effect_data.gd" id="st"]
+[ext_resource type="Resource" path="res://data/status/shock.tres" id="shock"]
+[ext_resource type="Texture2D" path="res://assets/sprites/vfx/lightning_arrow.png" id="tex"]
+[ext_resource type="Resource" path="res://data/skills/lightning_spark.tres" id="follow"]
+
+[resource]
+script = ExtResource("1")
+id = &"lightning_arrow"
+display_name = "Tên sét"
+description = "Mũi tên sét, khi trúng lan sét sang 3 kẻ địch gần đó."
+icon = ExtResource("icon")
+cast_sound = ExtResource("sound")
+effect_scene = ExtResource("scene")
+cooldown = 5.0
+base_damage = 6.0
+power_ratio = 1.1
+knockback = 40.0
+statuses = Array[ExtResource("st")]([ExtResource("shock")])
+element = "lightning"
+spawn_distance = 6.0
+speed = 330.0
+max_distance = 320.0
+effect_texture = ExtResource("tex")
+followup_skill = ExtResource("follow")
