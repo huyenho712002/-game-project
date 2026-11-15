@@ -27,8 +27,11 @@ tags: [game, lo-trinh]
 - [x] Trang bị đổi hình ảnh nhân vật + rơi đồ từ tinh anh/boss
 - [x] 3 lớp nhân vật: Chiến binh, Pháp sư, Thợ săn
 
-## Giai đoạn 4 — Trò chơi hoàn chỉnh
-- [ ] Menu chính, tạm dừng, cài đặt
-- [ ] Nhiều đấu trường, vật thể môi trường tương tác
-- [ ] Lưu tiến trình ngoài trận
-- [ ] NPC
+## ✅ Giai đoạn 4 — Trò chơi hoàn chỉnh
+- [x] Menu chính (chọn lớp + đấu trường), tạm dừng, cài đặt (âm lượng, toàn màn hình, rung)
+- [x] 3 đấu trường mở khoá theo chuỗi, vật thể tương tác (thùng gỗ, thùng nổ, bẫy gai)
+- [x] Lưu tiến trình ngoài trận (đấu trường đã thắng, kỷ lục thời gian, tổng trận/quái)
+- [x] NPC: Bà Đồng (hồi máu), Ẩn sĩ (ban phước) + hộp thoại
+
+## 🔜 Giai đoạn 5 — Đánh bóng (gợi ý)
+Xem bảng [[Bảng tính năng.base|Bảng tính năng]] (thư mục `Tính năng/`, trạng thái *Ý tưởng*).

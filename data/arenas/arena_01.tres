@@ -10,6 +10,11 @@
 [ext_resource type="Resource" path="res://data/enemies/bone_knight.tres" id="8"]
 [ext_resource type="Resource" path="res://data/enemies/skeleton_archer.tres" id="9"]
 [ext_resource type="Resource" path="res://data/enemies/ghoul.tres" id="10"]
+[ext_resource type="Script" path="res://systems/arena/prop_placement.gd" id="pp"]
+[ext_resource type="PackedScene" path="res://systems/props/explosive_barrel.tscn" id="prop_barrel"]
+[ext_resource type="PackedScene" path="res://systems/props/crate.tscn" id="prop_crate"]
+[ext_resource type="PackedScene" path="res://systems/npc/npc.tscn" id="prop_npc"]
+[ext_resource type="Resource" path="res://data/npcs/seer.tres" id="npcdata_seer"]
 
 [sub_resource type="Resource" id="w1_slime"]
 script = ExtResource("3")
@@ -100,13 +105,57 @@ start_delay = 4.0
 script = ExtResource("2")
 entries = Array[ExtResource("3")]([SubResource("w4_slime"), SubResource("w4_venom"), SubResource("w4_skeleton"), SubResource("w4_knight"), SubResource("w4_ghoul")])
 
+[sub_resource type="Resource" id="prop_1"]
+script = ExtResource("pp")
+scene = ExtResource("prop_npc")
+position = Vector2(110, 100)
+data = ExtResource("npcdata_seer")
+
+[sub_resource type="Resource" id="prop_2"]
+script = ExtResource("pp")
+scene = ExtResource("prop_crate")
+position = Vector2(300, 200)
+
+[sub_resource type="Resource" id="prop_3"]
+script = ExtResource("pp")
+scene = ExtResource("prop_crate")
+position = Vector2(660, 450)
+
+[sub_resource type="Resource" id="prop_4"]
+script = ExtResource("pp")
+scene = ExtResource("prop_crate")
+position = Vector2(200, 500)
+
+[sub_resource type="Resource" id="prop_5"]
+script = ExtResource("pp")
+scene = ExtResource("prop_crate")
+position = Vector2(780, 150)
+
+[sub_resource type="Resource" id="prop_6"]
+script = ExtResource("pp")
+scene = ExtResource("prop_barrel")
+position = Vector2(480, 140)
+
+[sub_resource type="Resource" id="prop_7"]
+script = ExtResource("pp")
+scene = ExtResource("prop_barrel")
+position = Vector2(480, 520)
+
+[sub_resource type="Resource" id="prop_8"]
+script = ExtResource("pp")
+scene = ExtResource("prop_barrel")
+position = Vector2(150, 330)
+
 [resource]
 script = ExtResource("1")
 id = &"arena_01"
 display_name = "Hầm mộ bị lãng quên"
+description = "Hầm mộ cổ đầy xác sống. Bà Đồng ở góc trái có thể chữa thương."
 size = Vector2i(960, 640)
 floor_texture = ExtResource("4")
 ambient_color = Color(0.5, 0.46, 0.62, 1)
+props = Array[ExtResource("pp")]([SubResource("prop_1"), SubResource("prop_2"), SubResource("prop_3"), SubResource("prop_4"), SubResource("prop_5"), SubResource("prop_6"), SubResource("prop_7"), SubResource("prop_8")])
+
 waves = Array[ExtResource("2")]([SubResource("wave_1"), SubResource("wave_2"), SubResource("wave_3"), SubResource("wave_4")])
 time_between_waves = 3.0
 min_spawn_distance = 200.0

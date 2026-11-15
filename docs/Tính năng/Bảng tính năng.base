@@ -1,0 +1,47 @@
+filters:
+  and:
+    - file.inFolder("-game-project/docs/Tính năng")
+    - file.ext == "md"
+properties:
+  file.name:
+    displayName: Tính năng
+  note.trang_thai:
+    displayName: Trạng thái
+  note.giai_doan:
+    displayName: Giai đoạn
+  note.he_thong:
+    displayName: Hệ thống
+  note.nhanh:
+    displayName: Nhánh
+  note.commit:
+    displayName: Commit
+views:
+  - type: table
+    name: Việc cần làm
+    filters:
+      and:
+        - trang_thai != "Xong"
+        - trang_thai != "Bỏ"
+    order:
+      - file.name
+      - trang_thai
+      - giai_doan
+      - he_thong
+  - type: table
+    name: Tất cả
+    order:
+      - file.name
+      - trang_thai
+      - giai_doan
+      - he_thong
+      - nhanh
+      - commit
+    sort:
+      - property: giai_doan
+        direction: ASC
+  - type: cards
+    name: Thẻ
+    order:
+      - file.name
+      - trang_thai
+      - he_thong

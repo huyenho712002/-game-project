@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="GameCatalog" format=3]
+
+[ext_resource type="Script" path="res://core/app/game_catalog.gd" id="1"]
+[ext_resource type="Script" path="res://systems/character/character_data.gd" id="2"]
+[ext_resource type="Script" path="res://systems/arena/arena_data.gd" id="3"]
+[ext_resource type="Resource" path="res://data/characters/warrior.tres" id="4"]
+[ext_resource type="Resource" path="res://data/characters/mage.tres" id="5"]
+[ext_resource type="Resource" path="res://data/characters/ranger.tres" id="6"]
+[ext_resource type="Resource" path="res://data/arenas/arena_01.tres" id="7"]
+[ext_resource type="Resource" path="res://data/arenas/arena_02.tres" id="8"]
+[ext_resource type="Resource" path="res://data/arenas/arena_03.tres" id="9"]
+
+[resource]
+script = ExtResource("1")
+characters = Array[ExtResource("2")]([ExtResource("4"), ExtResource("5"), ExtResource("6")])
+arenas = Array[ExtResource("3")]([ExtResource("7"), ExtResource("8"), ExtResource("9")])

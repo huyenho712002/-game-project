@@ -1,27 +1,44 @@
+class_name Game
 extends Node
-## Game — scene gốc (main scene).
-## Nhiệm vụ DUY NHẤT: lắp ráp hệ thống, tạo người chơi, quản lý pause / kết thúc / chơi lại.
+## Game — một trận đấu. App tạo, gán player_data / arena_data rồi add_child.
+## Nhiệm vụ DUY NHẤT: lắp ráp hệ thống, tạo người chơi, quản lý pause / kết thúc / ghi kết quả.
 ## KHÔNG chứa luật chơi (sát thương, EXP, sinh quái...) — những thứ đó thuộc về từng System.
-## Là nơi DUY NHẤT được đổi get_tree().paused.
+## Là nơi DUY NHẤT được đổi get_tree().paused. Tạm dừng theo "lý do": lên cấp, menu, hội thoại, kết thúc.
 
 const PLAYER_SCENE := preload("res://systems/character/player/player.tscn")
 
+const PAUSE_LEVEL_UP := &"level_up"
+const PAUSE_MENU := &"menu"
+const PAUSE_DIALOGUE := &"dialogue"
+const PAUSE_OVER := &"over"
+
 @export var player_data: CharacterData
 @export var arena_data: ArenaData
+## Đợt bắt đầu (0 = đợt đầu) — App gán khi chạy thử.
+var first_wave := 0
+## Tên đấu trường sẽ mở khoá khi thắng trận này — App gán.
+var unlocks: Array[String] = []
 
 @onready var _arena: Arena = $Arena
 
-var _is_over := false
+var _pause_reasons := {}
+var _elapsed := 0.0
+var _kills := 0
+var _level := 1
 
 
 func _ready() -> void:
-	EventBus.level_up.connect(_on_level_up)
-	EventBus.upgrade_chosen.connect(_on_upgrade_chosen)
+	EventBus.level_up.connect(func(_l: int, _c: Array) -> void: _set_pause(PAUSE_LEVEL_UP, true))
+	EventBus.upgrade_chosen.connect(func(_u: UpgradeData) -> void: _set_pause(PAUSE_LEVEL_UP, false))
+	EventBus.dialogue_requested.connect(func(_id: StringName, _s: String, _l: PackedStringArray, _o: String) -> void:
+		_set_pause(PAUSE_DIALOGUE, true))
+	EventBus.dialogue_closed.connect(func(_id: StringName, _a: bool) -> void: _set_pause(PAUSE_DIALOGUE, false))
+	EventBus.pause_toggle_requested.connect(_on_pause_toggle_requested)
 	EventBus.player_died.connect(_end_game.bind(false))
 	EventBus.arena_cleared.connect(_end_game.bind(true))
-	EventBus.restart_requested.connect(_restart)
+	EventBus.enemy_died.connect(func(_id: StringName, _p: Vector2, _e: int) -> void: _kills += 1)
+	EventBus.exp_changed.connect(func(_c: int, _r: int, level: int) -> void: _level = level)
 
-	var first_wave := _apply_test_args()
 	_arena.setup(arena_data)
 	var player := PLAYER_SCENE.instantiate() as Player
 	player.data = player_data
@@ -30,43 +47,51 @@ func _ready() -> void:
 	_arena.start(first_wave)
 	EventBus.music_requested.emit(&"battle")
 
-	if "--smoke-test" in OS.get_cmdline_user_args():
-		add_child(load("res://tools/smoke_test.gd").new())
+
+func _process(delta: float) -> void:
+	if not get_tree().paused:
+		_elapsed += delta
 
 
-## Tham số thử nghiệm (chỉ dùng khi chạy lệnh): --smoke-class=mage --smoke-arena=arena_03 --smoke-wave=3
-## Trả về đợt bắt đầu (0 = đợt đầu).
-func _apply_test_args() -> int:
-	var first_wave := 0
-	for arg in OS.get_cmdline_user_args():
-		var value := arg.get_slice("=", 1)
-		if arg.begins_with("--smoke-class="):
-			player_data = load("res://data/characters/%s.tres" % value)
-		elif arg.begins_with("--smoke-arena="):
-			arena_data = load("res://data/arenas/%s.tres" % value)
-		elif arg.begins_with("--smoke-wave="):
-			first_wave = value.to_int() - 1
-	return first_wave
+func _exit_tree() -> void:
+	get_tree().paused = false
 
 
-func _on_level_up(_new_level: int, _choices: Array) -> void:
-	if not _is_over:
-		get_tree().paused = true
+func _on_pause_toggle_requested() -> void:
+	# Chỉ mở menu tạm dừng khi không bận việc khác (lên cấp, hội thoại, đã kết thúc).
+	if _pause_reasons.has(PAUSE_MENU):
+		_set_pause(PAUSE_MENU, false)
+		EventBus.pause_menu_changed.emit(false)
+	elif _pause_reasons.is_empty():
+		_set_pause(PAUSE_MENU, true)
+		EventBus.pause_menu_changed.emit(true)
 
 
-func _on_upgrade_chosen(_upgrade: UpgradeData) -> void:
-	if not _is_over:
-		get_tree().paused = false
+func _set_pause(reason: StringName, on: bool) -> void:
+	if on:
+		_pause_reasons[reason] = true
+	else:
+		_pause_reasons.erase(reason)
+	get_tree().paused = not _pause_reasons.is_empty()
 
 
 func _end_game(victory: bool) -> void:
-	if _is_over:
+	if _pause_reasons.has(PAUSE_OVER):
 		return
-	_is_over = true
-	get_tree().paused = true
+	if _pause_reasons.has(PAUSE_MENU):
+		EventBus.pause_menu_changed.emit(false)
+	_pause_reasons.clear()
+	_set_pause(PAUSE_OVER, true)
+	var record := SaveGame.record_run(arena_data.id, victory, _elapsed, _kills)
+	var summary := {
+		"victory": victory,
+		"seconds": _elapsed,
+		"kills": _kills,
+		"level": _level,
+		"arena_name": arena_data.display_name,
+		"newly_cleared": record["newly_cleared"],
+		"new_best": record["new_best"],
+		"unlocked": unlocks if record["newly_cleared"] else [],
+	}
+	EventBus.run_finished.emit(summary)
 	EventBus.game_ended.emit(victory)
-
-
-func _restart() -> void:
-	get_tree().paused = false
-	get_tree().reload_current_scene()

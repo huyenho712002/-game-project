@@ -7,13 +7,15 @@ tags: [game, thu-muc]
 -game-project/
 ├── CLAUDE.md                 ← quy tắc cho AI (đọc đầu tiên)
 ├── .mcp.json                 ← kết nối Godot MCP cho Claude Code
-├── project.godot             ← cấu hình Godot (độ phân giải, autoload, layer)
+├── project.godot             ← cấu hình Godot (main scene = core/app/app.tscn, autoload, layer)
 │
 ├── core/                     ← [[Core]] khung xương
 │   ├── event_bus.gd          ← autoload EventBus
 │   ├── game_input.gd         ← autoload GameInput (phím)
 │   ├── stat_ids.gd · physics_layers.gd · groups.gd · direction8.gd
-│   └── game/game.tscn        ← MAIN SCENE (nhấn F5 chạy cái này)
+│   ├── app/app.tscn          ← MAIN SCENE (F5): menu chính ↔ trận
+│   ├── save/                 ← SaveGame (lưu tiến trình), GameSettings (cài đặt)
+│   └── game/game.tscn        ← 1 trận đấu
 │
 ├── systems/                  ← mỗi thư mục = 1 hệ thống
 │   ├── character/            ← [[Character System]]  (+ player/)
@@ -27,14 +29,17 @@ tags: [game, thu-muc]
 │   ├── arena/                ← [[Arena System]]
 │   ├── vfx/                  ← [[VFX System]]  (+ particles/, damage_number/, rung màn hình)
 │   ├── pickup/               ← [[Pickup System]]  ngọc EXP, bình máu, rương
+│   ├── props/                ← [[Props System]]  thùng gỗ, thùng nổ, bẫy gai
+│   ├── npc/                  ← [[NPC System]]  NPC + dịch vụ
 │   └── audio/                ← [[Audio System]]  âm thanh, nhạc
 │
-├── ui/                       ← [[UI]] hud/, level_up/, end_screen/, theme/
+├── ui/                       ← [[UI]] main_menu/, hud/, pause_menu/, settings/, dialogue/, level_up/, end_screen/, theme/
 │
 ├── data/                     ← NỘI DUNG GAME (.tres) — xem [[05 Thêm nội dung bằng dữ liệu]]
 │   ├── characters/  enemies/  skills/  status/
 │   ├── equipment/   upgrades/ progression/  arenas/
-│   ├── pickups/  audio/  feel/
+│   ├── pickups/  audio/  feel/  combat/ (phản ứng)  npcs/
+│   └── catalog.tres         ← lớp + đấu trường hiện ở menu
 │
 ├── assets/                   ← hình ảnh — xem [[04 Quy chuẩn đồ hoạ pixel]]
 │   ├── sprites/characters/  enemies/  vfx/  shared/  items/  props/  icons/  equipment/
@@ -49,7 +54,10 @@ tags: [game, thu-muc]
 │   └── git_hooks/                    ← hook git gọi script trên sau commit/merge/đổi nhánh
 │
 └── docs/                     ← TÀI LIỆU (Obsidian) — Godot bỏ qua nhờ .gdignore
-    └── Hệ thống/             ← mỗi hệ thống 1 note
+    ├── Thiết kế/             ← game NÊN thế nào (bạn viết)
+    ├── Tính năng/            ← phiếu việc + Bảng tính năng.base
+    ├── Hệ thống/             ← code ĐANG thế nào (AI viết), mỗi hệ thống 1 note
+    └── Mẫu/                  ← mẫu phiếu (Obsidian Templates)
 ```
 
 ## Quy tắc đặt tên

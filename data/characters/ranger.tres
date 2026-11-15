@@ -23,6 +23,7 @@ attack_speed = 1.0
 script = ExtResource("1")
 id = &"ranger"
 display_name = "Thợ săn"
+description = "Cung thủ nhanh nhẹn. Bắn quạt, tên độc xuyên thấu, tên sét lan."
 sprite_frames = ExtResource("3")
 base_stats = SubResource("stats")
 acceleration = 1400.0

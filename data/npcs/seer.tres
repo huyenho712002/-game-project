@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="NpcData" format=3]
+
+[ext_resource type="Script" path="res://systems/npc/npc_data.gd" id="1"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/characters/npc_seer_frames.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"seer"
+display_name = "Bà Đồng"
+sprite_frames = ExtResource("2")
+lines = PackedStringArray("Lại một kẻ liều mạng bước vào hầm mộ này...", "Lũ xác sống ngoài kia không biết mệt. Nhưng ta có thể vá lại vết thương cho ngươi.")
+offer_text = "Để ta chữa thương cho ngươi nhé? (hồi 60% máu, 1 lần)"
+done_lines = PackedStringArray("Thuốc của ta đã hết rồi. Tự lo lấy thân đi.")
+service = "heal"
+heal_ratio = 0.6
+uses = 1

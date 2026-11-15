@@ -8,6 +8,8 @@ tags: [game, kien-truc]
 ```mermaid
 flowchart TB
     subgraph CORE["CORE — khung xương"]
+        APP[App<br/>menu ↔ trận]
+        SAVE[SaveGame + GameSettings]
         EB[EventBus<br/>loa phát thanh]
         GI[GameInput<br/>phím]
         GAME[Game<br/>scene gốc, pause]
@@ -19,6 +21,7 @@ flowchart TB
         EQ[Equipment] --- PR[Progression]
         AR[Arena] --- VX[VFX]
         PK[Pickup] --- AU[Audio]
+        PR2[Props] --- NPC[NPC]
     end
     subgraph DATA["DATA — nội dung (.tres)"]
         D1[characters] --- D2[enemies]
@@ -27,10 +30,11 @@ flowchart TB
         D7[arenas] --- D8[progression]
         D9[pickups] --- D10[audio, feel]
     end
-    UI[UI — HUD, bảng lên cấp, màn kết thúc]
+    UI[UI — menu chính, HUD, tạm dừng, cài đặt, hội thoại, kết thúc]
     DATA --> SYS
     SYS <--> EB
     UI <--> EB
+    APP --> GAME
     GAME --> SYS
 ```
 
@@ -115,8 +119,17 @@ File: `core/event_bus.gd`. **Thêm/sửa signal phải cập nhật bảng này.
 | `music_requested(track)` | Game | AudioSystem |
 | `ui_sound_requested()` | UI | AudioSystem |
 | `toast_requested(text)` | (bất kỳ) | HUD |
-| `game_ended(victory)` | Game | EndScreen |
-| `restart_requested()` | EndScreen | Game |
+| `run_finished(summary)` | Game | EndScreen |
+| `play_requested(character, arena)` | MainMenu | App |
+| `main_menu_requested()` | PauseMenu, EndScreen | App |
+| `quit_requested()` | MainMenu | App |
+| `pause_toggle_requested()` | PauseMenu | Game |
+| `pause_menu_changed(open)` | Game | PauseMenu |
+| `settings_changed()` | GameSettings | GameFeel |
+| `dialogue_requested(npc_id, speaker, lines, offer_text)` | Npc | DialogueBox, Game |
+| `dialogue_closed(npc_id, accepted)` | DialogueBox | Npc, Game |
+| `game_ended(victory)` | Game | EndScreen, AudioSystem |
+| `restart_requested()` | EndScreen, PauseMenu | App |
 
 ## Autoload (singleton)
 | Tên | File | Ghi chú |

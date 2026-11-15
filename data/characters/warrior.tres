@@ -24,6 +24,7 @@ attack_speed = 1.0
 script = ExtResource("1")
 id = &"warrior"
 display_name = "Chiến binh"
+description = "Cận chiến bền bỉ. Băng tiễn làm chậm rồi Chém lửa để gây TAN CHẢY."
 sprite_frames = ExtResource("3")
 base_stats = SubResource("stats")
 acceleration = 1400.0

@@ -10,3 +10,5 @@ const ENEMY := &"enemy"
 const EFFECT_LAYER := &"effect_layer"
 ## Vật phẩm đang nằm trên sàn (ngọc EXP, bình máu, rương).
 const PICKUP := &"pickup"
+## NPC nói chuyện được.
+const NPC := &"npc"

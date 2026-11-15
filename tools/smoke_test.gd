@@ -24,6 +24,12 @@ var _reactions := 0
 var _boss_phases := 0
 var _items := 0
 var _god := false
+var _dialogues := 0
+var _pause_opened := 0
+var _did_npc := false
+var _did_pause := 0
+var _flow_step := 0
+var _games_started := 0
 var _result := "đang chạy"
 
 
@@ -49,6 +55,15 @@ func _ready() -> void:
 		if n != "":
 			_items += 1)
 	EventBus.level_up.connect(_on_level_up)
+	EventBus.music_requested.connect(func(track: StringName) -> void:
+		if track == &"battle":
+			_games_started += 1)
+	EventBus.dialogue_requested.connect(func(id: StringName, _s: String, _l: PackedStringArray, _o: String) -> void:
+		_dialogues += 1
+		EventBus.dialogue_closed.emit.call_deferred(id, true))
+	EventBus.pause_menu_changed.connect(func(open: bool) -> void:
+		if open:
+			_pause_opened += 1)
 	EventBus.game_ended.connect(_on_game_ended)
 	print("[SMOKE] bắt đầu")
 
@@ -56,12 +71,36 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	_elapsed += delta
 	_drive_bot()
+	_test_ui()
 	if _screenshot_path != "" and _elapsed >= SCREENSHOT_AT:
 		get_viewport().get_texture().get_image().save_png(_screenshot_path)
 		print("[SMOKE] đã chụp màn hình: ", _screenshot_path)
 		_screenshot_path = ""
 	if _elapsed >= _duration:
 		_finish()
+
+
+## Thử giao diện: nói chuyện với NPC đầu tiên (giây 3), mở + đóng menu tạm dừng (giây 6).
+func _test_ui() -> void:
+	if not _did_npc and _elapsed >= 3.0:
+		_did_npc = true
+		var npc := get_tree().get_first_node_in_group(Groups.NPC) as Npc
+		if npc:
+			npc.interact()
+	if _did_pause == 0 and _elapsed >= 6.0 and not get_tree().paused:
+		_did_pause = 1
+		EventBus.pause_toggle_requested.emit()
+	elif _did_pause == 1 and _elapsed >= 6.3:
+		_did_pause = 2
+		EventBus.pause_toggle_requested.emit()
+	# Luồng chuyển cảnh: chơi lại (giây 8) -> về menu (giây 9) -> vào lại trận (giây 9.5).
+	var flow := [8.0, 9.0, 9.5]
+	if _flow_step < flow.size() and _elapsed >= flow[_flow_step]:
+		match _flow_step:
+			0: EventBus.restart_requested.emit()
+			1: EventBus.main_menu_requested.emit()
+			2: EventBus.restart_requested.emit()
+		_flow_step += 1
 
 
 func _drive_bot() -> void:
@@ -127,8 +166,8 @@ func _finish() -> void:
 	_finishing = true
 	set_process(false)
 	_release_all()
-	print("[SMOKE] %.1fs | kết quả: %s | đợt: %d | giết: %d | lên cấp: %d | lượt trúng đòn: %d | nhặt: %d | lướt: %d | phản ứng: %d | pha boss: %d | trang bị: %d" % [
-		_elapsed, _result, _waves, _kills, _level_ups, _damage_events, _pickups, _dashes, _reactions, _boss_phases, _items])
+	print("[SMOKE] %.1fs | kết quả: %s | đợt: %d | giết: %d | lên cấp: %d | lượt trúng đòn: %d | nhặt: %d | lướt: %d | phản ứng: %d | pha boss: %d | trang bị: %d | hội thoại: %d | tạm dừng: %d | số trận: %d" % [
+		_elapsed, _result, _waves, _kills, _level_ups, _damage_events, _pickups, _dashes, _reactions, _boss_phases, _items, _dialogues, _pause_opened, _games_started])
 	# Công cụ kiểm tra (không phải code game): đóng băng trận để không phát thêm âm thanh,
 	# dừng hết âm và chờ AudioServer giải phóng trước khi thoát (tránh báo rò rỉ).
 	get_tree().paused = true

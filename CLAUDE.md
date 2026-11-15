@@ -8,6 +8,9 @@ Người dùng là người mới: giải thích bằng tiếng Việt, ngắn g
 1. `docs/02 Kiến trúc tổng thể.md` — các tầng, EventBus, luật phụ thuộc.
 2. `docs/01 Quy tắc dự án.md` — quy ước code.
 3. `docs/Hệ thống/<Hệ thống liên quan>.md` — API, file, trạng thái của hệ thống sắp sửa.
+4. Làm theo phiếu → đọc `docs/Tính năng/<phiếu>.md` + note thiết kế liên quan trong `docs/Thiết kế/`.
+
+Tài liệu 3 tầng: `Thiết kế/` (người dùng viết — game *nên* thế nào; AI chỉ sửa khi được yêu cầu), `Tính năng/` (phiếu việc — AI cập nhật trạng thái), `Hệ thống/` (AI viết — code *đang* thế nào).
 
 Không đoán. Nếu tài liệu và code mâu thuẫn: **code là sự thật**, sửa tài liệu cho khớp và báo người dùng.
 
@@ -15,7 +18,7 @@ Không đoán. Nếu tài liệu và code mâu thuẫn: **code là sự thật**
 
 - Mỗi hệ thống nằm trong `systems/<tên>/`. Chỉ sửa file của hệ thống đang làm. Cần đụng hệ thống khác → nói rõ với người dùng trước.
 - Hệ thống nói chuyện qua **`EventBus`** (core/event_bus.gd) hoặc qua **API công khai của component** (hàm không có dấu `_`). Không gọi hàm `_private` của hệ thống khác, không truy cập node con của entity khác bằng đường dẫn.
-- **UI chỉ nghe EventBus**, không tham chiếu Player/Enemy/System.
+- **UI chỉ nghe EventBus**, không tham chiếu Player/Enemy/System. Được đọc tiện ích static trong core (`GameInput`, `GameSettings`, `SaveGame`) và dữ liệu (`GameCatalog`).
 - **Nội dung game là dữ liệu** (`data/*.tres`): chỉ số, kỹ năng, quái, đợt quái, nâng cấp. Không hard-code con số cân bằng trong script.
 - Chỉ `core/game/game.gd` được đổi `get_tree().paused`.
 - Chỉ `DamageCalculator` tính sát thương cuối cùng.
@@ -34,8 +37,10 @@ Không đoán. Nếu tài liệu và code mâu thuẫn: **code là sự thật**
 
 0. `git status` — nếu còn thay đổi chưa commit từ trước, hỏi người dùng có commit lại thành mốc trước khi làm không. KHÔNG bắt đầu sửa trên nền chưa có mốc.
    - Thay đổi đó thường là **người dùng tự sửa** (Godot editor, Obsidian). Đọc `git diff`, tóm tắt bằng lời cho họ, hỏi commit thành mốc `[Người dùng] mô tả`, rồi chạy import + smoke test (bước 3) để kiểm tra.
-   - Người dùng sửa con số trong note thiết kế (`docs/Hệ thống/*.md`) → cập nhật `data/*.tres` cho khớp (dữ liệu là sự thật).
+   - Người dùng sửa con số trong note (`docs/Thiết kế/`, `docs/Hệ thống/`) → cập nhật `data/*.tres` cho khớp (dữ liệu là sự thật).
    - Người dùng nói *"làm yêu cầu trong Obsidian"* → đọc `docs/Yêu cầu cho AI.md`, làm từng mục `- [ ]`, xong đánh `- [x]` + ghi mã commit.
+   - Người dùng nói *"làm phiếu <tên>"* → đọc `docs/Tính năng/<tên>.md`, đặt `trang_thai: Đang làm` + `nhanh`, làm xong đặt `trang_thai: Xong` + `commit`. Phiếu thiếu thông tin (Mục tiêu / Cách hoạt động / Con số) → hỏi lại trước khi làm.
+   - Tính năng mới người dùng nói miệng → tạo phiếu trong `docs/Tính năng/` (theo `docs/Mẫu/Phiếu tính năng.md`) rồi mới làm.
    - Thay đổi lớn (tính năng, nhiều file) → tạo nhánh trước: `git switch -c tinh-nang/<he-thong>-<mo-ta>` (chữ không dấu, gạch nối). Sửa nhỏ / chỉ tài liệu được commit thẳng `main`.
 1. Đọc tài liệu (mục 1) → nói ngắn cho người dùng sẽ sửa gì, ở hệ thống nào.
 2. Sửa code / dữ liệu.
@@ -59,8 +64,9 @@ Không đoán. Nếu tài liệu và code mâu thuẫn: **code là sự thật**
 
 ## 5. CÔNG CỤ
 
-- Godot: `D:\Tools\Godot\Godot_v4.7.2-stable_win64.exe`
+- Godot: `D:\Tools\Godot\Godot_v4.7.2-stable_win64.exe`. Main scene: `core/app/app.tscn` (App: menu ↔ trận).
+- Smoke test thêm tham số: `--smoke-class=mage --smoke-arena=arena_03 --smoke-wave=3 --smoke-god --smoke-seconds=120`; ảnh menu (không headless): `--smoke-menu-shot=<png>`. Đụng tới boss / lớp / đấu trường → chạy đúng tham số đó.
+- Art/âm tạm: `tools/generate_placeholder_art.gd`, `tools/generate_placeholder_sfx.gd` — KHÔNG chạy lại khi đã có art/âm thật (ghi đè).
 - MCP server `godot` (khai báo trong `.mcp.json`, cần Node.js): chạy/dừng project, đọc debug output, tạo scene/node.
 - Godot editor có thể đang mở: sửa `.tscn`/`.tres` xong nhắc người dùng chọn **Reload** trong Godot; đừng sửa file mà họ đang sửa dở chưa lưu.
 - Tài liệu = vault Obsidian (`D:\Project Game`), thư mục `docs/` (Godot bỏ qua nhờ `docs/.gdignore`).
-- Art tạm: `tools/generate_placeholder_art.gd` — KHÔNG chạy lại khi đã có art thật (ghi đè).

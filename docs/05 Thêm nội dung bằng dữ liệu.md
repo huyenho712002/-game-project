@@ -17,7 +17,13 @@ tags: [game, du-lieu, huong-dan]
 | Trang bị | `data/equipment/` | `EquipmentData` | `rusty_sword.tres` |
 | Nâng cấp khi lên cấp | `data/upgrades/` | `UpgradeData` | `might.tres` |
 | Đường EXP + kho nâng cấp | `data/progression/` | `ProgressionData` | `default_progression.tres` |
-| Đấu trường + đợt quái | `data/arenas/` | `ArenaData` | `arena_01.tres` |
+| Đấu trường + đợt quái + vật thể | `data/arenas/` | `ArenaData` | `arena_01.tres` |
+| NPC | `data/npcs/` | `NpcData` | `seer.tres` |
+| Phản ứng nguyên tố | `data/combat/` | `ReactionTable` | `reactions.tres` |
+| Danh sách ở menu | `data/` | `GameCatalog` | `catalog.tres` |
+| Âm thanh sự kiện | `data/audio/` | `SoundBank` | `sound_bank.tres` |
+| Rung màn hình, hit-stop | `data/feel/` | `GameFeelData` | `game_feel.tres` |
+| Vật phẩm rơi | `data/pickups/` | `PickupData` | `pickups.tres` |
 
 ## Ví dụ 1 — Thêm quái mới "Dơi máu"
 1. Đặt ảnh `assets/sprites/enemies/blood_bat.png` (+ tạo `blood_bat_frames.tres`).
@@ -33,14 +39,25 @@ tags: [game, du-lieu, huong-dan]
 Nhân bản `frost_bolt.tres`, đổi `statuses` thành `poison.tres`, đổi `impact_vfx`.
 Kỹ năng **dạng mới** (nổ vùng, lướt, triệu hồi...) thì cần scene mới trong `systems/skill/effects/` — nhờ AI làm theo [[Skill System]].
 
+## Ví dụ 4 — Thêm lớp nhân vật
+1. Nhân bản `data/characters/mage.tres`, sửa tên, mô tả, chỉ số, đòn cơ bản + 3 kỹ năng.
+2. Mở `data/catalog.tres` → kéo file mới vào `characters` → hiện ở menu.
+
+## Ví dụ 5 — Thêm đấu trường
+1. Nhân bản `data/arenas/arena_02.tres`, sửa `id`, tên, mô tả, `required_arena` (thắng đấu trường nào mới mở), sàn, màu, đợt quái, `props`.
+2. Thêm vào `data/catalog.tres` → `arenas`.
+
+## Ví dụ 6 — Boss mới
+Nhân bản `data/enemies/ash_lord.tres`: `tier = boss`, `brain_scene = boss_brain.tscn`, `skills`, `phases` (mỗi pha: ngưỡng máu, tốc độ, kỹ năng dùng, nhịp ra chiêu, đệ tử, màu). Xem [[Enemy AI System]].
+
 ## StatModifier — cách cộng chỉ số
-- `stat`: chọn trong danh sách (max_hp, move_speed, attack_power, armor, attack_speed)
+- `stat`: chọn trong danh sách (max_hp, move_speed, attack_power, armor, attack_speed, pickup_radius, skill_haste)
 - `flat`: cộng thẳng (+5)
 - `percent`: phần trăm (0.2 = +20%, -0.4 = −40%)
 - Công thức: `(gốc + tổng flat) × (1 + tổng percent)`
 
 ## Công thức đang dùng
 - Sát thương kỹ năng = `base_damage + attack_power × power_ratio`
-- Sát thương nhận = `max(1, sát thương − giáp)`
-- Hồi chiêu đòn đánh = `cooldown ÷ attack_speed` (nếu `scales_with_attack_speed`)
+- Sát thương nhận = `max(1, sát thương × hệ số phản ứng − giáp)` (xem [[Combat System#Nguyên tố & phản ứng]])
+- Hồi chiêu đòn đánh = `cooldown ÷ attack_speed` (nếu `scales_with_attack_speed`), kỹ năng = `cooldown ÷ (1 + skill_haste)`
 - EXP lên cấp L = `base_exp × exp_growth^(L−1)`

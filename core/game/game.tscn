@@ -1,8 +1,6 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://core/game/game.gd" id="1"]
-[ext_resource type="Resource" path="res://data/characters/warrior.tres" id="2"]
-[ext_resource type="Resource" path="res://data/arenas/arena_01.tres" id="3"]
 [ext_resource type="PackedScene" path="res://systems/arena/arena.tscn" id="4"]
 [ext_resource type="Script" path="res://systems/progression/progression_system.gd" id="5"]
 [ext_resource type="Resource" path="res://data/progression/default_progression.tres" id="6"]
@@ -14,13 +12,11 @@
 [ext_resource type="Resource" path="res://data/feel/game_feel.tres" id="12"]
 [ext_resource type="Script" path="res://systems/pickup/pickup_spawner.gd" id="13"]
 [ext_resource type="Resource" path="res://data/pickups/pickups.tres" id="14"]
-[ext_resource type="Script" path="res://systems/audio/audio_system.gd" id="15"]
-[ext_resource type="Resource" path="res://data/audio/sound_bank.tres" id="16"]
+[ext_resource type="PackedScene" path="res://ui/pause_menu/pause_menu.tscn" id="15"]
+[ext_resource type="PackedScene" path="res://ui/dialogue/dialogue_box.tscn" id="16"]
 
 [node name="Game" type="Node"]
 script = ExtResource("1")
-player_data = ExtResource("2")
-arena_data = ExtResource("3")
 
 [node name="Arena" parent="." instance=ExtResource("4")]
 
@@ -39,12 +35,12 @@ data = ExtResource("12")
 script = ExtResource("13")
 data = ExtResource("14")
 
-[node name="AudioSystem" type="Node" parent="."]
-script = ExtResource("15")
-bank = ExtResource("16")
-
 [node name="HUD" parent="." instance=ExtResource("8")]
 
 [node name="LevelUpPanel" parent="." instance=ExtResource("9")]
 
+[node name="DialogueBox" parent="." instance=ExtResource("16")]
+
 [node name="EndScreen" parent="." instance=ExtResource("10")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("15")]

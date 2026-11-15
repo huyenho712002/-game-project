@@ -15,6 +15,8 @@ tags: [game, huong-dan, cong-cu]
 | Vẽ pixel art | **Pixelorama** (miễn phí) / Aseprite / LibreSprite | Godot không vẽ được. Lưu PNG vào `assets/sprites/<loại>/` theo [[04 Quy chuẩn đồ hoạ pixel]] |
 | Code `.gd` | **VS Code** (hoặc nhờ AI) | Obsidian không hiện file `.gd` |
 | Thiết kế, ghi chú, ý tưởng | **Obsidian** — thư mục `docs/` | |
+| Quản lý tính năng | **Obsidian** — [[Bảng tính năng.base|Bảng tính năng]] (phiếu trong `Tính năng/`) | Mẫu phiếu: `Mẫu/Phiếu tính năng` |
+| Viết thiết kế game | **Obsidian** — `Thiết kế/` | Bắt đầu từ [[Tầm nhìn game]] |
 | Giao việc cho AI | **Obsidian** — [[Yêu cầu cho AI]] | |
 | Xem lịch sử, nhánh | **Obsidian** — [[10 Lịch sử nhánh]] · **VS Code** — Source Control | |
 
