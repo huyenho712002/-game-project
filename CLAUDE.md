@@ -1,0 +1,59 @@
+# CLAUDE.md — Quy tắc bắt buộc cho AI làm việc trên project này
+
+Game: **pixel art action RPG đấu trường**, top-down 3/4, 8 hướng, dark fantasy. Godot **4.7**, GDScript.
+Người dùng là người mới: giải thích bằng tiếng Việt, ngắn gọn, không giả định họ biết thuật ngữ Godot.
+
+## 1. ĐỌC TRƯỚC KHI SỬA (bắt buộc)
+
+1. `docs/02 Kiến trúc tổng thể.md` — các tầng, EventBus, luật phụ thuộc.
+2. `docs/01 Quy tắc dự án.md` — quy ước code.
+3. `docs/Hệ thống/<Hệ thống liên quan>.md` — API, file, trạng thái của hệ thống sắp sửa.
+
+Không đoán. Nếu tài liệu và code mâu thuẫn: **code là sự thật**, sửa tài liệu cho khớp và báo người dùng.
+
+## 2. LUẬT KIẾN TRÚC (không được phá)
+
+- Mỗi hệ thống nằm trong `systems/<tên>/`. Chỉ sửa file của hệ thống đang làm. Cần đụng hệ thống khác → nói rõ với người dùng trước.
+- Hệ thống nói chuyện qua **`EventBus`** (core/event_bus.gd) hoặc qua **API công khai của component** (hàm không có dấu `_`). Không gọi hàm `_private` của hệ thống khác, không truy cập node con của entity khác bằng đường dẫn.
+- **UI chỉ nghe EventBus**, không tham chiếu Player/Enemy/System.
+- **Nội dung game là dữ liệu** (`data/*.tres`): chỉ số, kỹ năng, quái, đợt quái, nâng cấp. Không hard-code con số cân bằng trong script.
+- Chỉ `core/game/game.gd` được đổi `get_tree().paused`.
+- Chỉ `DamageCalculator` tính sát thương cuối cùng.
+- Layer va chạm: dùng `PhysicsLayers`, tên chỉ số: `StatIds`, group: `Groups`, phím: `GameInput`. Không viết số/chuỗi trực tiếp.
+- Không thêm autoload mới khi chưa hỏi người dùng.
+
+## 3. QUY ƯỚC CODE
+
+- GDScript có kiểu tĩnh (`var x: int`, `-> void`). Tên file/thư mục `snake_case`, `class_name` PascalCase.
+- Mỗi script mở đầu bằng `##` mô tả nhiệm vụ. Một script = một nhiệm vụ; quá ~200 dòng thì tách.
+- Không đổi tên/di chuyển file, `class_name`, signal hay hàm công khai nếu người dùng không yêu cầu — nếu bắt buộc thì tìm & sửa mọi chỗ tham chiếu (`.gd`, `.tscn`, `.tres`).
+- Không sửa tay: `.godot/`, `*.uid`, `*.import`.
+- Scene `.tscn` viết tay phải đúng format Godot 4 (`[gd_scene format=3]`). Ưu tiên tạo node trong script nếu scene phức tạp.
+
+## 4. QUY TRÌNH MỖI LẦN THAY ĐỔI
+
+0. `git status` — nếu còn thay đổi chưa commit từ trước, hỏi người dùng có commit lại thành mốc trước khi làm không. KHÔNG bắt đầu sửa trên nền chưa có mốc.
+1. Đọc tài liệu (mục 1) → nói ngắn cho người dùng sẽ sửa gì, ở hệ thống nào.
+2. Sửa code / dữ liệu.
+3. Kiểm tra (chạy trong thư mục project):
+   ```
+   D:\Tools\Godot\Godot_v4.7.2-stable_win64.exe --headless --path . --import
+   D:\Tools\Godot\Godot_v4.7.2-stable_win64.exe --headless --path . -- --smoke-test
+   ```
+   Smoke test phải in dòng `[SMOKE] ...` và không có `SCRIPT ERROR` / `ERROR`.
+   Muốn xem hình: bỏ `--headless`, thêm `--smoke-screenshot=<đường_dẫn.png>`.
+4. **Cập nhật tài liệu**: note của hệ thống đã sửa (API/file/trạng thái) + thêm 1 dòng vào `docs/07 Nhật ký thay đổi.md` (ngày, hệ thống, nội dung, file).
+5. Smoke test qua → **commit** (1 thay đổi = 1 commit), message tiếng Việt dạng `[Hệ thống] mô tả ngắn`, ví dụ `[Skill] Thêm kỹ năng Hoả cầu`.
+6. Báo người dùng: đã làm gì, đã kiểm tra thế nào, mã commit, còn gì chưa xong.
+
+### Git — luật an toàn
+- Không bao giờ: `git push --force`, `git reset --hard`, `git clean`, xoá nhánh, sửa lịch sử — trừ khi người dùng yêu cầu rõ ràng.
+- Quay về code cũ: dùng `git revert <commit>` (tạo commit đảo ngược, không mất lịch sử). Hướng dẫn cho người dùng: `docs/09 Git - quay về code cũ.md`.
+- Chỉ push khi người dùng yêu cầu.
+
+## 5. CÔNG CỤ
+
+- Godot: `D:\Tools\Godot\Godot_v4.7.2-stable_win64.exe`
+- MCP server `godot` (khai báo trong `.mcp.json`): chạy/dừng project, đọc debug output, tạo scene/node.
+- Tài liệu = vault Obsidian (`D:\Project Game`), thư mục `docs/` (Godot bỏ qua nhờ `docs/.gdignore`).
+- Art tạm: `tools/generate_placeholder_art.gd` — KHÔNG chạy lại khi đã có art thật (ghi đè).

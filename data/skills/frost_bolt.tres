@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://systems/skill/skill_data.gd" id="1"]
+[ext_resource type="PackedScene" path="res://systems/skill/effects/projectile.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://systems/vfx/particles/frost_burst.tscn" id="3"]
+[ext_resource type="Script" path="res://systems/status/status_effect_data.gd" id="4"]
+[ext_resource type="Resource" path="res://data/status/slow.tres" id="5"]
+
+[resource]
+script = ExtResource("1")
+id = &"frost_bolt"
+display_name = "Băng tiễn"
+description = "Bắn mũi băng gây sát thương và làm chậm."
+effect_scene = ExtResource("2")
+cooldown = 2.5
+base_damage = 8.0
+power_ratio = 1.2
+knockback = 60.0
+statuses = Array[ExtResource("4")]([ExtResource("5")])
+spawn_distance = 6.0
+speed = 230.0
+max_distance = 280.0
+impact_vfx = ExtResource("3")

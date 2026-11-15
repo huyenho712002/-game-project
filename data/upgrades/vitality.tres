@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Script" path="res://systems/progression/upgrade_data.gd" id="1"]
+[ext_resource type="Script" path="res://systems/character/stat_modifier.gd" id="2"]
+
+[sub_resource type="Resource" id="mod"]
+script = ExtResource("2")
+stat = "max_hp"
+flat = 25.0
+
+[resource]
+script = ExtResource("1")
+id = &"vitality"
+display_name = "Sinh lực"
+description = "+25 máu tối đa"
+modifiers = Array[ExtResource("2")]([SubResource("mod")])

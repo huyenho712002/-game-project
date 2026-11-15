@@ -1,0 +1,60 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://systems/enemy_ai/enemy.gd" id="1"]
+[ext_resource type="Script" path="res://systems/character/stats_component.gd" id="2"]
+[ext_resource type="Script" path="res://systems/character/health_component.gd" id="3"]
+[ext_resource type="Script" path="res://systems/status/status_component.gd" id="4"]
+[ext_resource type="Script" path="res://systems/combat/hurtbox_component.gd" id="5"]
+[ext_resource type="Script" path="res://systems/combat/hitbox_component.gd" id="6"]
+[ext_resource type="Script" path="res://systems/animation/animation_component.gd" id="7"]
+[ext_resource type="Script" path="res://systems/vfx/visual_feedback_component.gd" id="8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/shared/shadow.png" id="9"]
+
+[node name="Enemy" type="CharacterBody2D"]
+motion_mode = 1
+script = ExtResource("1")
+
+[node name="Shadow" type="Sprite2D" parent="."]
+texture = ExtResource("9")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+
+[node name="StatsComponent" type="Node" parent="."]
+script = ExtResource("2")
+
+[node name="HealthComponent" type="Node" parent="." node_paths=PackedStringArray("stats")]
+script = ExtResource("3")
+stats = NodePath("../StatsComponent")
+
+[node name="StatusComponent" type="Node" parent="." node_paths=PackedStringArray("stats", "health")]
+script = ExtResource("4")
+stats = NodePath("../StatsComponent")
+health = NodePath("../HealthComponent")
+
+[node name="HurtboxComponent" type="Area2D" parent="." node_paths=PackedStringArray("health", "stats", "status")]
+script = ExtResource("5")
+team = 1
+health = NodePath("../HealthComponent")
+stats = NodePath("../StatsComponent")
+status = NodePath("../StatusComponent")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtboxComponent"]
+
+[node name="ContactHitbox" type="Area2D" parent="."]
+script = ExtResource("6")
+target_team = 0
+one_hit_per_target = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ContactHitbox"]
+
+[node name="AnimationComponent" type="Node" parent="." node_paths=PackedStringArray("sprite")]
+script = ExtResource("7")
+sprite = NodePath("../Sprite")
+
+[node name="VisualFeedbackComponent" type="Node" parent="." node_paths=PackedStringArray("sprite", "health", "status")]
+script = ExtResource("8")
+sprite = NodePath("../Sprite")
+health = NodePath("../HealthComponent")
+status = NodePath("../StatusComponent")

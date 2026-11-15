@@ -1,0 +1,104 @@
+extends Node
+## SMOKE TEST — chơi tự động để phát hiện lỗi runtime. Không dùng trong game thật.
+## Chạy:
+##   D:\Tools\Godot\Godot_v4.7.2-stable_win64.exe --headless --path . -- --smoke-test
+## Bot: đi vòng tròn, đánh liên tục về phía quái gần nhất, tự chọn nâng cấp đầu tiên.
+## In báo cáo rồi thoát sau 40 giây (hoặc khi game kết thúc).
+
+## Đổi thời lượng: thêm --smoke-seconds=120 sau --smoke-test
+## Chụp màn hình (KHÔNG dùng --headless): thêm --smoke-screenshot=D:/duong/dan/anh.png
+const DEFAULT_DURATION := 40.0
+const SCREENSHOT_AT := 9.0
+
+var _duration := DEFAULT_DURATION
+var _screenshot_path := ""
+var _elapsed := 0.0
+var _kills := 0
+var _level_ups := 0
+var _damage_events := 0
+var _waves := 0
+var _result := "đang chạy"
+
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--smoke-seconds="):
+			_duration = arg.get_slice("=", 1).to_float()
+		elif arg.begins_with("--smoke-screenshot="):
+			_screenshot_path = arg.get_slice("=", 1)
+	EventBus.enemy_died.connect(func(_id: StringName, _p: Vector2, _e: int) -> void: _kills += 1)
+	EventBus.damage_taken.connect(func(_t: Node2D, _a: float, _p: Vector2) -> void: _damage_events += 1)
+	EventBus.wave_started.connect(func(_n: int, _t: int) -> void: _waves += 1)
+	EventBus.level_up.connect(_on_level_up)
+	EventBus.game_ended.connect(_on_game_ended)
+	print("[SMOKE] bắt đầu")
+
+
+func _process(delta: float) -> void:
+	_elapsed += delta
+	_drive_bot()
+	if _screenshot_path != "" and _elapsed >= SCREENSHOT_AT:
+		get_viewport().get_texture().get_image().save_png(_screenshot_path)
+		print("[SMOKE] đã chụp màn hình: ", _screenshot_path)
+		_screenshot_path = ""
+	if _elapsed >= _duration:
+		_finish()
+
+
+func _drive_bot() -> void:
+	var player := get_tree().get_first_node_in_group(Groups.PLAYER) as Player
+	_release_all()
+	if player == null or get_tree().paused:
+		return
+	var angle := _elapsed * 1.3
+	var move := Vector2(cos(angle), sin(angle))
+	_press_toward(move)
+	# Chế độ headless không có chuột -> gọi thẳng SkillCaster, ngắm quái gần nhất.
+	var target := _nearest_enemy(player.global_position)
+	if target:
+		var aim := target.global_position - player.global_position
+		player.caster.try_cast(SkillCasterComponent.BASIC_SLOT, aim)
+		player.caster.try_cast(1, aim)
+
+
+func _press_toward(v: Vector2) -> void:
+	if v.x < -0.3: Input.action_press(GameInput.MOVE_LEFT)
+	if v.x > 0.3: Input.action_press(GameInput.MOVE_RIGHT)
+	if v.y < -0.3: Input.action_press(GameInput.MOVE_UP)
+	if v.y > 0.3: Input.action_press(GameInput.MOVE_DOWN)
+
+
+func _release_all() -> void:
+	for action: StringName in [GameInput.MOVE_LEFT, GameInput.MOVE_RIGHT, GameInput.MOVE_UP, GameInput.MOVE_DOWN]:
+		Input.action_release(action)
+
+
+func _nearest_enemy(from: Vector2) -> Node2D:
+	var best: Node2D = null
+	var best_d := INF
+	for enemy: Node2D in get_tree().get_nodes_in_group(Groups.ENEMY):
+		var d := from.distance_squared_to(enemy.global_position)
+		if d < best_d:
+			best_d = d
+			best = enemy
+	return best
+
+
+func _on_level_up(_level: int, choices: Array) -> void:
+	_level_ups += 1
+	EventBus.upgrade_chosen.emit.call_deferred(choices[0] if not choices.is_empty() else null)
+
+
+func _on_game_ended(victory: bool) -> void:
+	_result = "THẮNG" if victory else "THUA"
+	_finish.call_deferred()
+
+
+func _finish() -> void:
+	if is_queued_for_deletion():
+		return
+	queue_free()
+	print("[SMOKE] %.1fs | kết quả: %s | đợt: %d | giết: %d | lên cấp: %d | lượt trúng đòn: %d" % [
+		_elapsed, _result, _waves, _kills, _level_ups, _damage_events])
+	get_tree().quit()

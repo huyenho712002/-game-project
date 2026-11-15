@@ -1,0 +1,54 @@
+extends Node
+## EventBus — kênh tín hiệu toàn cục (autoload "EventBus").
+##
+## QUY TẮC:
+## - File này CHỈ khai báo signal, KHÔNG chứa logic.
+## - Các hệ thống nói chuyện với nhau qua đây thay vì gọi thẳng vào nhau.
+## - Thêm/sửa/xoá signal => cập nhật bảng EventBus trong docs/02 Kiến trúc tổng thể.md
+##
+## Mỗi signal ghi: [Phát bởi] -> [Nghe bởi]
+@warning_ignore_start("unused_signal")
+
+# ---------------------------------------------------------------- Player
+## Player._ready -> ProgressionSystem
+signal player_spawned(player: Node2D)
+## Player (khi HealthComponent đổi) -> HUD
+signal player_health_changed(current: float, maximum: float)
+## Player._on_died -> Game
+signal player_died
+
+# ---------------------------------------------------------------- Combat
+## HurtboxComponent, StatusComponent (độc) -> VfxSpawner (hiện số sát thương)
+signal damage_taken(target: Node2D, amount: float, position: Vector2)
+
+# ---------------------------------------------------------------- Enemy
+## Enemy._on_died -> ProgressionSystem, VfxSpawner
+signal enemy_died(enemy_id: StringName, position: Vector2, exp_reward: int)
+
+# ---------------------------------------------------------------- Progression
+## ProgressionSystem -> HUD
+signal exp_changed(current: int, required: int, level: int)
+## ProgressionSystem -> Game (tạm dừng), LevelUpPanel (hiện lựa chọn). choices: Array[UpgradeData]
+signal level_up(new_level: int, choices: Array)
+## LevelUpPanel -> ProgressionSystem (áp nâng cấp), Game (bỏ tạm dừng)
+signal upgrade_chosen(upgrade: UpgradeData)
+
+# ---------------------------------------------------------------- Arena
+## WaveSpawner -> HUD
+signal wave_started(wave_number: int, total_waves: int)
+## WaveSpawner -> Game
+signal arena_cleared
+
+# ---------------------------------------------------------------- Skill
+## SkillCasterComponent (của Player) -> HUD
+signal skill_cooldown_changed(slot: int, remaining: float, total: float)
+
+# ---------------------------------------------------------------- VFX
+## SkillEffect, SkillCasterComponent -> VfxSpawner
+signal vfx_requested(scene: PackedScene, position: Vector2, rotation: float)
+
+# ---------------------------------------------------------------- Game flow
+## Game -> EndScreen
+signal game_ended(victory: bool)
+## EndScreen -> Game
+signal restart_requested

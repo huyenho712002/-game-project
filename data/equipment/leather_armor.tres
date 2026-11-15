@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://systems/equipment/equipment_data.gd" id="1"]
+[ext_resource type="Script" path="res://systems/character/stat_modifier.gd" id="2"]
+
+[sub_resource type="Resource" id="armor"]
+script = ExtResource("2")
+stat = "armor"
+flat = 1.0
+
+[sub_resource type="Resource" id="hp"]
+script = ExtResource("2")
+stat = "max_hp"
+flat = 10.0
+
+[resource]
+script = ExtResource("1")
+id = &"leather_armor"
+display_name = "Giáp da"
+slot = "armor"
+modifiers = Array[ExtResource("2")]([SubResource("armor"), SubResource("hp")])

@@ -1,0 +1,60 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://systems/skill/effects/projectile.gd" id="1"]
+[ext_resource type="Script" path="res://systems/combat/hitbox_component.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/vfx/frost_bolt.png" id="3"]
+
+[sub_resource type="CanvasItemMaterial" id="unshaded"]
+light_mode = 1
+
+[sub_resource type="Gradient" id="light_gradient"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="light_texture"]
+gradient = SubResource("light_gradient")
+width = 64
+height = 64
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="Gradient" id="trail_ramp"]
+colors = PackedColorArray(0.7, 0.95, 1, 0.9, 0.3, 0.55, 1, 0)
+
+[sub_resource type="CircleShape2D" id="shape"]
+radius = 5.0
+
+[node name="Projectile" type="Node2D"]
+z_index = 20
+script = ExtResource("1")
+
+[node name="Trail" type="CPUParticles2D" parent="."]
+material = SubResource("unshaded")
+amount = 16
+lifetime = 0.3
+local_coords = false
+gravity = Vector2(0, 0)
+spread = 20.0
+direction = Vector2(-1, 0)
+initial_velocity_min = 5.0
+initial_velocity_max = 15.0
+scale_amount_min = 1.0
+scale_amount_max = 2.0
+color_ramp = SubResource("trail_ramp")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+material = SubResource("unshaded")
+texture = ExtResource("3")
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+color = Color(0.45, 0.8, 1, 1)
+energy = 0.9
+texture = SubResource("light_texture")
+texture_scale = 1.5
+
+[node name="HitboxComponent" type="Area2D" parent="."]
+script = ExtResource("2")
+detect_world = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitboxComponent"]
+shape = SubResource("shape")

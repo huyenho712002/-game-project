@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://systems/enemy_ai/enemy_data.gd" id="1"]
+[ext_resource type="Script" path="res://systems/character/character_stats.gd" id="2"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/enemies/skeleton_frames.tres" id="3"]
+
+[sub_resource type="Resource" id="stats"]
+script = ExtResource("2")
+max_hp = 35.0
+move_speed = 55.0
+attack_power = 0.0
+armor = 1.0
+attack_speed = 1.0
+
+[resource]
+script = ExtResource("1")
+id = &"skeleton"
+display_name = "Bộ xương"
+tier = "normal"
+base_stats = SubResource("stats")
+exp_reward = 3
+sprite_frames = ExtResource("3")
+sprite_offset = Vector2(0, -18)
+shadow_scale = 1.2
+body_radius = 7.0
+hurtbox_size = Vector2(16, 30)
+contact_damage = 9.0
+contact_knockback = 60.0

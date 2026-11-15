@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://systems/enemy_ai/enemy_data.gd" id="1"]
+[ext_resource type="Script" path="res://systems/character/character_stats.gd" id="2"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/enemies/venom_slime_frames.tres" id="3"]
+[ext_resource type="Script" path="res://systems/status/status_effect_data.gd" id="4"]
+[ext_resource type="Resource" path="res://data/status/poison.tres" id="5"]
+
+[sub_resource type="Resource" id="stats"]
+script = ExtResource("2")
+max_hp = 22.0
+move_speed = 50.0
+attack_power = 0.0
+armor = 0.0
+attack_speed = 1.0
+
+[resource]
+script = ExtResource("1")
+id = &"venom_slime"
+display_name = "Slime độc"
+tier = "small"
+base_stats = SubResource("stats")
+exp_reward = 2
+sprite_frames = ExtResource("3")
+sprite_offset = Vector2(0, -10)
+shadow_scale = 1
+body_radius = 6.0
+hurtbox_size = Vector2(18, 14)
+contact_damage = 4.0
+contact_knockback = 0.0
+contact_statuses = Array[ExtResource("4")]([ExtResource("5")])

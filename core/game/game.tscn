@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/game/game.gd" id="1"]
+[ext_resource type="Resource" path="res://data/characters/warrior.tres" id="2"]
+[ext_resource type="Resource" path="res://data/arenas/arena_01.tres" id="3"]
+[ext_resource type="PackedScene" path="res://systems/arena/arena.tscn" id="4"]
+[ext_resource type="Script" path="res://systems/progression/progression_system.gd" id="5"]
+[ext_resource type="Resource" path="res://data/progression/default_progression.tres" id="6"]
+[ext_resource type="Script" path="res://systems/vfx/vfx_spawner.gd" id="7"]
+[ext_resource type="PackedScene" path="res://ui/hud/hud.tscn" id="8"]
+[ext_resource type="PackedScene" path="res://ui/level_up/level_up_panel.tscn" id="9"]
+[ext_resource type="PackedScene" path="res://ui/end_screen/end_screen.tscn" id="10"]
+
+[node name="Game" type="Node"]
+script = ExtResource("1")
+player_data = ExtResource("2")
+arena_data = ExtResource("3")
+
+[node name="Arena" parent="." instance=ExtResource("4")]
+
+[node name="ProgressionSystem" type="Node" parent="."]
+script = ExtResource("5")
+data = ExtResource("6")
+
+[node name="VfxSpawner" type="Node" parent="."]
+script = ExtResource("7")
+
+[node name="HUD" parent="." instance=ExtResource("8")]
+
+[node name="LevelUpPanel" parent="." instance=ExtResource("9")]
+
+[node name="EndScreen" parent="." instance=ExtResource("10")]

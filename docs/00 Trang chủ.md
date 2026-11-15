@@ -1,0 +1,38 @@
+---
+tags: [game, trang-chu]
+---
+# 🗡️ Game Project — Trang chủ
+
+> [!info] Tóm tắt
+> Game **pixel art action RPG đấu trường**: góc nhìn top-down 3/4, di chuyển 8 hướng, phong cách dark fantasy (HD Pixel Art pha Painterly).
+> Người chơi chiến đấu qua các **đợt quái**, nhận EXP, **chọn nâng cấp giữa trận**, đánh bại quái tinh anh / boss.
+
+## Bắt đầu từ đây
+- [[08 Hướng dẫn chạy thử]] — mở và chơi thử game
+- [[01 Quy tắc dự án]] — luật để người và AI không sửa lung tung
+- [[02 Kiến trúc tổng thể]] — các hệ thống nối với nhau thế nào
+- [[03 Cấu trúc thư mục]] — file nào nằm ở đâu
+- [[04 Quy chuẩn đồ hoạ pixel]] — kích thước sprite, số frame, đặt tên
+- [[05 Thêm nội dung bằng dữ liệu]] — thêm quái/kỹ năng/nâng cấp KHÔNG cần code
+- [[06 Lộ trình]] — việc tiếp theo
+- [[07 Nhật ký thay đổi]] — lịch sử thay đổi
+- [[09 Git - quay về code cũ]] — lưu mốc & quay về khi sửa hỏng
+
+## Bảng trạng thái hệ thống
+
+| Hệ thống | Trạng thái | Ghi chú |
+|---|---|---|
+| [[Core]] | ✅ Chạy | EventBus, phím, scene gốc |
+| [[Character System]] | ✅ Chạy | Chỉ số, máu, người chơi |
+| [[Combat System]] | ✅ Chạy | Hitbox/Hurtbox, công thức sát thương |
+| [[Skill System]] | ✅ Chạy | Chém, Băng tiễn; VFX 4 giai đoạn |
+| [[Enemy AI System]] | ✅ Cơ bản | Đuổi theo; chưa có boss nhiều pha |
+| [[Status System]] | ✅ Chạy | Chậm, độc, choáng |
+| [[Animation System]] | 🟡 Khung sẵn | Hỗ trợ 8 hướng, art tạm mới có idle/run |
+| [[Equipment System]] | 🟡 Cơ bản | Cộng chỉ số; chưa đổi hình ảnh |
+| [[Progression System]] | ✅ Chạy | EXP, lên cấp, chọn nâng cấp |
+| [[Arena System]] | ✅ Chạy | 1 đấu trường, 4 đợt |
+| [[VFX System]] | ✅ Cơ bản | Hạt, số sát thương, nháy sáng |
+| [[UI]] | ✅ Cơ bản | HUD, bảng lên cấp, màn kết thúc |
+
+✅ chạy ổn · 🟡 có khung, cần mở rộng · ⬜ chưa làm

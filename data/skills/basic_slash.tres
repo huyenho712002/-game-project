@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://systems/skill/skill_data.gd" id="1"]
+[ext_resource type="PackedScene" path="res://systems/skill/effects/melee_slash.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://systems/vfx/particles/hit_spark.tscn" id="3"]
+
+[resource]
+script = ExtResource("1")
+id = &"basic_slash"
+display_name = "Chém"
+description = "Chém vòng cung trước mặt."
+effect_scene = ExtResource("2")
+cooldown = 0.4
+scales_with_attack_speed = true
+base_damage = 2.0
+power_ratio = 1.0
+knockback = 140.0
+spawn_distance = 2.0
+lifetime = 0.18
+impact_vfx = ExtResource("3")

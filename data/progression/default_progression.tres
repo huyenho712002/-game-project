@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ProgressionData" format=3]
+
+[ext_resource type="Script" path="res://systems/progression/progression_data.gd" id="1"]
+[ext_resource type="Script" path="res://systems/progression/upgrade_data.gd" id="2"]
+[ext_resource type="Resource" path="res://data/upgrades/might.tres" id="3"]
+[ext_resource type="Resource" path="res://data/upgrades/iron_skin.tres" id="4"]
+[ext_resource type="Resource" path="res://data/upgrades/swiftness.tres" id="5"]
+[ext_resource type="Resource" path="res://data/upgrades/vitality.tres" id="6"]
+[ext_resource type="Resource" path="res://data/upgrades/frenzy.tres" id="7"]
+
+[resource]
+script = ExtResource("1")
+base_exp = 4
+exp_growth = 1.35
+choices_per_level = 3
+upgrade_pool = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6"), ExtResource("7")])

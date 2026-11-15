@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://systems/equipment/equipment_data.gd" id="1"]
+[ext_resource type="Script" path="res://systems/character/stat_modifier.gd" id="2"]
+
+[sub_resource type="Resource" id="power"]
+script = ExtResource("2")
+stat = "attack_power"
+flat = 4.0
+
+[resource]
+script = ExtResource("1")
+id = &"rusty_sword"
+display_name = "Kiếm gỉ"
+slot = "weapon"
+modifiers = Array[ExtResource("2")]([SubResource("power")])
