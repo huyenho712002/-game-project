@@ -17,6 +17,8 @@ var _kills := 0
 var _level_ups := 0
 var _damage_events := 0
 var _waves := 0
+var _pickups := 0
+var _dashes := 0
 var _result := "đang chạy"
 
 
@@ -30,6 +32,8 @@ func _ready() -> void:
 	EventBus.enemy_died.connect(func(_id: StringName, _p: Vector2, _e: int) -> void: _kills += 1)
 	EventBus.damage_taken.connect(func(_t: Node2D, _a: float, _p: Vector2) -> void: _damage_events += 1)
 	EventBus.wave_started.connect(func(_n: int, _t: int) -> void: _waves += 1)
+	EventBus.pickup_collected.connect(func(_k: StringName, _p: Vector2) -> void: _pickups += 1)
+	EventBus.player_dashed.connect(func(_p: Vector2, _d: Vector2) -> void: _dashes += 1)
 	EventBus.level_up.connect(_on_level_up)
 	EventBus.game_ended.connect(_on_game_ended)
 	print("[SMOKE] bắt đầu")
@@ -58,8 +62,11 @@ func _drive_bot() -> void:
 	var target := _nearest_enemy(player.global_position)
 	if target:
 		var aim := target.global_position - player.global_position
-		player.caster.try_cast(SkillCasterComponent.BASIC_SLOT, aim)
-		player.caster.try_cast(1, aim)
+		for slot in player.caster.slot_count():
+			player.caster.try_cast(slot, aim)
+	# Lướt mỗi ~2.5 giây (nhấn 1 frame).
+	if fmod(_elapsed, 2.5) < 0.05:
+		Input.action_press(GameInput.DASH)
 
 
 func _press_toward(v: Vector2) -> void:
@@ -70,7 +77,7 @@ func _press_toward(v: Vector2) -> void:
 
 
 func _release_all() -> void:
-	for action: StringName in [GameInput.MOVE_LEFT, GameInput.MOVE_RIGHT, GameInput.MOVE_UP, GameInput.MOVE_DOWN]:
+	for action: StringName in [GameInput.MOVE_LEFT, GameInput.MOVE_RIGHT, GameInput.MOVE_UP, GameInput.MOVE_DOWN, GameInput.DASH]:
 		Input.action_release(action)
 
 
@@ -95,10 +102,21 @@ func _on_game_ended(victory: bool) -> void:
 	_finish.call_deferred()
 
 
+var _finishing := false
+
+
 func _finish() -> void:
-	if is_queued_for_deletion():
+	if _finishing:
 		return
-	queue_free()
-	print("[SMOKE] %.1fs | kết quả: %s | đợt: %d | giết: %d | lên cấp: %d | lượt trúng đòn: %d" % [
-		_elapsed, _result, _waves, _kills, _level_ups, _damage_events])
+	_finishing = true
+	set_process(false)
+	_release_all()
+	print("[SMOKE] %.1fs | kết quả: %s | đợt: %d | giết: %d | lên cấp: %d | lượt trúng đòn: %d | nhặt: %d | lướt: %d" % [
+		_elapsed, _result, _waves, _kills, _level_ups, _damage_events, _pickups, _dashes])
+	# Công cụ kiểm tra (không phải code game): đóng băng trận để không phát thêm âm thanh,
+	# dừng hết âm và chờ AudioServer giải phóng trước khi thoát (tránh báo rò rỉ).
+	get_tree().paused = true
+	for node in get_tree().root.find_children("*", "AudioStreamPlayer", true, false):
+		(node as AudioStreamPlayer).stop()
+	await get_tree().create_timer(0.25, true, false, true).timeout
 	get_tree().quit()

@@ -59,6 +59,7 @@ func _start_next_wave() -> void:
 
 
 func _on_wave_finished() -> void:
+	EventBus.wave_cleared.emit(_wave_index + 1)
 	if _wave_index + 1 >= _data.waves.size():
 		_running = false
 		EventBus.arena_cleared.emit()

@@ -31,11 +31,13 @@ tags: [game, trang-chu]
 | [[Skill System]] | ✅ Chạy | Chém, Băng tiễn; VFX 4 giai đoạn |
 | [[Enemy AI System]] | ✅ Cơ bản | Đuổi theo; chưa có boss nhiều pha |
 | [[Status System]] | ✅ Chạy | Chậm, độc, choáng |
-| [[Animation System]] | 🟡 Khung sẵn | Hỗ trợ 8 hướng, art tạm mới có idle/run |
+| [[Animation System]] | 🟡 Khung sẵn | Hỗ trợ 8 hướng; art tạm có idle/run/attack/hurt/death |
 | [[Equipment System]] | 🟡 Cơ bản | Cộng chỉ số; chưa đổi hình ảnh |
 | [[Progression System]] | ✅ Chạy | EXP, lên cấp, chọn nâng cấp |
 | [[Arena System]] | ✅ Chạy | 1 đấu trường, 4 đợt |
-| [[VFX System]] | ✅ Cơ bản | Hạt, số sát thương, nháy sáng |
-| [[UI]] | ✅ Cơ bản | HUD, bảng lên cấp, màn kết thúc |
+| [[VFX System]] | ✅ Chạy | Hạt, số sát thương, rung màn hình, hit-stop |
+| [[UI]] | ✅ Chạy | HUD, thanh kỹ năng, bảng lên cấp, màn kết thúc |
+| [[Pickup System]] | ✅ Chạy | Ngọc EXP, bình máu, rương |
+| [[Audio System]] | ✅ Chạy | Âm thanh + nhạc (âm tạm) |
 
 ✅ chạy ổn · 🟡 có khung, cần mở rộng · ⬜ chưa làm

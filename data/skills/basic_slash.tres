@@ -4,11 +4,16 @@
 [ext_resource type="PackedScene" path="res://systems/skill/effects/melee_slash.tscn" id="2"]
 [ext_resource type="PackedScene" path="res://systems/vfx/particles/hit_spark.tscn" id="3"]
 
+[ext_resource type="Texture2D" path="res://assets/sprites/icons/basic_slash.png" id="icon"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/slash.wav" id="sound"]
+
 [resource]
 script = ExtResource("1")
 id = &"basic_slash"
 display_name = "Chém"
 description = "Chém vòng cung trước mặt."
+icon = ExtResource("icon")
+cast_sound = ExtResource("sound")
 effect_scene = ExtResource("2")
 cooldown = 0.4
 scales_with_attack_speed = true

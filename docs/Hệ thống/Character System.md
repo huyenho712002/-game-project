@@ -14,12 +14,14 @@ thu-muc: systems/character/
 | `stats_component.gd` | `StatsComponent` — gốc + modifier theo nguồn |
 | `health_component.gd` | `HealthComponent` — máu, chết |
 | `character_data.gd` | `CharacterData` — dữ liệu class người chơi |
-| `player/player.gd/.tscn` | `Player` — đọc input, di chuyển, gọi kỹ năng |
+| `dash_component.gd` | `DashComponent` — lướt né + bất tử (thông số trong `CharacterData` nhóm Dash) |
+| `player/player.gd/.tscn` | `Player` — đọc input, di chuyển, lướt, gọi kỹ năng, tự ngắm khi dùng bàn phím |
 
 ## API công khai
 - `StatsComponent.setup(base)`, `get_stat(StatIds.X)`, `add_modifiers(source, mods)`, `set_modifiers(source, mods)`, `remove_source(source)`; signal `stat_changed(stat, value)`
 - `HealthComponent.take_damage(amount)`, `heal(amount)`, `current`, `maximum`, `is_dead`; signals `health_changed`, `damaged`, `died`
-- `Player.set_camera_limits(rect)`, `facing`
+- `Player.set_camera_limits(rect)`, `facing`, `stats`, `health`, `equipment`, `caster`, `dash`
+- `DashComponent.try_dash(dir)`, `is_dashing()`, `get_velocity()`; signal `dash_started`
 
 ## Nguồn modifier
 | Nguồn | Ai đặt |
@@ -29,11 +31,11 @@ thu-muc: systems/character/
 | `upgrades` | ProgressionSystem |
 
 ## Chỉ số
-`max_hp`, `move_speed`, `attack_power`, `armor`, `attack_speed`
+`max_hp`, `move_speed`, `attack_power`, `armor`, `attack_speed`, `pickup_radius` (tầm hút vật phẩm), `skill_haste` (giảm hồi chiêu)
 
 ## Tín hiệu EventBus
-Phát: `player_spawned`, `player_health_changed`, `player_died`
+Phát: `player_spawned`, `player_health_changed`, `player_died`, `player_skills_changed`, `player_dashed`, `dash_cooldown_changed`
 
 ## Việc tiếp theo
-- [ ] Lướt né (dash) có i-frame
+- [x] Lướt né (dash) có i-frame
 - [ ] Nhiều class (thêm `data/characters/*.tres`)

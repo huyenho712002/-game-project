@@ -16,6 +16,9 @@ thu-muc: systems/vfx/
 | `particles/frost_burst.tscn` | Nổ băng |
 | `particles/death_burst.tscn` | Hồn tím bay lên khi quái chết |
 | `damage_number/` | Số sát thương bay lên |
+| `shake_camera.gd` | `ShakeCamera` — Camera2D của Player, rung khi nhận `camera_shake_requested` |
+| `game_feel.gd` + `game_feel_data.gd` | `GameFeel` — rung màn hình + dừng hình (hit-stop). Thông số: `data/feel/game_feel.tres` |
+| `particles/dash_dust.tscn` | Bụi khi lướt |
 
 ## Luật
 - Không hệ thống nào tự `instantiate` VFX → gửi `EventBus.vfx_requested(scene, pos, rot)`.
@@ -23,9 +26,11 @@ thu-muc: systems/vfx/
 - `VisualFeedbackComponent` dùng `modulate`; màu gốc quái nằm ở `self_modulate`.
 
 ## Tín hiệu EventBus
-Nghe: `vfx_requested`, `damage_taken`, `enemy_died`
+Nghe: `vfx_requested`, `damage_taken`, `enemy_died`, `player_dashed` · Phát: `camera_shake_requested`
+
+> Hit-stop dùng `Engine.time_scale` (không phải pause), tự trả về 1.0 khi GameFeel bị gỡ.
 
 ## Việc tiếp theo
-- [ ] Rung màn hình, hit-stop
+- [x] Rung màn hình, hit-stop
 - [ ] Shader viền sáng / tan biến
 - [ ] Aura buff, vết tàn ảnh trên sàn

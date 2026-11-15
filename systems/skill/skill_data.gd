@@ -7,6 +7,8 @@ extends Resource
 @export var display_name := ""
 @export_multiline var description := ""
 @export var icon: Texture2D
+## Âm thanh khi ra chiêu (AudioSystem phát qua EventBus.skill_cast).
+@export var cast_sound: AudioStream
 ## Scene thực thi kỹ năng. Script gốc phải kế thừa SkillEffect.
 @export var effect_scene: PackedScene
 @export var cooldown := 0.5

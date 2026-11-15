@@ -4,7 +4,7 @@ extends Resource
 ## Công thức cuối: (gốc + tổng flat) * (1 + tổng percent)
 
 ## Danh sách phải khớp với StatIds.
-@export_enum("max_hp", "move_speed", "attack_power", "armor", "attack_speed") var stat: String = "attack_power"
+@export_enum("max_hp", "move_speed", "attack_power", "armor", "attack_speed", "pickup_radius", "skill_haste") var stat: String = "attack_power"
 ## Cộng thẳng. Ví dụ: +5 attack_power.
 @export var flat := 0.0
 ## Phần trăm. 0.2 = +20%, -0.4 = -40%.

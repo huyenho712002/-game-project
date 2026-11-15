@@ -8,3 +8,5 @@ const PLAYER := &"player"
 const ENEMY := &"enemy"
 ## Node chứa hiệu ứng/đạn trong đấu trường (Arena/Effects).
 const EFFECT_LAYER := &"effect_layer"
+## Vật phẩm đang nằm trên sàn (ngọc EXP, bình máu, rương).
+const PICKUP := &"pickup"

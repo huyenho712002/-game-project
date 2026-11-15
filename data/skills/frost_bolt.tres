@@ -6,13 +6,18 @@
 [ext_resource type="Script" path="res://systems/status/status_effect_data.gd" id="4"]
 [ext_resource type="Resource" path="res://data/status/slow.tres" id="5"]
 
+[ext_resource type="Texture2D" path="res://assets/sprites/icons/frost_bolt.png" id="icon"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/frost.wav" id="sound"]
+
 [resource]
 script = ExtResource("1")
 id = &"frost_bolt"
 display_name = "Băng tiễn"
 description = "Bắn mũi băng gây sát thương và làm chậm."
+icon = ExtResource("icon")
+cast_sound = ExtResource("sound")
 effect_scene = ExtResource("2")
-cooldown = 2.5
+cooldown = 2.0
 base_damage = 8.0
 power_ratio = 1.2
 knockback = 60.0

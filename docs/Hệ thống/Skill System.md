@@ -26,13 +26,25 @@ thu-muc: systems/skill/
 ## VFX 4 giai đoạn
 `cast_vfx` → `effect_scene` → `impact_vfx` → `end_vfx` (xem [[04 Quy chuẩn đồ hoạ pixel#Hiệu ứng kỹ năng — 4 giai đoạn]])
 
+## Hồi chiêu
+`cooldown / attack_speed` nếu `scales_with_attack_speed`, ngược lại `cooldown / (1 + skill_haste)`.
+
+## Phím theo slot
+| Slot | Phím |
+|---|---|
+| 0 | J, Space, chuột trái |
+| 1 | K, Q, chuột phải |
+| 2 | L, E |
+| 3 | I, C |
+
 ## API công khai
-`setup(basic, skills)`, `try_cast(slot, direction) -> bool`, `is_ready(slot)`, `get_skill(slot)`
+`setup(basic, skills)`, `try_cast(slot, direction) -> bool`, `is_ready(slot)`, `get_skill(slot)`, `slot_count()`, `get_all_skills()`
 
 ## Tín hiệu EventBus
-Phát: `skill_cooldown_changed` (khi `report_cooldowns = true`), `vfx_requested`
+Phát: `skill_cooldown_changed` (khi `report_cooldowns = true`), `skill_cast` (âm thanh — trường `cast_sound`), `vfx_requested`
 
 ## Việc tiếp theo
 - [ ] Nổ vùng (AoE), lướt chém, triệu hồi
-- [ ] Nâng cấp kỹ năng (thêm tia, giảm hồi chiêu)
+- [ ] Nâng cấp kỹ năng (thêm tia)
+- [x] Giảm hồi chiêu (chỉ số `skill_haste`)
 - [ ] Nguyên tố + hiệu ứng kết hợp
