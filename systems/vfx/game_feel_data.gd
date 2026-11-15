@@ -28,6 +28,8 @@ extends Resource
 @export var hitstop_time_scale := 0.05
 ## Khoảng cách tối thiểu giữa 2 lần hit-stop (giây, thời gian thực) — tránh khựng liên tục.
 @export var hitstop_min_interval := 0.12
+@export var reaction_shake := 2.5
+@export var reaction_shake_time := 0.18
 @export var dash_shake := 0.8
 @export var dash_shake_time := 0.08
 ## Mốc EXP thưởng coi là "quái lớn" (tinh anh/boss).

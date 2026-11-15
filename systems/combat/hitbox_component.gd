@@ -19,6 +19,7 @@ var damage := 0.0
 var knockback := 0.0
 var statuses: Array[StatusEffectData] = []
 var source: Node
+var element: StringName = Elements.NONE
 
 var _already_hit: Array[HurtboxComponent] = []
 
@@ -57,6 +58,7 @@ func _build_info(hurtbox: HurtboxComponent) -> DamageInfo:
 	info.source = source
 	info.knockback = knockback
 	info.statuses = statuses
+	info.element = element
 	info.direction = (hurtbox.global_position - global_position).normalized()
 	return info
 

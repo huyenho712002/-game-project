@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://systems/skill/skill_data.gd" id="1"]
+[ext_resource type="PackedScene" path="res://systems/skill/effects/projectile.tscn" id="scene"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/fire.wav" id="sound"]
+[ext_resource type="Texture2D" path="res://assets/sprites/vfx/ember_shot.png" id="tex"]
+
+[resource]
+script = ExtResource("1")
+id = &"ash_ring"
+display_name = "Vòng tro"
+description = "Boss bắn 12 viên lửa toả tròn."
+cast_sound = ExtResource("sound")
+effect_scene = ExtResource("scene")
+cooldown = 3.5
+base_damage = 9.0
+power_ratio = 0.0
+knockback = 60.0
+element = "fire"
+spawn_distance = 10.0
+speed = 130.0
+max_distance = 420.0
+projectile_count = 12
+spread_degrees = 360.0
+effect_texture = ExtResource("tex")

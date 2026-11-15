@@ -2,6 +2,7 @@ class_name SkillCasterComponent
 extends Node
 ## Giữ danh sách kỹ năng theo slot + hồi chiêu, và thi triển kỹ năng.
 ## slot 0 = đòn đánh cơ bản, slot 1.. = kỹ năng.
+## Bắn quạt: SkillData.projectile_count + spread_degrees -> sinh nhiều effect, mỗi cái một hướng.
 
 const BASIC_SLOT := 0
 
@@ -46,7 +47,9 @@ func is_ready(slot: int) -> bool:
 	return get_skill(slot) != null and _cooldowns[slot] <= 0.0
 
 
-func try_cast(slot: int, direction: Vector2) -> bool:
+## Thi triển kỹ năng ở [param slot] về [param direction].
+## [param target]: điểm mục tiêu toàn cục (cho nổ vùng at_target); Vector2.INF = không có.
+func try_cast(slot: int, direction: Vector2, target: Vector2 = Vector2.INF) -> bool:
 	if not is_ready(slot):
 		return false
 	var skill := _skills[slot]
@@ -54,20 +57,26 @@ func try_cast(slot: int, direction: Vector2) -> bool:
 		push_warning("Skill '%s' chưa có effect_scene" % skill.id)
 		return false
 
-	var ctx := SkillContext.new()
-	ctx.skill = skill
-	ctx.caster = caster
-	ctx.origin = caster.global_position + cast_offset
-	ctx.direction = direction.normalized() if not direction.is_zero_approx() else Vector2.RIGHT
-	ctx.damage = skill.base_damage + _stat(StatIds.ATTACK_POWER) * skill.power_ratio
-	ctx.target_team = PhysicsLayers.opponent(team)
+	var origin := caster.global_position + cast_offset
+	var aim := direction.normalized() if not direction.is_zero_approx() else Vector2.RIGHT
+	var power := _stat(StatIds.ATTACK_POWER)
+	for dir in _fan_directions(skill, aim):
+		var ctx := SkillContext.new()
+		ctx.skill = skill
+		ctx.caster = caster
+		ctx.origin = origin
+		ctx.direction = dir
+		ctx.target_point = target
+		ctx.attack_power = power
+		ctx.damage = skill.base_damage + power * skill.power_ratio
+		ctx.target_team = PhysicsLayers.opponent(team)
+		var effect := skill.effect_scene.instantiate() as SkillEffect
+		effect.setup(ctx)
+		_effect_layer().add_child(effect)
 
-	var effect := skill.effect_scene.instantiate() as SkillEffect
-	effect.setup(ctx)
-	_effect_layer().add_child(effect)
 	if skill.cast_vfx:
-		EventBus.vfx_requested.emit(skill.cast_vfx, ctx.origin, ctx.direction.angle())
-	EventBus.skill_cast.emit(skill, ctx.origin)
+		EventBus.vfx_requested.emit(skill.cast_vfx, origin, aim.angle())
+	EventBus.skill_cast.emit(skill, origin)
 
 	var total := _cooldown_for(skill)
 	_cooldowns[slot] = total
@@ -82,6 +91,22 @@ func _physics_process(delta: float) -> void:
 		_cooldowns[slot] = maxf(0.0, _cooldowns[slot] - delta)
 		if report_cooldowns:
 			EventBus.skill_cooldown_changed.emit(slot, _cooldowns[slot], _cooldown_totals[slot])
+
+
+func _fan_directions(skill: SkillData, aim: Vector2) -> Array[Vector2]:
+	var count := maxi(1, skill.projectile_count)
+	var result: Array[Vector2] = []
+	if count == 1:
+		result.append(aim)
+		return result
+	if skill.spread_degrees >= 360.0:
+		for i in count:
+			result.append(aim.rotated(TAU * i / count))
+		return result
+	var spread := deg_to_rad(skill.spread_degrees)
+	for i in count:
+		result.append(aim.rotated(-spread / 2.0 + spread * i / (count - 1)))
+	return result
 
 
 func _cooldown_for(skill: SkillData) -> float:

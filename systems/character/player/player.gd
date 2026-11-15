@@ -35,6 +35,7 @@ func _ready() -> void:
 	stats.setup(data.base_stats)
 	dash.setup(data)
 	equipment.equip_all(data.starting_equipment)
+	equipment.equipment_changed.connect(_on_equipment_changed)
 	caster.setup(data.basic_attack, data.skills)
 
 	EventBus.player_spawned.emit(self)
@@ -115,6 +116,10 @@ func _assisted_aim(direction: Vector2) -> Vector2:
 func _on_dash_started(direction: Vector2) -> void:
 	facing = direction
 	EventBus.player_dashed.emit(global_position, direction)
+
+
+func _on_equipment_changed(slot: String, item: EquipmentData) -> void:
+	EventBus.player_equipment_changed.emit(slot, item.display_name if item else "")
 
 
 func _on_health_changed(current: float, maximum: float) -> void:

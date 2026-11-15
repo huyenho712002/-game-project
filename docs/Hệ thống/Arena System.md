@@ -21,10 +21,11 @@ thu-muc: systems/arena/
 - Quái sinh ngẫu nhiên, cách người chơi ≥ `min_spawn_distance`.
 
 ## API công khai
-`setup(data)`, `start()`, `add_entity(node, pos)`, `get_bounds()`, `get_player_spawn_position()`
+`setup(data)`, `start(first_wave = 0)`, `add_entity(node, pos)`, `get_bounds()`, `get_player_spawn_position()`
 
 ## Đấu trường có sẵn
-`arena_01` — "Hầm mộ bị lãng quên", 960×640, 4 đợt (49 quái).
+`arena_01` — "Hầm mộ bị lãng quên", 960×640, 4 đợt (thêm cung thủ, quỷ đói).
+`arena_03` — "Ngai Tro tàn", 800×640, 3 đợt, đợt cuối boss **Chúa tể Tro tàn**.
 
 ## Việc tiếp theo
 - [ ] Vật cản, cột đá, đuốc (ánh sáng)

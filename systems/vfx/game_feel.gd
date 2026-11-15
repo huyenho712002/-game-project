@@ -18,6 +18,10 @@ func _ready() -> void:
 	EventBus.damage_taken.connect(_on_damage_taken)
 	EventBus.enemy_died.connect(_on_enemy_died)
 	EventBus.player_dashed.connect(_on_player_dashed)
+	EventBus.boss_phase_changed.connect(func(index: int, _n: String) -> void:
+		if index > 0:
+			_shake(data.big_kill_shake, data.big_kill_shake_time))
+	EventBus.reaction_triggered.connect(func(_n: String, _p: Vector2, _c: Color) -> void: _shake(data.reaction_shake, data.reaction_shake_time))
 
 
 func _exit_tree() -> void:

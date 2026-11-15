@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="StatusEffectData" format=3]
+
+[ext_resource type="Script" path="res://systems/status/status_effect_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"burn"
+display_name = "Bỏng"
+duration = 3.0
+tick_interval = 0.5
+damage_per_tick = 3.0
+tint = Color(1, 0.6, 0.35, 1)

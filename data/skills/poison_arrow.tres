@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://systems/skill/skill_data.gd" id="1"]
+[ext_resource type="PackedScene" path="res://systems/skill/effects/projectile.tscn" id="scene"]
+[ext_resource type="Texture2D" path="res://assets/sprites/icons/poison_arrow.png" id="icon"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/arrow.wav" id="sound"]
+[ext_resource type="Script" path="res://systems/status/status_effect_data.gd" id="st"]
+[ext_resource type="Resource" path="res://data/status/poison.tres" id="poison"]
+[ext_resource type="Texture2D" path="res://assets/sprites/vfx/poison_arrow.png" id="tex"]
+
+[resource]
+script = ExtResource("1")
+id = &"poison_arrow"
+display_name = "Tên độc"
+description = "Mũi tên xuyên 3 kẻ địch, gây độc."
+icon = ExtResource("icon")
+cast_sound = ExtResource("sound")
+effect_scene = ExtResource("scene")
+cooldown = 4.0
+base_damage = 4.0
+power_ratio = 1.0
+knockback = 30.0
+statuses = Array[ExtResource("st")]([ExtResource("poison")])
+spawn_distance = 6.0
+speed = 300.0
+max_distance = 320.0
+pierce = 3
+effect_texture = ExtResource("tex")

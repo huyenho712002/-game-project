@@ -8,6 +8,8 @@
 [ext_resource type="Resource" path="res://data/enemies/venom_slime.tres" id="6"]
 [ext_resource type="Resource" path="res://data/enemies/skeleton.tres" id="7"]
 [ext_resource type="Resource" path="res://data/enemies/bone_knight.tres" id="8"]
+[ext_resource type="Resource" path="res://data/enemies/skeleton_archer.tres" id="9"]
+[ext_resource type="Resource" path="res://data/enemies/ghoul.tres" id="10"]
 
 [sub_resource type="Resource" id="w1_slime"]
 script = ExtResource("3")
@@ -49,9 +51,16 @@ count = 6
 spawn_interval = 0.8
 start_delay = 1.5
 
+[sub_resource type="Resource" id="w3_archer"]
+script = ExtResource("3")
+enemy = ExtResource("9")
+count = 3
+spawn_interval = 1.5
+start_delay = 3.0
+
 [sub_resource type="Resource" id="wave_3"]
 script = ExtResource("2")
-entries = Array[ExtResource("3")]([SubResource("w3_skeleton"), SubResource("w3_venom")])
+entries = Array[ExtResource("3")]([SubResource("w3_skeleton"), SubResource("w3_venom"), SubResource("w3_archer")])
 
 [sub_resource type="Resource" id="w4_slime"]
 script = ExtResource("3")
@@ -80,9 +89,16 @@ count = 1
 spawn_interval = 1.0
 start_delay = 6.0
 
+[sub_resource type="Resource" id="w4_ghoul"]
+script = ExtResource("3")
+enemy = ExtResource("10")
+count = 2
+spawn_interval = 2.0
+start_delay = 4.0
+
 [sub_resource type="Resource" id="wave_4"]
 script = ExtResource("2")
-entries = Array[ExtResource("3")]([SubResource("w4_slime"), SubResource("w4_venom"), SubResource("w4_skeleton"), SubResource("w4_knight")])
+entries = Array[ExtResource("3")]([SubResource("w4_slime"), SubResource("w4_venom"), SubResource("w4_skeleton"), SubResource("w4_knight"), SubResource("w4_ghoul")])
 
 [resource]
 script = ExtResource("1")

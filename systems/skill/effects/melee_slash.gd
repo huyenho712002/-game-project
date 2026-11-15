@@ -12,6 +12,8 @@ const ACTIVE_RATIO := 0.6
 func _ready() -> void:
 	global_position = context.origin + context.direction * context.skill.spawn_distance
 	rotation = context.direction.angle()
+	apply_texture(_sprite)
+	_hitbox.scale = Vector2.ONE * context.skill.effect_scale
 	configure_hitbox(_hitbox)
 	_hitbox.hit_landed.connect(_on_hit_landed)
 

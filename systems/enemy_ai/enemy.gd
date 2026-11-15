@@ -2,12 +2,14 @@ class_name Enemy
 extends CharacterBody2D
 ## Quái dùng chung cho mọi loại — khác nhau hoàn toàn bởi EnemyData.
 ## Gán [member data] trước add_child (WaveSpawner làm việc này).
-## Di chuyển = vận tốc từ Brain + lực đẩy lùi.
+## Di chuyển = vận tốc từ Brain + lực đẩy lùi. Brain gọi cast_skill() / set_warning() để ra đòn.
+## Boss (tier "boss"/"mini_boss"): báo thanh máu cho HUD qua EventBus.
 
 const DEFAULT_BRAIN := preload("res://systems/enemy_ai/brains/chase_brain.tscn")
 ## Lực đẩy lùi giảm bao nhiêu px/s mỗi giây.
 const KNOCKBACK_DECAY := 900.0
 const DEATH_FADE_TIME := 0.35
+const BOSS_TIERS := ["mini_boss", "boss"]
 
 @export var data: EnemyData
 
@@ -21,7 +23,9 @@ const DEATH_FADE_TIME := 0.35
 @onready var hurtbox_shape: CollisionShape2D = $HurtboxComponent/CollisionShape2D
 @onready var contact_hitbox: HitboxComponent = $ContactHitbox
 @onready var contact_shape: CollisionShape2D = $ContactHitbox/CollisionShape2D
+@onready var caster: SkillCasterComponent = $SkillCasterComponent
 @onready var anim: AnimationComponent = $AnimationComponent
+@onready var feedback: VisualFeedbackComponent = $VisualFeedbackComponent
 
 var brain: EnemyBrain
 var facing := Vector2.DOWN
@@ -33,10 +37,37 @@ func _ready() -> void:
 	collision_layer = PhysicsLayers.ENEMY
 	collision_mask = PhysicsLayers.WORLD | PhysicsLayers.ENEMY
 	health.died.connect(_on_died)
-	hurtbox.hit_received.connect(_on_hit_received)
 	health.damaged.connect(_on_damaged)
+	hurtbox.hit_received.connect(_on_hit_received)
 	_apply_data()
 	_fade_in()
+	if is_boss():
+		health.health_changed.connect(func(current: float, maximum: float) -> void: EventBus.boss_health_changed.emit(current, maximum))
+		EventBus.boss_spawned.emit(data.display_name, health.maximum)
+
+
+func is_boss() -> bool:
+	return data.tier in BOSS_TIERS
+
+
+## Brain gọi: ra kỹ năng ở [param slot] (index trong EnemyData.skills). Trả về false nếu đang hồi chiêu.
+func cast_skill(slot: int, direction: Vector2, target: Vector2 = Vector2.INF) -> bool:
+	if health.is_dead or status.is_stunned():
+		return false
+	if caster.try_cast(slot, direction, target):
+		facing = direction
+		anim.play_action(&"attack", direction)
+		return true
+	return false
+
+
+func is_skill_ready(slot: int) -> bool:
+	return caster.is_ready(slot)
+
+
+## Brain gọi: bật/tắt nhấp nháy cảnh báo (sắp lao tới, sắp tung chiêu).
+func set_warning(on: bool) -> void:
+	feedback.set_warning(on)
 
 
 func _apply_data() -> void:
@@ -66,6 +97,12 @@ func _apply_data() -> void:
 	contact_hitbox.statuses = data.contact_statuses
 	contact_hitbox.source = self
 
+	caster.cast_offset = Vector2(0, data.sprite_offset.y)
+	if data.skills.is_empty():
+		caster.setup(null, [])
+	else:
+		caster.setup(data.skills[0], data.skills.slice(1))
+
 	var brain_scene: PackedScene = data.brain_scene if data.brain_scene else DEFAULT_BRAIN
 	brain = brain_scene.instantiate() as EnemyBrain
 	brain.body = self
@@ -87,11 +124,13 @@ func _physics_process(delta: float) -> void:
 
 
 func _on_hit_received(info: DamageInfo, _amount: float) -> void:
-	_knockback = info.direction * info.knockback
+	# Boss khó bị đẩy lùi hơn.
+	var resist := 0.25 if is_boss() else 1.0
+	_knockback = info.direction * info.knockback * resist
 
 
 func _on_damaged(_amount: float) -> void:
-	if not health.is_dead:
+	if not health.is_dead and not is_boss():
 		anim.play_action(&"hurt", facing)
 
 
@@ -100,11 +139,21 @@ func _on_died() -> void:
 	contact_hitbox.active = false
 	hurtbox.set_enabled(false)
 	body_shape.set_deferred("disabled", true)
+	set_warning(false)
 	EventBus.enemy_died.emit(data.id, global_position, data.exp_reward)
+	if is_boss():
+		EventBus.boss_defeated.emit()
+	_roll_loot()
 	anim.play_action(&"death", facing)
 	var tween := create_tween()
 	tween.tween_property(self, "modulate:a", 0.0, DEATH_FADE_TIME)
 	tween.tween_callback(queue_free)
+
+
+func _roll_loot() -> void:
+	if data.loot_table.is_empty() or randf() >= data.loot_chance:
+		return
+	EventBus.equipment_dropped.emit(data.loot_table.pick_random(), global_position)
 
 
 func _fade_in() -> void:

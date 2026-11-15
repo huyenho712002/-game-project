@@ -89,8 +89,16 @@ File: `core/event_bus.gd`. **Thêm/sửa signal phải cập nhật bảng này.
 | `player_skills_changed(skills)` | Player | HUD (thanh kỹ năng) |
 | `player_dashed(position, direction)` | Player | AudioSystem, VfxSpawner, GameFeel |
 | `dash_cooldown_changed(remaining, total)` | Player (DashComponent) | HUD |
+| `player_equipment_changed(slot, item_name)` | Player | HUD (thông báo) |
 | `damage_taken(target, amount, position)` | HurtboxComponent, StatusComponent | VfxSpawner |
 | `enemy_died(enemy_id, position, exp_reward)` | Enemy | PickupSpawner, VfxSpawner, AudioSystem, GameFeel |
+| `equipment_dropped(item, position)` | Enemy | PickupSpawner |
+| `enemy_spawn_requested(enemy, position)` | BossBrain | WaveSpawner |
+| `boss_spawned(boss_name, max_hp)` | Enemy (boss) | HUD, AudioSystem |
+| `boss_health_changed(current, maximum)` | Enemy (boss) | HUD |
+| `boss_phase_changed(phase_index, phase_name)` | BossBrain | HUD, AudioSystem, GameFeel |
+| `boss_defeated()` | Enemy (boss) | HUD |
+| `reaction_triggered(reaction_name, position, color)` | HurtboxComponent | VfxSpawner, AudioSystem, GameFeel |
 | `exp_collected(amount)` | Pickup | ProgressionSystem |
 | `exp_changed(current, required, level)` | ProgressionSystem | HUD |
 | `level_up(new_level, choices)` | ProgressionSystem | Game (pause), LevelUpPanel |
@@ -106,6 +114,7 @@ File: `core/event_bus.gd`. **Thêm/sửa signal phải cập nhật bảng này.
 | `camera_shake_requested(strength, duration)` | GameFeel | ShakeCamera |
 | `music_requested(track)` | Game | AudioSystem |
 | `ui_sound_requested()` | UI | AudioSystem |
+| `toast_requested(text)` | (bất kỳ) | HUD |
 | `game_ended(victory)` | Game | EndScreen |
 | `restart_requested()` | EndScreen | Game |
 

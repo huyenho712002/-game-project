@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://systems/skill/skill_data.gd" id="1"]
+[ext_resource type="PackedScene" path="res://systems/skill/effects/chain_lightning.tscn" id="scene"]
+[ext_resource type="Texture2D" path="res://assets/sprites/icons/chain_lightning.png" id="icon"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/lightning.wav" id="sound"]
+[ext_resource type="Script" path="res://systems/status/status_effect_data.gd" id="st"]
+[ext_resource type="Resource" path="res://data/status/shock.tres" id="shock"]
+
+[resource]
+script = ExtResource("1")
+id = &"chain_lightning"
+display_name = "Sét chuỗi"
+description = "Tia sét nhảy qua tối đa 5 kẻ địch, gây nhiễm điện."
+icon = ExtResource("icon")
+cast_sound = ExtResource("sound")
+effect_scene = ExtResource("scene")
+cooldown = 4.0
+base_damage = 7.0
+power_ratio = 1.1
+knockback = 30.0
+statuses = Array[ExtResource("st")]([ExtResource("shock")])
+element = "lightning"
+max_distance = 200.0
+chain_count = 4
+chain_range = 110.0

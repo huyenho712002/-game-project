@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://systems/skill/skill_data.gd" id="1"]
+[ext_resource type="PackedScene" path="res://systems/skill/effects/projectile.tscn" id="scene"]
+[ext_resource type="Texture2D" path="res://assets/sprites/icons/arcane_bolt.png" id="icon"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/arcane.wav" id="sound"]
+[ext_resource type="Texture2D" path="res://assets/sprites/vfx/arcane_bolt.png" id="tex"]
+[ext_resource type="PackedScene" path="res://systems/vfx/particles/hit_spark.tscn" id="spark"]
+
+[resource]
+script = ExtResource("1")
+id = &"arcane_bolt"
+display_name = "Tia bí thuật"
+description = "Bắn tia phép nhanh."
+icon = ExtResource("icon")
+cast_sound = ExtResource("sound")
+effect_scene = ExtResource("scene")
+cooldown = 0.35
+scales_with_attack_speed = true
+base_damage = 3.0
+power_ratio = 0.9
+knockback = 40.0
+spawn_distance = 6.0
+speed = 300.0
+max_distance = 260.0
+effect_texture = ExtResource("tex")
+impact_vfx = ExtResource("spark")

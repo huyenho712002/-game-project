@@ -9,6 +9,8 @@
 [ext_resource type="Script" path="res://systems/equipment/equipment_data.gd" id="7"]
 [ext_resource type="Resource" path="res://data/equipment/rusty_sword.tres" id="8"]
 [ext_resource type="Resource" path="res://data/equipment/leather_armor.tres" id="9"]
+[ext_resource type="Resource" path="res://data/skills/ground_slam.tres" id="10"]
+[ext_resource type="Resource" path="res://data/skills/fire_slash.tres" id="11"]
 
 [sub_resource type="Resource" id="stats"]
 script = ExtResource("2")
@@ -27,5 +29,5 @@ base_stats = SubResource("stats")
 acceleration = 1400.0
 invincibility_time = 0.5
 basic_attack = ExtResource("5")
-skills = Array[ExtResource("4")]([ExtResource("6")])
+skills = Array[ExtResource("4")]([ExtResource("6"), ExtResource("10"), ExtResource("11")])
 starting_equipment = Array[ExtResource("7")]([ExtResource("8"), ExtResource("9")])

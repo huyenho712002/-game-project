@@ -21,16 +21,32 @@ func _ready() -> void:
 	EventBus.arena_cleared.connect(_end_game.bind(true))
 	EventBus.restart_requested.connect(_restart)
 
+	var first_wave := _apply_test_args()
 	_arena.setup(arena_data)
 	var player := PLAYER_SCENE.instantiate() as Player
 	player.data = player_data
 	_arena.add_entity(player, _arena.get_player_spawn_position())
 	player.set_camera_limits(_arena.get_bounds())
-	_arena.start()
+	_arena.start(first_wave)
 	EventBus.music_requested.emit(&"battle")
 
 	if "--smoke-test" in OS.get_cmdline_user_args():
 		add_child(load("res://tools/smoke_test.gd").new())
+
+
+## Tham số thử nghiệm (chỉ dùng khi chạy lệnh): --smoke-class=mage --smoke-arena=arena_03 --smoke-wave=3
+## Trả về đợt bắt đầu (0 = đợt đầu).
+func _apply_test_args() -> int:
+	var first_wave := 0
+	for arg in OS.get_cmdline_user_args():
+		var value := arg.get_slice("=", 1)
+		if arg.begins_with("--smoke-class="):
+			player_data = load("res://data/characters/%s.tres" % value)
+		elif arg.begins_with("--smoke-arena="):
+			arena_data = load("res://data/arenas/%s.tres" % value)
+		elif arg.begins_with("--smoke-wave="):
+			first_wave = value.to_int() - 1
+	return first_wave
 
 
 func _on_level_up(_new_level: int, _choices: Array) -> void:

@@ -6,6 +6,7 @@ extends Node
 ## In báo cáo rồi thoát sau 40 giây (hoặc khi game kết thúc).
 
 ## Đổi thời lượng: thêm --smoke-seconds=120 sau --smoke-test
+## Thử lớp/đấu trường/đợt: --smoke-class=mage --smoke-arena=arena_03 --smoke-wave=3 ; bất tử: --smoke-god
 ## Chụp màn hình (KHÔNG dùng --headless): thêm --smoke-screenshot=D:/duong/dan/anh.png
 const DEFAULT_DURATION := 40.0
 const SCREENSHOT_AT := 9.0
@@ -19,6 +20,10 @@ var _damage_events := 0
 var _waves := 0
 var _pickups := 0
 var _dashes := 0
+var _reactions := 0
+var _boss_phases := 0
+var _items := 0
+var _god := false
 var _result := "đang chạy"
 
 
@@ -29,11 +34,20 @@ func _ready() -> void:
 			_duration = arg.get_slice("=", 1).to_float()
 		elif arg.begins_with("--smoke-screenshot="):
 			_screenshot_path = arg.get_slice("=", 1)
+		elif arg == "--smoke-god":
+			_god = true
 	EventBus.enemy_died.connect(func(_id: StringName, _p: Vector2, _e: int) -> void: _kills += 1)
 	EventBus.damage_taken.connect(func(_t: Node2D, _a: float, _p: Vector2) -> void: _damage_events += 1)
 	EventBus.wave_started.connect(func(_n: int, _t: int) -> void: _waves += 1)
 	EventBus.pickup_collected.connect(func(_k: StringName, _p: Vector2) -> void: _pickups += 1)
 	EventBus.player_dashed.connect(func(_p: Vector2, _d: Vector2) -> void: _dashes += 1)
+	EventBus.reaction_triggered.connect(func(_n: String, _p: Vector2, _c: Color) -> void: _reactions += 1)
+	EventBus.boss_phase_changed.connect(func(i: int, n: String) -> void:
+		_boss_phases += 1
+		print("[SMOKE] boss pha %d: %s" % [i + 1, n]))
+	EventBus.player_equipment_changed.connect(func(_s: String, n: String) -> void:
+		if n != "":
+			_items += 1)
 	EventBus.level_up.connect(_on_level_up)
 	EventBus.game_ended.connect(_on_game_ended)
 	print("[SMOKE] bắt đầu")
@@ -55,6 +69,8 @@ func _drive_bot() -> void:
 	_release_all()
 	if player == null or get_tree().paused:
 		return
+	if _god:
+		player.hurtbox.grant_invincibility(1.0)
 	var angle := _elapsed * 1.3
 	var move := Vector2(cos(angle), sin(angle))
 	_press_toward(move)
@@ -111,8 +127,8 @@ func _finish() -> void:
 	_finishing = true
 	set_process(false)
 	_release_all()
-	print("[SMOKE] %.1fs | kết quả: %s | đợt: %d | giết: %d | lên cấp: %d | lượt trúng đòn: %d | nhặt: %d | lướt: %d" % [
-		_elapsed, _result, _waves, _kills, _level_ups, _damage_events, _pickups, _dashes])
+	print("[SMOKE] %.1fs | kết quả: %s | đợt: %d | giết: %d | lên cấp: %d | lượt trúng đòn: %d | nhặt: %d | lướt: %d | phản ứng: %d | pha boss: %d | trang bị: %d" % [
+		_elapsed, _result, _waves, _kills, _level_ups, _damage_events, _pickups, _dashes, _reactions, _boss_phases, _items])
 	# Công cụ kiểm tra (không phải code game): đóng băng trận để không phát thêm âm thanh,
 	# dừng hết âm và chờ AudioServer giải phóng trước khi thoát (tránh báo rò rỉ).
 	get_tree().paused = true

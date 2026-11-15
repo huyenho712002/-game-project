@@ -21,6 +21,7 @@ cooldown = 2.0
 base_damage = 8.0
 power_ratio = 1.2
 knockback = 60.0
+element = "ice"
 statuses = Array[ExtResource("4")]([ExtResource("5")])
 spawn_distance = 6.0
 speed = 230.0

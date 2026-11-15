@@ -20,12 +20,12 @@ tags: [game, lo-trinh]
 - [x] Âm thanh ([[Audio System]] + âm thanh tạm)
 - [x] Thanh kỹ năng có biểu tượng + hồi chiêu, phím K bắn xa
 
-## Giai đoạn 3 — Chiều sâu
-- [ ] Boss phụ / boss chính với nhiều pha (brain mới trong [[Enemy AI System]])
-- [ ] Quái đánh xa, quái lao tới
-- [ ] Nhiều kỹ năng + nguyên tố (lửa, sét, băng) và hiệu ứng kết hợp
-- [ ] Trang bị đổi hình ảnh nhân vật ([[Equipment System]])
-- [ ] Nhiều class nhân vật
+## ✅ Giai đoạn 3 — Chiều sâu
+- [x] Boss chính nhiều pha: Chúa tể Tro tàn (3 pha, gọi đệ tử, chiêu báo trước)
+- [x] Quái đánh xa (Cung thủ xương), quái lao tới (Quỷ đói)
+- [x] Nhiều kỹ năng + nguyên tố (lửa, sét, băng) và 5 phản ứng kết hợp
+- [x] Trang bị đổi hình ảnh nhân vật + rơi đồ từ tinh anh/boss
+- [x] 3 lớp nhân vật: Chiến binh, Pháp sư, Thợ săn
 
 ## Giai đoạn 4 — Trò chơi hoàn chỉnh
 - [ ] Menu chính, tạm dừng, cài đặt

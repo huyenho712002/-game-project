@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://systems/equipment/equipment_data.gd" id="1"]
+[ext_resource type="Script" path="res://systems/character/stat_modifier.gd" id="2"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/equipment/iron_helmet_frames.tres" id="3"]
+
+[sub_resource type="Resource" id="m1"]
+script = ExtResource("2")
+stat = "armor"
+flat = 3.0
+
+[resource]
+script = ExtResource("1")
+id = &"iron_helmet"
+display_name = "Mũ sắt"
+slot = "helmet"
+description = "+3 giáp"
+modifiers = Array[ExtResource("2")]([SubResource("m1")])
+overlay_frames = ExtResource("3")

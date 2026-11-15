@@ -16,6 +16,7 @@ func _ready() -> void:
 	EventBus.damage_taken.connect(_on_damage_taken)
 	EventBus.enemy_died.connect(_on_enemy_died)
 	EventBus.player_dashed.connect(_on_player_dashed)
+	EventBus.reaction_triggered.connect(_on_reaction_triggered)
 
 
 func spawn(scene: PackedScene, at: Vector2, angle: float = 0.0) -> Node2D:
@@ -34,6 +35,11 @@ func _on_damage_taken(target: Node2D, amount: float, at: Vector2) -> void:
 
 func _on_enemy_died(_enemy_id: StringName, at: Vector2, _exp_reward: int) -> void:
 	spawn(DEATH_BURST, at + Vector2(0, -8))
+
+
+func _on_reaction_triggered(reaction_name: String, at: Vector2, color: Color) -> void:
+	var text := spawn(DAMAGE_NUMBER, at + Vector2(0, -20)) as DamageNumber
+	text.show_text(reaction_name + "!", color)
 
 
 func _on_player_dashed(at: Vector2, direction: Vector2) -> void:

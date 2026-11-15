@@ -16,6 +16,8 @@ var _clock := 0.0
 var _queue: Array[Dictionary] = []
 ## Thời điểm bắt đầu đợt kế (-1 = chưa hẹn).
 var _next_wave_at := -1.0
+## Thời điểm báo thắng (-1 = chưa hẹn).
+var _victory_at := -1.0
 var _running := false
 var _rng := RandomNumberGenerator.new()
 
@@ -24,10 +26,13 @@ func setup(data: ArenaData, arena: Arena) -> void:
 	_data = data
 	_arena = arena
 	_rng.randomize()
+	EventBus.enemy_spawn_requested.connect(_on_enemy_spawn_requested)
 
 
-func start() -> void:
+## Bắt đầu sinh quái. [param first_wave]: bắt đầu từ đợt này (0 = đợt đầu; dùng để thử nhanh boss).
+func start(first_wave: int = 0) -> void:
 	_running = true
+	_wave_index = clampi(first_wave, 0, maxi(0, _data.waves.size() - 1)) - 1
 	_next_wave_at = _clock + FIRST_WAVE_DELAY
 
 
@@ -35,6 +40,12 @@ func _process(delta: float) -> void:
 	if not _running:
 		return
 	_clock += delta
+	if _victory_at >= 0.0:
+		if _clock >= _victory_at:
+			_victory_at = -1.0
+			_running = false
+			EventBus.arena_cleared.emit()
+		return
 
 	while not _queue.is_empty() and _queue[0]["at"] <= _clock:
 		_spawn(_queue.pop_front()["enemy"])
@@ -61,10 +72,19 @@ func _start_next_wave() -> void:
 func _on_wave_finished() -> void:
 	EventBus.wave_cleared.emit(_wave_index + 1)
 	if _wave_index + 1 >= _data.waves.size():
-		_running = false
-		EventBus.arena_cleared.emit()
+		_victory_at = _clock + _data.victory_delay
 	else:
 		_next_wave_at = _clock + _data.time_between_waves
+
+
+## Quái khác (boss) gọi đệ tử: sinh ngay tại vị trí yêu cầu (giữ trong sân đấu).
+func _on_enemy_spawn_requested(enemy_data: EnemyData, at: Vector2) -> void:
+	if not _running or enemy_data == null:
+		return
+	var enemy := ENEMY_SCENE.instantiate() as Enemy
+	enemy.data = enemy_data
+	var area := _arena.get_bounds().grow(-_data.spawn_margin)
+	_arena.add_entity.call_deferred(enemy, Vector2(clampf(at.x, area.position.x, area.end.x), clampf(at.y, area.position.y, area.end.y)))
 
 
 func _spawn(enemy_data: EnemyData) -> void:

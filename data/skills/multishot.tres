@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://systems/skill/skill_data.gd" id="1"]
+[ext_resource type="PackedScene" path="res://systems/skill/effects/projectile.tscn" id="scene"]
+[ext_resource type="Texture2D" path="res://assets/sprites/icons/multishot.png" id="icon"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/arrow.wav" id="sound"]
+[ext_resource type="Texture2D" path="res://assets/sprites/vfx/arrow.png" id="tex"]
+[ext_resource type="PackedScene" path="res://systems/vfx/particles/hit_spark.tscn" id="spark"]
+
+[resource]
+script = ExtResource("1")
+id = &"multishot"
+display_name = "Mưa tên"
+description = "Bắn 5 mũi tên hình quạt."
+icon = ExtResource("icon")
+cast_sound = ExtResource("sound")
+effect_scene = ExtResource("scene")
+cooldown = 3.5
+base_damage = 2.0
+power_ratio = 0.8
+knockback = 60.0
+spawn_distance = 6.0
+speed = 320.0
+max_distance = 260.0
+projectile_count = 5
+spread_degrees = 40.0
+effect_texture = ExtResource("tex")
+impact_vfx = ExtResource("spark")

@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="ReactionTable" format=3]
+
+[ext_resource type="Script" path="res://systems/combat/reaction_table.gd" id="1"]
+[ext_resource type="Script" path="res://systems/combat/reaction_data.gd" id="2"]
+[ext_resource type="Resource" path="res://data/status/stun.tres" id="3"]
+[ext_resource type="Resource" path="res://data/status/freeze.tres" id="4"]
+
+[sub_resource type="Resource" id="melt"]
+script = ExtResource("2")
+id = &"melt"
+display_name = "TAN CHẢY"
+trigger_element = "fire"
+required_status = &"slow"
+damage_multiplier = 2.0
+color = Color(1, 0.55, 0.2, 1)
+
+[sub_resource type="Resource" id="overload"]
+script = ExtResource("2")
+id = &"overload"
+display_name = "QUÁ TẢI"
+trigger_element = "lightning"
+required_status = &"burn"
+damage_multiplier = 1.6
+applied_status = ExtResource("3")
+color = Color(1, 0.9, 0.3, 1)
+
+[sub_resource type="Resource" id="freeze"]
+script = ExtResource("2")
+id = &"freeze"
+display_name = "ĐÓNG BĂNG"
+trigger_element = "ice"
+required_status = &"shock"
+damage_multiplier = 1.3
+applied_status = ExtResource("4")
+color = Color(0.55, 0.9, 1, 1)
+
+[sub_resource type="Resource" id="shatter"]
+script = ExtResource("2")
+id = &"shatter"
+display_name = "VỠ VỤN"
+trigger_element = "none"
+required_status = &"freeze"
+damage_multiplier = 2.5
+color = Color(0.85, 0.95, 1, 1)
+
+[sub_resource type="Resource" id="toxic_fire"]
+script = ExtResource("2")
+id = &"toxic_fire"
+display_name = "BÙNG ĐỘC"
+trigger_element = "fire"
+required_status = &"poison"
+damage_multiplier = 1.6
+color = Color(0.7, 1, 0.35, 1)
+
+[resource]
+script = ExtResource("1")
+reactions = Array[ExtResource("2")]([SubResource("melt"), SubResource("overload"), SubResource("freeze"), SubResource("shatter"), SubResource("toxic_fire")])

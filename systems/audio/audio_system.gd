@@ -36,6 +36,13 @@ func _ready() -> void:
 	EventBus.game_ended.connect(_on_game_ended)
 	EventBus.ui_sound_requested.connect(func() -> void: play(bank.ui_click))
 	EventBus.music_requested.connect(_on_music_requested)
+	EventBus.boss_spawned.connect(func(_n: String, _hp: float) -> void:
+		play_music(bank.boss_music)
+		play(bank.boss_roar, 0.0))
+	EventBus.boss_phase_changed.connect(func(index: int, _n: String) -> void:
+		if index > 0:
+			play(bank.boss_roar, 0.05))
+	EventBus.reaction_triggered.connect(func(_n: String, _p: Vector2, _c: Color) -> void: play(bank.reaction, 0.0))
 
 
 func _exit_tree() -> void:
