@@ -4,7 +4,7 @@ trang_thai: Xong
 giai_doan: 4
 he_thong: "[[NPC System]]"
 nhanh: "tinh-nang/gd4-hoan-chinh"
-commit: "GD4"
+commit: "56375e7"
 ---
 # NPC và hội thoại
 

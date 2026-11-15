@@ -4,7 +4,7 @@ trang_thai: Xong
 giai_doan: 4
 he_thong: "[[Props System]]"
 nhanh: "tinh-nang/gd4-hoan-chinh"
-commit: "GD4"
+commit: "56375e7"
 ---
 # Vật thể môi trường
 
