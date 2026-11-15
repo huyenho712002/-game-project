@@ -14,16 +14,16 @@ thu-muc: systems/progression/
 | `progression_system.gd` | `ProgressionSystem` — node trong Game |
 
 ## Luồng
-`enemy_died` → cộng EXP → đủ thì lên cấp → phát `level_up(level, 3 lựa chọn)` → Game pause, [[UI]] hiện bảng → người chơi chọn → `upgrade_chosen` → cộng modifier nguồn `upgrades` vào Player → Game bỏ pause.
+`exp_collected` (nhặt ngọc EXP — [[Pickup System]]) → cộng EXP → đủ thì lên cấp → phát `level_up(level, 3 lựa chọn)` → Game pause, [[UI]] hiện bảng → người chơi chọn → `upgrade_chosen` → cộng modifier nguồn `upgrades` vào Player → Game bỏ pause.
 Lên nhiều cấp một lúc → hiện bảng lần lượt.
 
 ## Tín hiệu EventBus
-Nghe: `player_spawned`, `enemy_died`, `upgrade_chosen` · Phát: `exp_changed`, `level_up`
+Nghe: `player_spawned`, `exp_collected`, `upgrade_chosen` · Phát: `exp_changed`, `level_up`
 
 ## Nâng cấp có sẵn
 Sức mạnh (+20% tấn công), Da sắt (+2 giáp), Nhanh nhẹn (+12% tốc chạy), Sinh lực (+25 máu), Cuồng nộ (+20% tốc đánh)
 
 ## Việc tiếp theo
-- [ ] Ngọc EXP rơi ra phải nhặt
+- [x] Ngọc EXP rơi ra phải nhặt
 - [ ] Nâng cấp kỹ năng / mở kỹ năng mới
 - [ ] Độ hiếm nâng cấp

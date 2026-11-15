@@ -11,6 +11,22 @@ extends Resource
 ## Thời gian bất tử sau khi trúng đòn (giây).
 @export var invincibility_time := 0.5
 
+@export_group("Dash")
+## Tốc độ khi lướt (px/s).
+@export var dash_speed := 330.0
+## Thời gian một lần lướt (giây).
+@export var dash_duration := 0.16
+## Hồi chiêu lướt (giây).
+@export var dash_cooldown := 0.9
+## Bất tử bao lâu kể từ lúc bắt đầu lướt (giây).
+@export var dash_invincibility := 0.25
+
+@export_group("Aim assist")
+## Khi bắn bằng bàn phím: tự ngắm vào quái lệch tối đa bao nhiêu độ so với hướng nhìn.
+@export var aim_assist_angle := 40.0
+## Tầm tự ngắm (px). 0 = tắt.
+@export var aim_assist_range := 240.0
+
 @export_group("Skills")
 ## Đòn đánh cơ bản (slot 0).
 @export var basic_attack: SkillData

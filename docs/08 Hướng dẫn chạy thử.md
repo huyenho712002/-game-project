@@ -17,10 +17,16 @@ tags: [game, huong-dan]
 | Phím | Tác dụng |
 |---|---|
 | W A S D / mũi tên | Di chuyển 8 hướng |
-| Chuột trái / Space | Chém (ngắm theo chuột) |
-| Chuột phải / Q | Băng tiễn — làm chậm (hồi 2.5s) |
+| J / Space / chuột trái | Đòn cơ bản (Chém) |
+| K / Q / chuột phải | Kỹ năng 1 (Băng tiễn — bắn xa, làm chậm, hồi 2s) |
+| L / E | Kỹ năng 2 |
+| I / C | Kỹ năng 3 |
+| Shift | Lướt né (bất tử trong lúc lướt) |
 | Chuột / Enter | Chọn nâng cấp khi lên cấp |
 | R | Chơi lại khi thắng/thua |
+
+> [!tip] Ngắm
+> Ra đòn bằng **chuột** → bắn về phía con trỏ. Bằng **bàn phím** (J/K/L/I) → bắn theo hướng nhân vật đang nhìn, tự ngắm vào quái gần nhất phía trước.
 
 ## Mục tiêu
 Sống sót qua **4 đợt quái**. Đợt cuối có **Kỵ sĩ xương** (quái tinh anh).
@@ -33,7 +39,7 @@ D:\Tools\Godot\Godot_v4.7.2-stable_win64.exe --headless --path . -- --smoke-test
 ```
 Kết quả mẫu:
 ```
-[SMOKE] 76.4s | kết quả: THẮNG | đợt: 4 | giết: 49 | lên cấp: 7 | lượt trúng đòn: 110
+[SMOKE] 40.0s | kết quả: đang chạy | đợt: 3 | giết: 21 | lên cấp: 4 | lượt trúng đòn: 35 | nhặt: 35 | lướt: 15
 ```
 Thêm `--smoke-seconds=180` để chạy lâu hơn.
 

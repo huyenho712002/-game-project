@@ -1,0 +1,6 @@
+[gd_resource type="Resource" script_class="GameFeelData" format=3]
+
+[ext_resource type="Script" path="res://systems/vfx/game_feel_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")

@@ -14,3 +14,7 @@ const ATTACK_POWER := &"attack_power"
 const ARMOR := &"armor"
 ## Hệ số tốc đánh: 1.0 = bình thường, 1.5 = hồi chiêu đòn đánh nhanh hơn 50%.
 const ATTACK_SPEED := &"attack_speed"
+## Bán kính hút vật phẩm rơi (ngọc EXP, máu...) — px.
+const PICKUP_RADIUS := &"pickup_radius"
+## Giảm hồi chiêu kỹ năng: 0.25 = hồi chiêu chia cho 1.25.
+const SKILL_HASTE := &"skill_haste"

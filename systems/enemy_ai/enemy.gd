@@ -34,6 +34,7 @@ func _ready() -> void:
 	collision_mask = PhysicsLayers.WORLD | PhysicsLayers.ENEMY
 	health.died.connect(_on_died)
 	hurtbox.hit_received.connect(_on_hit_received)
+	health.damaged.connect(_on_damaged)
 	_apply_data()
 	_fade_in()
 
@@ -87,6 +88,11 @@ func _physics_process(delta: float) -> void:
 
 func _on_hit_received(info: DamageInfo, _amount: float) -> void:
 	_knockback = info.direction * info.knockback
+
+
+func _on_damaged(_amount: float) -> void:
+	if not health.is_dead:
+		anim.play_action(&"hurt", facing)
 
 
 func _on_died() -> void:

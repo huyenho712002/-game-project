@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="SoundBank" format=3]
+
+[ext_resource type="Script" path="res://systems/audio/sound_bank.gd" id="1"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/menu.wav" id="2"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/battle.wav" id="3"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/boss.wav" id="4"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/hit.wav" id="5"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/player_hurt.wav" id="6"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/enemy_death.wav" id="7"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/dash.wav" id="8"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/reaction.wav" id="9"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/explosion.wav" id="10"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/boss_roar.wav" id="11"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/level_up.wav" id="12"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/pickup_exp.wav" id="13"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/pickup_heal.wav" id="14"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/pickup_item.wav" id="15"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/wave_start.wav" id="16"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/victory.wav" id="17"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/defeat.wav" id="18"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/ui_click.wav" id="19"]
+
+[resource]
+script = ExtResource("1")
+menu_music = ExtResource("2")
+battle_music = ExtResource("3")
+boss_music = ExtResource("4")
+hit = ExtResource("5")
+player_hurt = ExtResource("6")
+enemy_death = ExtResource("7")
+dash = ExtResource("8")
+reaction = ExtResource("9")
+explosion = ExtResource("10")
+boss_roar = ExtResource("11")
+level_up = ExtResource("12")
+pickup_exp = ExtResource("13")
+pickup_heal = ExtResource("14")
+pickup_item = ExtResource("15")
+wave_start = ExtResource("16")
+victory = ExtResource("17")
+defeat = ExtResource("18")
+ui_click = ExtResource("19")

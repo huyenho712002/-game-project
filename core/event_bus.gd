@@ -16,6 +16,12 @@ signal player_spawned(player: Node2D)
 signal player_health_changed(current: float, maximum: float)
 ## Player._on_died -> Game
 signal player_died
+## Player (sau khi gán kỹ năng) -> HUD (thanh kỹ năng). skills: Array[SkillData], index = slot
+signal player_skills_changed(skills: Array)
+## Player (bắt đầu lướt) -> AudioSystem, VfxSpawner
+signal player_dashed(position: Vector2, direction: Vector2)
+## Player -> HUD (ô lướt trên thanh kỹ năng)
+signal dash_cooldown_changed(remaining: float, total: float)
 
 # ---------------------------------------------------------------- Combat
 ## HurtboxComponent, StatusComponent (độc) -> VfxSpawner (hiện số sát thương)
@@ -26,6 +32,8 @@ signal damage_taken(target: Node2D, amount: float, position: Vector2)
 signal enemy_died(enemy_id: StringName, position: Vector2, exp_reward: int)
 
 # ---------------------------------------------------------------- Progression
+## Pickup (ngọc EXP được nhặt) -> ProgressionSystem
+signal exp_collected(amount: int)
 ## ProgressionSystem -> HUD
 signal exp_changed(current: int, required: int, level: int)
 ## ProgressionSystem -> Game (tạm dừng), LevelUpPanel (hiện lựa chọn). choices: Array[UpgradeData]
@@ -36,18 +44,34 @@ signal upgrade_chosen(upgrade: UpgradeData)
 # ---------------------------------------------------------------- Arena
 ## WaveSpawner -> HUD
 signal wave_started(wave_number: int, total_waves: int)
+## WaveSpawner (giết hết quái của 1 đợt) -> PickupSpawner (hút hết vật phẩm còn lại)
+signal wave_cleared(wave_number: int)
 ## WaveSpawner -> Game
 signal arena_cleared
 
 # ---------------------------------------------------------------- Skill
 ## SkillCasterComponent (của Player) -> HUD
 signal skill_cooldown_changed(slot: int, remaining: float, total: float)
+## SkillCasterComponent (mọi phe) -> AudioSystem (âm thanh ra chiêu)
+signal skill_cast(skill: SkillData, position: Vector2)
+
+# ---------------------------------------------------------------- Pickup
+## Hệ thống bất kỳ (thùng gỗ vỡ...) -> PickupSpawner: rơi ra bình máu
+signal heal_dropped(amount: float, position: Vector2)
+## Pickup (khi được nhặt) -> AudioSystem. kind: &"exp" | &"heal" | &"item"
+signal pickup_collected(kind: StringName, position: Vector2)
 
 # ---------------------------------------------------------------- VFX
 ## SkillEffect, SkillCasterComponent -> VfxSpawner
 signal vfx_requested(scene: PackedScene, position: Vector2, rotation: float)
+## GameFeel -> ShakeCamera (rung màn hình)
+signal camera_shake_requested(strength: float, duration: float)
 
 # ---------------------------------------------------------------- Game flow
+## Game, MainMenu, Enemy (boss) -> AudioSystem. track: &"menu" | &"battle" | &"boss"
+signal music_requested(track: StringName)
+## UI (bấm nút) -> AudioSystem
+signal ui_sound_requested
 ## Game -> EndScreen
 signal game_ended(victory: bool)
 ## EndScreen -> Game

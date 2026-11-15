@@ -12,12 +12,13 @@ tags: [game, lo-trinh]
 - [x] HUD, màn thắng/thua, chơi lại
 - [x] Smoke test tự động
 
-## 🔜 Giai đoạn 2 — Cảm giác chiến đấu
-- [ ] Art thật cho warrior (8 hướng: idle, run, attack, hurt, death)
-- [ ] Rung màn hình + dừng hình ngắn (hit-stop) khi trúng đòn
-- [ ] Lướt né (dash) có i-frame
-- [ ] Ngọc EXP rơi ra, người chơi phải nhặt
-- [ ] Âm thanh (hệ thống Audio mới)
+## ✅ Giai đoạn 2 — Cảm giác chiến đấu
+- [ ] Art thật cho warrior (8 hướng) — *cần họa sĩ; art tạm đã có đủ idle/run/attack/hurt/death*
+- [x] Rung màn hình + dừng hình ngắn (hit-stop) khi trúng đòn
+- [x] Lướt né (dash) có i-frame
+- [x] Ngọc EXP rơi ra, người chơi phải nhặt
+- [x] Âm thanh ([[Audio System]] + âm thanh tạm)
+- [x] Thanh kỹ năng có biểu tượng + hồi chiêu, phím K bắn xa
 
 ## Giai đoạn 3 — Chiều sâu
 - [ ] Boss phụ / boss chính với nhiều pha (brain mới trong [[Enemy AI System]])

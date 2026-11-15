@@ -1,6 +1,6 @@
 class_name ProgressionSystem
 extends Node
-## EXP & cấp độ trong một trận. Nghe quái chết -> cộng EXP -> lên cấp -> đưa lựa chọn nâng cấp.
+## EXP & cấp độ trong một trận. Nghe nhặt ngọc EXP (EventBus.exp_collected) -> cộng EXP -> lên cấp -> đưa lựa chọn nâng cấp.
 ## Áp nâng cấp vào StatsComponent của Player với nguồn &"upgrades".
 ## Nhiều cấp cùng lúc => đưa lựa chọn lần lượt từng cấp.
 
@@ -17,7 +17,7 @@ var _player: Player
 
 func _ready() -> void:
 	EventBus.player_spawned.connect(_on_player_spawned)
-	EventBus.enemy_died.connect(_on_enemy_died)
+	EventBus.exp_collected.connect(_on_exp_collected)
 	EventBus.upgrade_chosen.connect(_on_upgrade_chosen)
 	_emit_exp.call_deferred()
 
@@ -26,8 +26,8 @@ func _on_player_spawned(player: Node2D) -> void:
 	_player = player as Player
 
 
-func _on_enemy_died(_enemy_id: StringName, _position: Vector2, exp_reward: int) -> void:
-	current_exp += exp_reward
+func _on_exp_collected(amount: int) -> void:
+	current_exp += amount
 	while current_exp >= data.exp_to_next_level(level):
 		current_exp -= data.exp_to_next_level(level)
 		level += 1

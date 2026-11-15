@@ -11,7 +11,8 @@ thu-muc: core/
 | File | Nhiệm vụ |
 |---|---|
 | `core/event_bus.gd` | Autoload `EventBus` — chỉ khai báo signal ([[02 Kiến trúc tổng thể#EventBus]]) |
-| `core/game_input.gd` | Autoload `GameInput` — đăng ký phím, hằng `GameInput.ATTACK`... |
+| `core/game_input.gd` | Autoload `GameInput` — đăng ký phím, hằng `GameInput.ATTACK`..., `SKILL_ACTIONS` theo slot, `is_mouse_aiming()`, `key_label(action)` |
+| `core/audio_buses.gd` | `AudioBuses` — tên kênh âm thanh, `ensure()`, `set_volume()` |
 | `core/stat_ids.gd` | `StatIds` — tên chỉ số |
 | `core/physics_layers.gd` | `PhysicsLayers` — layer va chạm, enum `Team` |
 | `core/groups.gd` | `Groups` — tên group |

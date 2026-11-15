@@ -27,7 +27,7 @@ thu-muc: systems/animation/
 `update_locomotion(velocity, facing)` (gọi mỗi frame), `play_action(action, facing)` (đánh/chết — khoá idle/run tới khi xong nếu animation không lặp)
 
 ## Hiện trạng
-Art tạm chỉ có `idle` và `run` không hướng (2 khung). Gọi `attack`/`death` bị bỏ qua an toàn.
+Art tạm có đủ `idle`, `run`, `attack`, `hurt`, `death` (không hướng, lật trái/phải). Player và quái phát `hurt` khi trúng đòn.
 
 ## Việc tiếp theo
 - [ ] Art 8 hướng thật cho warrior

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="PickupData" format=3]
+
+[ext_resource type="Script" path="res://systems/pickup/pickup_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/items/exp_orb.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/items/exp_orb_big.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/items/heart.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/items/chest.png" id="5"]
+
+[resource]
+script = ExtResource("1")
+exp_texture = ExtResource("2")
+big_exp_texture = ExtResource("3")
+heal_texture = ExtResource("4")
+item_texture = ExtResource("5")

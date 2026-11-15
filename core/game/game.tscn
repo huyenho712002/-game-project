@@ -10,6 +10,12 @@
 [ext_resource type="PackedScene" path="res://ui/hud/hud.tscn" id="8"]
 [ext_resource type="PackedScene" path="res://ui/level_up/level_up_panel.tscn" id="9"]
 [ext_resource type="PackedScene" path="res://ui/end_screen/end_screen.tscn" id="10"]
+[ext_resource type="Script" path="res://systems/vfx/game_feel.gd" id="11"]
+[ext_resource type="Resource" path="res://data/feel/game_feel.tres" id="12"]
+[ext_resource type="Script" path="res://systems/pickup/pickup_spawner.gd" id="13"]
+[ext_resource type="Resource" path="res://data/pickups/pickups.tres" id="14"]
+[ext_resource type="Script" path="res://systems/audio/audio_system.gd" id="15"]
+[ext_resource type="Resource" path="res://data/audio/sound_bank.tres" id="16"]
 
 [node name="Game" type="Node"]
 script = ExtResource("1")
@@ -24,6 +30,18 @@ data = ExtResource("6")
 
 [node name="VfxSpawner" type="Node" parent="."]
 script = ExtResource("7")
+
+[node name="GameFeel" type="Node" parent="."]
+script = ExtResource("11")
+data = ExtResource("12")
+
+[node name="PickupSpawner" type="Node" parent="."]
+script = ExtResource("13")
+data = ExtResource("14")
+
+[node name="AudioSystem" type="Node" parent="."]
+script = ExtResource("15")
+bank = ExtResource("16")
 
 [node name="HUD" parent="." instance=ExtResource("8")]
 

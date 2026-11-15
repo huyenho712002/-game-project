@@ -42,5 +42,14 @@ func receive_hit(info: DamageInfo) -> bool:
 	return true
 
 
+## Bất tử thêm [param seconds] giây (lướt né, hồi sinh...). Không rút ngắn thời gian bất tử đang có.
+func grant_invincibility(seconds: float) -> void:
+	_invincible_left = maxf(_invincible_left, seconds)
+
+
+func is_invincible() -> bool:
+	return _invincible_left > 0.0
+
+
 func set_enabled(enabled: bool) -> void:
 	set_deferred("monitorable", enabled)

@@ -25,20 +25,25 @@ tags: [game, thu-muc]
 │   ├── equipment/            ← [[Equipment System]]
 │   ├── progression/          ← [[Progression System]]
 │   ├── arena/                ← [[Arena System]]
-│   └── vfx/                  ← [[VFX System]]  (+ particles/, damage_number/)
+│   ├── vfx/                  ← [[VFX System]]  (+ particles/, damage_number/, rung màn hình)
+│   ├── pickup/               ← [[Pickup System]]  ngọc EXP, bình máu, rương
+│   └── audio/                ← [[Audio System]]  âm thanh, nhạc
 │
 ├── ui/                       ← [[UI]] hud/, level_up/, end_screen/, theme/
 │
 ├── data/                     ← NỘI DUNG GAME (.tres) — xem [[05 Thêm nội dung bằng dữ liệu]]
 │   ├── characters/  enemies/  skills/  status/
 │   ├── equipment/   upgrades/ progression/  arenas/
+│   ├── pickups/  audio/  feel/
 │
 ├── assets/                   ← hình ảnh — xem [[04 Quy chuẩn đồ hoạ pixel]]
-│   ├── sprites/characters/  enemies/  vfx/  shared/
+│   ├── sprites/characters/  enemies/  vfx/  shared/  items/  props/  icons/  equipment/
+│   ├── audio/sfx/  audio/music/   ← âm thanh tạm (tools/generate_placeholder_sfx.gd)
 │   └── tiles/
 │
 ├── tools/                    ← công cụ phát triển (không thuộc game)
-│   ├── generate_placeholder_art.gd   ← vẽ art tạm
+│   ├── generate_placeholder_art.gd   ← vẽ art tạm (code vẽ: placeholder_art/)
+│   ├── generate_placeholder_sfx.gd   ← tạo âm thanh tạm (code: placeholder_sfx/)
 │   ├── smoke_test.gd                 ← bot tự chơi để kiểm tra lỗi
 │   ├── git/update_branch_note.ps1    ← sinh note [[10 Lịch sử nhánh]]
 │   └── git_hooks/                    ← hook git gọi script trên sau commit/merge/đổi nhánh

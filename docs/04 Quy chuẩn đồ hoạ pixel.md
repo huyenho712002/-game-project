@@ -75,5 +75,6 @@ Nền trong suốt (PNG), không khử răng cưa.
 | 4. Kết thúc / tàn ảnh | `end_vfx` | băng vỡ trên sàn |
 
 ## Art tạm (placeholder)
-Hiện tại art được **vẽ tự động** bởi `tools/generate_placeholder_art.gd` (sheet 4 khung: idle×2, run×2).
+Hiện tại art được **vẽ tự động** bởi `tools/generate_placeholder_art.gd` (code vẽ trong `tools/placeholder_art/`).
+Sheet nhân vật/quái: **9 khung nằm ngang** = `idle×2, run×2, attack×2, hurt×1, death×2`. Tool ghi luôn `*_frames.tres`.
 Khi có art thật: ghi đè PNG cùng tên, rồi sửa `*_frames.tres` (thêm animation/hướng) trong Godot.

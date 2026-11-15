@@ -18,12 +18,14 @@ flowchart TB
         EN[Enemy AI] --- AN[Animation]
         EQ[Equipment] --- PR[Progression]
         AR[Arena] --- VX[VFX]
+        PK[Pickup] --- AU[Audio]
     end
     subgraph DATA["DATA — nội dung (.tres)"]
         D1[characters] --- D2[enemies]
         D3[skills] --- D4[status]
         D5[equipment] --- D6[upgrades]
         D7[arenas] --- D8[progression]
+        D9[pickups] --- D10[audio, feel]
     end
     UI[UI — HUD, bảng lên cấp, màn kết thúc]
     DATA --> SYS
@@ -84,15 +86,26 @@ File: `core/event_bus.gd`. **Thêm/sửa signal phải cập nhật bảng này.
 | `player_spawned(player)` | Player | ProgressionSystem |
 | `player_health_changed(current, maximum)` | Player | HUD |
 | `player_died()` | Player | Game |
+| `player_skills_changed(skills)` | Player | HUD (thanh kỹ năng) |
+| `player_dashed(position, direction)` | Player | AudioSystem, VfxSpawner, GameFeel |
+| `dash_cooldown_changed(remaining, total)` | Player (DashComponent) | HUD |
 | `damage_taken(target, amount, position)` | HurtboxComponent, StatusComponent | VfxSpawner |
-| `enemy_died(enemy_id, position, exp_reward)` | Enemy | ProgressionSystem, VfxSpawner |
+| `enemy_died(enemy_id, position, exp_reward)` | Enemy | PickupSpawner, VfxSpawner, AudioSystem, GameFeel |
+| `exp_collected(amount)` | Pickup | ProgressionSystem |
 | `exp_changed(current, required, level)` | ProgressionSystem | HUD |
 | `level_up(new_level, choices)` | ProgressionSystem | Game (pause), LevelUpPanel |
 | `upgrade_chosen(upgrade)` | LevelUpPanel | ProgressionSystem, Game (bỏ pause) |
 | `wave_started(wave_number, total_waves)` | WaveSpawner | HUD |
+| `wave_cleared(wave_number)` | WaveSpawner | PickupSpawner |
 | `arena_cleared()` | WaveSpawner | Game |
 | `skill_cooldown_changed(slot, remaining, total)` | SkillCasterComponent (Player) | HUD |
+| `skill_cast(skill, position)` | SkillCasterComponent | AudioSystem |
+| `heal_dropped(amount, position)` | (vật thể môi trường) | PickupSpawner |
+| `pickup_collected(kind, position)` | Pickup | AudioSystem |
 | `vfx_requested(scene, position, rotation)` | SkillEffect, SkillCasterComponent | VfxSpawner |
+| `camera_shake_requested(strength, duration)` | GameFeel | ShakeCamera |
+| `music_requested(track)` | Game | AudioSystem |
+| `ui_sound_requested()` | UI | AudioSystem |
 | `game_ended(victory)` | Game | EndScreen |
 | `restart_requested()` | EndScreen | Game |
 

@@ -7,6 +7,7 @@ tags: [game, nhat-ky]
 
 | Ngày | Hệ thống | Thay đổi | File chính |
 |---|---|---|---|
+| 2026-11-15 | Giai đoạn 2 | Lướt né, rung màn hình + hit-stop, ngọc EXP phải nhặt, hệ thống âm thanh + âm tạm, thanh kỹ năng, phím K/L/I, tự ngắm bàn phím, art tạm 9 khung, chỉ số pickup_radius/skill_haste | systems/pickup, systems/audio, systems/vfx, systems/character, ui/hud, core, tools |
 | 2026-11-15 | Git | Quy trình nhánh + push GitHub, note sơ đồ nhánh tự sinh, hộp thư yêu cầu, hướng dẫn công cụ | CLAUDE.md, .gitignore, tools/git/, tools/git_hooks/, docs/09, docs/11, docs/Yêu cầu cho AI |
 | 2026-11-15 | Git | Khởi tạo Git, thêm luật commit vào CLAUDE.md, hướng dẫn quay về code cũ | CLAUDE.md, docs/09 |
 | 2026-11-15 | Tất cả | Dựng bộ khung: core, 10 hệ thống, UI, dữ liệu mẫu, art tạm, smoke test, tài liệu Obsidian | toàn bộ project |

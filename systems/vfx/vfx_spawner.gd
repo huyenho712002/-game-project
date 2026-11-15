@@ -5,6 +5,7 @@ extends Node
 
 const DAMAGE_NUMBER := preload("res://systems/vfx/damage_number/damage_number.tscn")
 const DEATH_BURST := preload("res://systems/vfx/particles/death_burst.tscn")
+const DASH_DUST := preload("res://systems/vfx/particles/dash_dust.tscn")
 
 const PLAYER_DAMAGE_COLOR := Color(1.0, 0.35, 0.35)
 const ENEMY_DAMAGE_COLOR := Color(1.0, 0.95, 0.8)
@@ -14,6 +15,7 @@ func _ready() -> void:
 	EventBus.vfx_requested.connect(spawn)
 	EventBus.damage_taken.connect(_on_damage_taken)
 	EventBus.enemy_died.connect(_on_enemy_died)
+	EventBus.player_dashed.connect(_on_player_dashed)
 
 
 func spawn(scene: PackedScene, at: Vector2, angle: float = 0.0) -> Node2D:
@@ -32,6 +34,10 @@ func _on_damage_taken(target: Node2D, amount: float, at: Vector2) -> void:
 
 func _on_enemy_died(_enemy_id: StringName, at: Vector2, _exp_reward: int) -> void:
 	spawn(DEATH_BURST, at + Vector2(0, -8))
+
+
+func _on_player_dashed(at: Vector2, direction: Vector2) -> void:
+	spawn(DASH_DUST, at, direction.angle())
 
 
 func _layer() -> Node:

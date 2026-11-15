@@ -8,6 +8,8 @@ extends Resource
 @export var attack_power := 10.0
 @export var armor := 0.0
 @export var attack_speed := 1.0
+@export var pickup_radius := 48.0
+@export var skill_haste := 0.0
 
 
 func to_dictionary() -> Dictionary:
@@ -17,4 +19,6 @@ func to_dictionary() -> Dictionary:
 		StatIds.ATTACK_POWER: attack_power,
 		StatIds.ARMOR: armor,
 		StatIds.ATTACK_SPEED: attack_speed,
+		StatIds.PICKUP_RADIUS: pickup_radius,
+		StatIds.SKILL_HASTE: skill_haste,
 	}

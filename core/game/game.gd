@@ -27,6 +27,7 @@ func _ready() -> void:
 	_arena.add_entity(player, _arena.get_player_spawn_position())
 	player.set_camera_limits(_arena.get_bounds())
 	_arena.start()
+	EventBus.music_requested.emit(&"battle")
 
 	if "--smoke-test" in OS.get_cmdline_user_args():
 		add_child(load("res://tools/smoke_test.gd").new())

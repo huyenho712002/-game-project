@@ -28,6 +28,16 @@ func setup(basic_attack: SkillData, skills: Array[SkillData]) -> void:
 	_cooldown_totals.fill(0.0)
 
 
+## Số slot (kể cả đòn cơ bản).
+func slot_count() -> int:
+	return _skills.size()
+
+
+## Toàn bộ kỹ năng theo slot (bản sao) — Player gửi cho HUD.
+func get_all_skills() -> Array[SkillData]:
+	return _skills.duplicate()
+
+
 func get_skill(slot: int) -> SkillData:
 	return _skills[slot] if slot >= 0 and slot < _skills.size() else null
 
@@ -57,6 +67,7 @@ func try_cast(slot: int, direction: Vector2) -> bool:
 	_effect_layer().add_child(effect)
 	if skill.cast_vfx:
 		EventBus.vfx_requested.emit(skill.cast_vfx, ctx.origin, ctx.direction.angle())
+	EventBus.skill_cast.emit(skill, ctx.origin)
 
 	var total := _cooldown_for(skill)
 	_cooldowns[slot] = total
@@ -76,7 +87,7 @@ func _physics_process(delta: float) -> void:
 func _cooldown_for(skill: SkillData) -> float:
 	if skill.scales_with_attack_speed:
 		return skill.cooldown / maxf(0.1, _stat(StatIds.ATTACK_SPEED))
-	return skill.cooldown
+	return skill.cooldown / (1.0 + _stat(StatIds.SKILL_HASTE))
 
 
 func _stat(stat: StringName) -> float:
