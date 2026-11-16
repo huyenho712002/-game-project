@@ -28,7 +28,7 @@ Thông số hiếm (xuyên, nảy, số đạn...) chỉ hiện khi kỹ năng c
 | Theo tốc đánh | có | có = hồi chiêu giảm theo Tốc đánh | `scales_with_attack_speed` |
 | Thời gian tồn tại | 0.18 | giây | `lifetime` |
 | Khoảng cách ra chiêu | 2 | px tính từ người | `spawn_distance` |
-| Dùng bởi | Chiến binh | *(chỉ xem)* |  |
+| Dùng bởi | Chiến binh, A (Pixel Forge) | *(chỉ xem)* |  |
 
 ### Băng tiễn · `frost_bolt`
 
@@ -46,7 +46,7 @@ Thông số hiếm (xuyên, nảy, số đạn...) chỉ hiện khi kỹ năng c
 | Tầm bay | 280 | px | `max_distance` |
 | Khoảng cách ra chiêu | 6 | px tính từ người | `spawn_distance` |
 | Gây hiệu ứng | Làm chậm | *(chỉ xem)* |  |
-| Dùng bởi | Chiến binh | *(chỉ xem)* |  |
+| Dùng bởi | Chiến binh, A (Pixel Forge) | *(chỉ xem)* |  |
 
 ### Đập đất · `ground_slam`
 
@@ -64,7 +64,7 @@ Thông số hiếm (xuyên, nảy, số đạn...) chỉ hiện khi kỹ năng c
 | Bán kính | 46 | px (nổ vùng) | `radius` |
 | Khoảng cách ra chiêu | 0 | px tính từ người | `spawn_distance` |
 | Gây hiệu ứng | Choáng | *(chỉ xem)* |  |
-| Dùng bởi | Chiến binh | *(chỉ xem)* |  |
+| Dùng bởi | Chiến binh, A (Pixel Forge) | *(chỉ xem)* |  |
 
 ### Chém lửa · `fire_slash`
 
@@ -82,7 +82,7 @@ Thông số hiếm (xuyên, nảy, số đạn...) chỉ hiện khi kỹ năng c
 | Khoảng cách ra chiêu | 4 | px tính từ người | `spawn_distance` |
 | Độ to hiệu ứng | 1.4 | 1 = gốc | `effect_scale` |
 | Gây hiệu ứng | Bỏng | *(chỉ xem)* |  |
-| Dùng bởi | Chiến binh | *(chỉ xem)* |  |
+| Dùng bởi | Chiến binh, A (Pixel Forge) | *(chỉ xem)* |  |
 
 ## Lớp Pháp sư
 
@@ -306,6 +306,8 @@ Thông số hiếm (xuyên, nảy, số đạn...) chỉ hiện khi kỹ năng c
 | Nguyên tố | none | chọn: none, fire, ice, lightning | `element` |
 | Gây hiệu ứng | Thần võ | *(chỉ xem)* |  |
 | Dùng bởi | Samurai | *(chỉ xem)* |  |
+
+## Lớp A (Pixel Forge)
 
 ## Kỹ năng quái và boss
 

@@ -7,6 +7,10 @@ extends Resource
 ## Mô tả ngắn hiện ở menu chọn lớp.
 @export_multiline var description := ""
 @export var sprite_frames: SpriteFrames
+## Vị trí sprite so với gốc toạ độ (chân) — dịch lên để chân chạm gốc. Mặc định khớp art 32×48.
+@export var sprite_offset := Vector2(0, -22)
+## Phóng to/thu nhỏ sprite (1 = giữ nguyên). Art lớn hơn chuẩn 32×48 (vd. từ Pixel Forge) → nhỏ hơn 1.
+@export var sprite_scale := 1.0
 @export var base_stats: CharacterStats
 ## Gia tốc di chuyển (px/s²). Cao = phản hồi nhanh.
 @export var acceleration := 1400.0
