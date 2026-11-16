@@ -1,10 +1,10 @@
 ---
 tags: [tinh-nang]
-trang_thai: Đang làm
+trang_thai: Xong
 giai_doan: 5
 he_thong: "[[Character System]]"
 nhanh: "tinh-nang/character-hero-a-pixel-forge"
-commit: ""
+commit: "e00144a"
 ---
 # Nhân vật A từ Pixel Forge
 
@@ -26,6 +26,6 @@ commit: ""
 - [[Animation System]] (dùng quy ước tên có sẵn, không sửa code)
 
 ## Tiêu chí xong
-- [ ] Chọn được lớp A trong menu, vào trận thấy nhân vật đúng chân, đổi hướng theo di chuyển
-- [ ] Đánh (J) phát animation chém đúng hướng
-- [ ] Smoke test `--smoke-class=hero_a` không lỗi; 4 lớp cũ không đổi
+- [x] Chọn được lớp A trong menu, vào trận thấy nhân vật đúng chân, đổi hướng theo di chuyển
+- [x] Đánh (J) phát animation chém đúng hướng
+- [x] Smoke test `--smoke-class=hero_a` không lỗi; 4 lớp cũ không đổi
