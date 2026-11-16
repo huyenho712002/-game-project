@@ -67,7 +67,7 @@ tags: [thong-so, tu-dong]
 | Chỉ số #2 | max_hp | Máu tối đa · chọn: max_hp, move_speed, attack_power, armor, attack_speed, pickup_radius, skill_haste, crit_chance, crit_damage, skill_size | `modifiers/1/stat` |
 | #2 cộng thẳng | 10 | +5 = cộng 5 điểm | `modifiers/1/flat` |
 | #2 cộng % | 0 | 0.2 = +20%, -0.4 = -40% | `modifiers/1/percent` |
-| Lấy ở đâu | khởi đầu: Chiến binh, khởi đầu: Thợ săn | *(chỉ xem)* |  |
+| Lấy ở đâu | khởi đầu: Chiến binh, khởi đầu: Thợ săn, khởi đầu: A (Pixel Forge) | *(chỉ xem)* |  |
 
 ## Kiếm gỉ · `rusty_sword`
 
@@ -80,7 +80,7 @@ tags: [thong-so, tu-dong]
 | Chỉ số #1 | attack_power | Sức tấn công · chọn: max_hp, move_speed, attack_power, armor, attack_speed, pickup_radius, skill_haste, crit_chance, crit_damage, skill_size | `modifiers/0/stat` |
 | #1 cộng thẳng | 4 | +5 = cộng 5 điểm | `modifiers/0/flat` |
 | #1 cộng % | 0 | 0.2 = +20%, -0.4 = -40% | `modifiers/0/percent` |
-| Lấy ở đâu | khởi đầu: Chiến binh | *(chỉ xem)* |  |
+| Lấy ở đâu | khởi đầu: Chiến binh, khởi đầu: A (Pixel Forge) | *(chỉ xem)* |  |
 
 ## Áo choàng gió · `wind_cape`
 

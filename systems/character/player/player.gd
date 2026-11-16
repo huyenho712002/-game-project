@@ -31,6 +31,8 @@ func _ready() -> void:
 	dash.dash_started.connect(_on_dash_started)
 
 	anim.sprite.sprite_frames = data.sprite_frames
+	anim.sprite.position = data.sprite_offset
+	anim.sprite.scale = Vector2.ONE * data.sprite_scale
 	hurtbox.invincibility_time = data.invincibility_time
 	stats.setup(data.base_stats)
 	dash.setup(data)
