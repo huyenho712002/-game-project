@@ -11,7 +11,7 @@ tags: [thong-so, tu-dong]
 **Sát thương = Sát thương gốc + Sức tấn công × Hệ số công**, rồi nhân phản ứng/chí mạng, trừ giáp.
 Thông số hiếm (xuyên, nảy, số đạn...) chỉ hiện khi kỹ năng có dùng — muốn thêm cho kỹ năng khác thì bảo AI.
 
-## Lớp Chiến binh
+## Lớp Chiến binh Bắc Âu
 
 ### Chém · `basic_slash`
 
@@ -28,25 +28,7 @@ Thông số hiếm (xuyên, nảy, số đạn...) chỉ hiện khi kỹ năng c
 | Theo tốc đánh | có | có = hồi chiêu giảm theo Tốc đánh | `scales_with_attack_speed` |
 | Thời gian tồn tại | 0.18 | giây | `lifetime` |
 | Khoảng cách ra chiêu | 2 | px tính từ người | `spawn_distance` |
-| Dùng bởi | Chiến binh, A (Pixel Forge) | *(chỉ xem)* |  |
-
-### Băng tiễn · `frost_bolt`
-
-%% res://data/skills/frost_bolt.tres %%
-| Thông số | Giá trị | Giải thích | Mã |
-|---|---:|---|---|
-| Tên hiển thị | Băng tiễn |  | `display_name` |
-| Mô tả | Bắn mũi băng gây sát thương và làm chậm. |  | `description` |
-| Hồi chiêu | 2 | giây | `cooldown` |
-| Sát thương gốc | 8 | sát thương = gốc + công × hệ số | `base_damage` |
-| Hệ số công | 1.2 | 1 = 100% sức tấn công | `power_ratio` |
-| Đẩy lùi | 60 | px/giây | `knockback` |
-| Nguyên tố | ice | chọn: none, fire, ice, lightning | `element` |
-| Tốc độ bay | 230 | px/giây | `speed` |
-| Tầm bay | 280 | px | `max_distance` |
-| Khoảng cách ra chiêu | 6 | px tính từ người | `spawn_distance` |
-| Gây hiệu ứng | Làm chậm | *(chỉ xem)* |  |
-| Dùng bởi | Chiến binh, A (Pixel Forge) | *(chỉ xem)* |  |
+| Dùng bởi | Chiến binh Bắc Âu, Chiến binh, A (Pixel Forge) | *(chỉ xem)* |  |
 
 ### Đập đất · `ground_slam`
 
@@ -64,7 +46,25 @@ Thông số hiếm (xuyên, nảy, số đạn...) chỉ hiện khi kỹ năng c
 | Bán kính | 46 | px (nổ vùng) | `radius` |
 | Khoảng cách ra chiêu | 0 | px tính từ người | `spawn_distance` |
 | Gây hiệu ứng | Choáng | *(chỉ xem)* |  |
-| Dùng bởi | Chiến binh, A (Pixel Forge) | *(chỉ xem)* |  |
+| Dùng bởi | Chiến binh Bắc Âu, Chiến binh, A (Pixel Forge) | *(chỉ xem)* |  |
+
+### Vòng băng · `frost_nova`
+
+%% res://data/skills/frost_nova.tres %%
+| Thông số | Giá trị | Giải thích | Mã |
+|---|---:|---|---|
+| Tên hiển thị | Vòng băng |  | `display_name` |
+| Mô tả | Bùng nổ băng quanh người, đẩy lùi và làm chậm. |  | `description` |
+| Hồi chiêu | 7 | giây | `cooldown` |
+| Sát thương gốc | 5 | sát thương = gốc + công × hệ số | `base_damage` |
+| Hệ số công | 0.8 | 1 = 100% sức tấn công | `power_ratio` |
+| Đẩy lùi | 160 | px/giây | `knockback` |
+| Nguyên tố | ice | chọn: none, fire, ice, lightning | `element` |
+| Thời gian tồn tại | 0.12 | giây | `lifetime` |
+| Bán kính | 62 | px (nổ vùng) | `radius` |
+| Khoảng cách ra chiêu | 0 | px tính từ người | `spawn_distance` |
+| Gây hiệu ứng | Làm chậm | *(chỉ xem)* |  |
+| Dùng bởi | Chiến binh Bắc Âu, Pháp sư, Jötunn Băng | *(chỉ xem)* |  |
 
 ### Chém lửa · `fire_slash`
 
@@ -82,6 +82,26 @@ Thông số hiếm (xuyên, nảy, số đạn...) chỉ hiện khi kỹ năng c
 | Khoảng cách ra chiêu | 4 | px tính từ người | `spawn_distance` |
 | Độ to hiệu ứng | 1.4 | 1 = gốc | `effect_scale` |
 | Gây hiệu ứng | Bỏng | *(chỉ xem)* |  |
+| Dùng bởi | Chiến binh Bắc Âu, Chiến binh, A (Pixel Forge) | *(chỉ xem)* |  |
+
+## Lớp Chiến binh
+
+### Băng tiễn · `frost_bolt`
+
+%% res://data/skills/frost_bolt.tres %%
+| Thông số | Giá trị | Giải thích | Mã |
+|---|---:|---|---|
+| Tên hiển thị | Băng tiễn |  | `display_name` |
+| Mô tả | Bắn mũi băng gây sát thương và làm chậm. |  | `description` |
+| Hồi chiêu | 2 | giây | `cooldown` |
+| Sát thương gốc | 8 | sát thương = gốc + công × hệ số | `base_damage` |
+| Hệ số công | 1.2 | 1 = 100% sức tấn công | `power_ratio` |
+| Đẩy lùi | 60 | px/giây | `knockback` |
+| Nguyên tố | ice | chọn: none, fire, ice, lightning | `element` |
+| Tốc độ bay | 230 | px/giây | `speed` |
+| Tầm bay | 280 | px | `max_distance` |
+| Khoảng cách ra chiêu | 6 | px tính từ người | `spawn_distance` |
+| Gây hiệu ứng | Làm chậm | *(chỉ xem)* |  |
 | Dùng bởi | Chiến binh, A (Pixel Forge) | *(chỉ xem)* |  |
 
 ## Lớp Pháp sư
@@ -138,24 +158,6 @@ Thông số hiếm (xuyên, nảy, số đạn...) chỉ hiện khi kỹ năng c
 | Số lần nảy | 4 | sét chuỗi | `chain_count` |
 | Tầm nảy | 110 | px | `chain_range` |
 | Gây hiệu ứng | Nhiễm điện | *(chỉ xem)* |  |
-| Dùng bởi | Pháp sư | *(chỉ xem)* |  |
-
-### Vòng băng · `frost_nova`
-
-%% res://data/skills/frost_nova.tres %%
-| Thông số | Giá trị | Giải thích | Mã |
-|---|---:|---|---|
-| Tên hiển thị | Vòng băng |  | `display_name` |
-| Mô tả | Bùng nổ băng quanh người, đẩy lùi và làm chậm. |  | `description` |
-| Hồi chiêu | 7 | giây | `cooldown` |
-| Sát thương gốc | 5 | sát thương = gốc + công × hệ số | `base_damage` |
-| Hệ số công | 0.8 | 1 = 100% sức tấn công | `power_ratio` |
-| Đẩy lùi | 160 | px/giây | `knockback` |
-| Nguyên tố | ice | chọn: none, fire, ice, lightning | `element` |
-| Thời gian tồn tại | 0.12 | giây | `lifetime` |
-| Bán kính | 62 | px (nổ vùng) | `radius` |
-| Khoảng cách ra chiêu | 0 | px tính từ người | `spawn_distance` |
-| Gây hiệu ứng | Làm chậm | *(chỉ xem)* |  |
 | Dùng bởi | Pháp sư | *(chỉ xem)* |  |
 
 ## Lớp Thợ săn
@@ -384,6 +386,46 @@ Thông số hiếm (xuyên, nảy, số đạn...) chỉ hiện khi kỹ năng c
 | Tầm bay | 420 | px | `max_distance` |
 | Khoảng cách ra chiêu | 10 | px tính từ người | `spawn_distance` |
 | Dùng bởi | Chúa tể Tro tàn | *(chỉ xem)* |  |
+
+### Nện băng · `frost_slam`
+
+%% res://data/skills/frost_slam.tres %%
+| Thông số | Giá trị | Giải thích | Mã |
+|---|---:|---|---|
+| Tên hiển thị | Nện băng |  | `display_name` |
+| Mô tả | Jötunn nện gậy băng xuống chỗ người chơi sau khi báo trước, làm chậm. |  | `description` |
+| Hồi chiêu | 3 | giây | `cooldown` |
+| Sát thương gốc | 16 | sát thương = gốc + công × hệ số | `base_damage` |
+| Hệ số công | 0 | 1 = 100% sức tấn công | `power_ratio` |
+| Đẩy lùi | 190 | px/giây | `knockback` |
+| Nguyên tố | ice | chọn: none, fire, ice, lightning | `element` |
+| Tầm bay | 420 | px | `max_distance` |
+| Thời gian tồn tại | 0.12 | giây | `lifetime` |
+| Bán kính | 44 | px (nổ vùng) | `radius` |
+| Báo trước | 0.9 | giây hiện vòng cảnh báo trước khi nổ | `telegraph_time` |
+| Nổ tại mục tiêu | có | có = nổ ở chỗ chuột/quái thay vì quanh người | `at_target` |
+| Gây hiệu ứng | Làm chậm | *(chỉ xem)* |  |
+| Dùng bởi | Jötunn Băng | *(chỉ xem)* |  |
+
+### Vòng mảnh băng · `ice_shard_ring`
+
+%% res://data/skills/ice_shard_ring.tres %%
+| Thông số | Giá trị | Giải thích | Mã |
+|---|---:|---|---|
+| Tên hiển thị | Vòng mảnh băng |  | `display_name` |
+| Mô tả | Jötunn bắn mảnh băng toả tròn. |  | `description` |
+| Hồi chiêu | 3.5 | giây | `cooldown` |
+| Sát thương gốc | 8 | sát thương = gốc + công × hệ số | `base_damage` |
+| Hệ số công | 0 | 1 = 100% sức tấn công | `power_ratio` |
+| Đẩy lùi | 50 | px/giây | `knockback` |
+| Nguyên tố | ice | chọn: none, fire, ice, lightning | `element` |
+| Số đạn | 10 | bắn hình quạt khi > 1 | `projectile_count` |
+| Góc toả | 360 | độ | `spread_degrees` |
+| Tốc độ bay | 120 | px/giây | `speed` |
+| Tầm bay | 420 | px | `max_distance` |
+| Khoảng cách ra chiêu | 10 | px tính từ người | `spawn_distance` |
+| Gây hiệu ứng | Làm chậm | *(chỉ xem)* |  |
+| Dùng bởi | Jötunn Băng | *(chỉ xem)* |  |
 
 ## Khác (kỹ năng nối tiếp, thùng nổ...)
 

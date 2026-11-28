@@ -15,6 +15,8 @@ thu-muc: systems/pickup/
 
 Dữ liệu: `data/pickups/pickups.tres`.
 
+> Trang bị rơi hiện **icon của món đồ** (`EquipmentData.icon`), chưa có icon thì hiện rương. Nhặt trang bị → phát `item_collected(item)`.
+
 ## Luồng
 `enemy_died` → rơi ngọc EXP (chia ngọc lớn `big_exp_value` + ngọc nhỏ 1 EXP) → người chơi vào tầm `pickup_radius` → ngọc bay về → `exp_collected` → [[Progression System]] cộng EXP.
 Hết 1 đợt (`wave_cleared`) → mọi vật phẩm còn lại tự bay về.

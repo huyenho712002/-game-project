@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://systems/character/character_data.gd" id="1"]
+[ext_resource type="Script" path="res://systems/character/character_stats.gd" id="2"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/characters/norse_warrior/norse_warrior_frames.tres" id="3"]
+[ext_resource type="Script" path="res://systems/skill/skill_data.gd" id="4"]
+[ext_resource type="Resource" path="res://data/skills/basic_slash.tres" id="5"]
+[ext_resource type="Resource" path="res://data/skills/ground_slam.tres" id="6"]
+[ext_resource type="Resource" path="res://data/skills/frost_nova.tres" id="7"]
+[ext_resource type="Resource" path="res://data/skills/fire_slash.tres" id="8"]
+[ext_resource type="Script" path="res://systems/equipment/equipment_data.gd" id="9"]
+[ext_resource type="Resource" path="res://data/equipment/viking_axe.tres" id="10"]
+
+[sub_resource type="Resource" id="stats"]
+script = ExtResource("2")
+max_hp = 120.0
+move_speed = 92.0
+attack_power = 10.0
+armor = 1.0
+attack_speed = 1.0
+crit_chance = 0.05
+crit_damage = 1.5
+
+[resource]
+script = ExtResource("1")
+id = &"norse_warrior"
+display_name = "Chiến binh Bắc Âu"
+description = "Rìu Viking, áo lông, máu trâu. Nện đất (K), Vòng băng (L) làm chậm rồi Chém lửa (I) để gây TAN CHẢY."
+sprite_frames = ExtResource("3")
+sprite_offset = Vector2(0, -37)
+base_stats = SubResource("stats")
+acceleration = 1400.0
+invincibility_time = 0.5
+basic_attack = ExtResource("5")
+skills = Array[ExtResource("4")]([ExtResource("6"), ExtResource("7"), ExtResource("8")])
+starting_equipment = Array[ExtResource("9")]([ExtResource("10")])

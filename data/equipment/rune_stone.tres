@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://systems/equipment/equipment_data.gd" id="1"]
+[ext_resource type="Script" path="res://systems/character/stat_modifier.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/items/norse/rune_stone.png" id="icon"]
+
+[sub_resource type="Resource" id="m1"]
+script = ExtResource("2")
+stat = "crit_damage"
+flat = 0.25
+
+[resource]
+script = ExtResource("1")
+id = &"rune_stone"
+display_name = "Đá Rune Băng"
+slot = "accessory"
+description = "Chiến lợi phẩm của Jötunn Băng — chìa khoá mở bản đồ tiếp theo. +25% sát thương chí mạng"
+modifiers = Array[ExtResource("2")]([SubResource("m1")])
+icon = ExtResource("icon")

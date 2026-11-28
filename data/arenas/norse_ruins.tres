@@ -1,0 +1,59 @@
+[gd_resource type="Resource" script_class="ArenaData" format=3]
+
+[ext_resource type="Script" path="res://systems/arena/arena_data.gd" id="1"]
+[ext_resource type="Script" path="res://systems/arena/wave_data.gd" id="2"]
+[ext_resource type="Script" path="res://systems/arena/wave_entry.gd" id="3"]
+[ext_resource type="PackedScene" path="res://assets/maps/norse_ruins/norse_ruins.tscn" id="backdrop"]
+[ext_resource type="Resource" path="res://data/enemies/draugr.tres" id="draugr"]
+[ext_resource type="Resource" path="res://data/enemies/draugr_chieftain.tres" id="chief"]
+[ext_resource type="Resource" path="res://data/enemies/frost_jotunn.tres" id="boss"]
+
+[sub_resource type="Resource" id="w1_draugr"]
+script = ExtResource("3")
+enemy = ExtResource("draugr")
+count = 6
+spawn_interval = 1.0
+
+[sub_resource type="Resource" id="wave_1"]
+script = ExtResource("2")
+entries = Array[ExtResource("3")]([SubResource("w1_draugr")])
+
+[sub_resource type="Resource" id="w2_draugr"]
+script = ExtResource("3")
+enemy = ExtResource("draugr")
+count = 12
+spawn_interval = 0.7
+
+[sub_resource type="Resource" id="w2_chief"]
+script = ExtResource("3")
+enemy = ExtResource("chief")
+count = 1
+start_delay = 5.0
+
+[sub_resource type="Resource" id="wave_2"]
+script = ExtResource("2")
+entries = Array[ExtResource("3")]([SubResource("w2_draugr"), SubResource("w2_chief")])
+
+[sub_resource type="Resource" id="w3_boss"]
+script = ExtResource("3")
+enemy = ExtResource("boss")
+count = 1
+
+[sub_resource type="Resource" id="wave_3"]
+script = ExtResource("2")
+entries = Array[ExtResource("3")]([SubResource("w3_boss")])
+
+[resource]
+script = ExtResource("1")
+id = &"norse_ruins"
+display_name = "Tàn tích Bắc Âu"
+description = "Phế tích phủ tuyết dưới cực quang. Draugr thức dậy từ mộ — hạ Jötunn Băng để lấy Đá Rune Băng."
+size = Vector2i(960, 540)
+ambient_color = Color(0.58, 0.62, 0.82, 1)
+backdrop_scene = ExtResource("backdrop")
+walk_area = Rect2i(100, 345, 760, 160)
+waves = Array[ExtResource("2")]([SubResource("wave_1"), SubResource("wave_2"), SubResource("wave_3")])
+time_between_waves = 3.0
+victory_delay = 3.0
+min_spawn_distance = 170.0
+spawn_margin = 24.0

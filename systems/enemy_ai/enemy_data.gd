@@ -14,6 +14,8 @@ extends Resource
 @export var sprite_frames: SpriteFrames
 ## Dịch sprite lên để chân nằm ở gốc toạ độ (thường = -chiều cao khung / 2).
 @export var sprite_offset := Vector2(0, -12)
+## Phóng to/thu nhỏ sprite (1 = giữ nguyên) — vd. biến thể tinh anh to hơn từ cùng 1 sprite. Nhớ nhân cả sprite_offset.
+@export var sprite_scale := 1.0
 ## Nhuộm màu gốc (dùng để tạo biến thể từ cùng 1 sprite).
 @export var tint := Color.WHITE
 @export var shadow_scale := 1.0
@@ -42,6 +44,8 @@ extends Resource
 @export var loot_table: Array[EquipmentData] = []
 ## Xác suất rơi trang bị (0..1).
 @export_range(0.0, 1.0) var loot_chance := 0.0
+## Luôn rơi đủ các món này khi chết (vd. chìa khoá mở bản đồ tiếp theo).
+@export var guaranteed_loot: Array[EquipmentData] = []
 
 @export_group("Boss")
 ## Các pha của boss (BossBrain). Pha i bắt đầu khi máu <= hp_ratio của pha đó.

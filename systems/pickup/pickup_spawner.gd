@@ -3,7 +3,7 @@ extends Node
 ## Sinh vật phẩm rơi dựa trên EventBus:
 ##   enemy_died      -> ngọc EXP (chia thành ngọc lớn/nhỏ)
 ##   heal_dropped    -> bình máu
-##   equipment_dropped -> rương trang bị (Giai đoạn 3)
+##   equipment_dropped -> trang bị (hiện icon của món đồ; chưa có icon thì hiện rương)
 ##   wave_cleared    -> hút toàn bộ vật phẩm còn trên sàn về người chơi
 
 @export var data: PickupData
@@ -34,7 +34,7 @@ func _on_heal_dropped(amount: float, at: Vector2) -> void:
 
 
 func spawn_item(item: EquipmentData, at: Vector2) -> void:
-	_spawn(Pickup.Kind.ITEM, 0.0, data.item_texture, at, item)
+	_spawn(Pickup.Kind.ITEM, 0.0, item.icon if item.icon else data.item_texture, at, item)
 
 
 func _on_wave_cleared(_wave: int) -> void:

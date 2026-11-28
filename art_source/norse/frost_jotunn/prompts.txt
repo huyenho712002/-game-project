@@ -1,0 +1,40 @@
+===== sheet A ['S', 'E', 'N'] (seed 7, style smooth) =====
+Character turnaround reference sheet for a 2.5D isometric RPG game, clean detailed 2D game art.
+The SAME character is drawn 3 times side by side in one row, evenly spaced with wide empty space between the figures, same size, same baseline:
+left: front view, facing the viewer.
+middle: full side profile view facing right.
+right: back view, facing directly away from the viewer.
+
+Character:
+A Frost Jotunn, a young ice giant of Norse myth, monster in chibi dark fantasy style: chibi proportions about 3 heads tall, an oversized head, very broad hulking shoulders and big fists, short thick legs, brutish and powerful.
+Head: pale icy-blue skin, a heavy brow, small glowing white eyes, jagged icicles growing from the head like a crown, a long white beard frozen into spikes.
+Body: bare chest covered with ice-crystal armor plates and glowing pale-cyan runes carved into the skin, a white bear-fur loincloth with a bone belt.
+Arms and legs: huge arms with frost-covered forearms, ice shards on the knuckles, bare feet with thick toenails.
+Weapon: exactly one oversized jagged ice club, as tall as the giant, made of glowing translucent blue ice, held in the right hand.
+Color scheme: pale icy blue, white, cyan glow, snow grey, bone beige.
+
+Each figure: neutral idle standing pose, full body from head to boots, arms relaxed. The hairstyle, outfit, colors and weapon are exactly identical in every figure.
+Camera: fixed isometric game camera slightly above, looking down about 30 degrees.
+Art style: crisp anime JRPG game sprite art, flat cel-shading with 2 to 3 tones per color, hard-edged shadows, no gradients, no blur, no texture noise, bold clean dark outline around the silhouette and main shapes, saturated limited palette, light from the upper-left.
+Background: one single flat solid magenta color (#FF00FF), perfectly uniform, filling the whole image edge to edge.
+No text, no labels, no numbers, no ground shadow.
+
+===== sheet B ['SE', 'NE'] (seed 7, style smooth) =====
+Character turnaround reference sheet for a 2.5D isometric RPG game, clean detailed 2D game art.
+The SAME character is drawn 2 times side by side in one row, with wide empty space between the figures, same size, same baseline, both diagonal views:
+left: front three-quarter view, the body turned 45 degrees to face the lower right, we see the face and the front and right side of the body.
+right: back three-quarter view, the body turned 45 degrees to face the upper right away from the viewer, we see the back and the side, the face is hidden.
+
+Character:
+A Frost Jotunn, a young ice giant of Norse myth, monster in chibi dark fantasy style: chibi proportions about 3 heads tall, an oversized head, very broad hulking shoulders and big fists, short thick legs, brutish and powerful.
+Head: pale icy-blue skin, a heavy brow, small glowing white eyes, jagged icicles growing from the head like a crown, a long white beard frozen into spikes.
+Body: bare chest covered with ice-crystal armor plates and glowing pale-cyan runes carved into the skin, a white bear-fur loincloth with a bone belt.
+Arms and legs: huge arms with frost-covered forearms, ice shards on the knuckles, bare feet with thick toenails.
+Weapon: exactly one oversized jagged ice club, as tall as the giant, made of glowing translucent blue ice, held in the right hand.
+Color scheme: pale icy blue, white, cyan glow, snow grey, bone beige.
+
+Each figure: neutral idle standing pose, full body from head to boots, arms relaxed. The hairstyle, outfit, colors and weapon are exactly identical in every figure.
+Camera: fixed isometric game camera slightly above, looking down about 30 degrees.
+Art style: crisp anime JRPG game sprite art, flat cel-shading with 2 to 3 tones per color, hard-edged shadows, no gradients, no blur, no texture noise, bold clean dark outline around the silhouette and main shapes, saturated limited palette, light from the upper-left.
+Background: one single flat solid magenta color (#FF00FF), perfectly uniform, filling the whole image edge to edge.
+No text, no labels, no numbers, no ground shadow.

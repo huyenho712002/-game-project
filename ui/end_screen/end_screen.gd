@@ -27,8 +27,13 @@ func _on_run_finished(summary: Dictionary) -> void:
 		lines.append("Kỷ lục mới!")
 	if summary.get("newly_cleared", false):
 		lines.append("Lần đầu chinh phục đấu trường này!")
+	var loot: PackedStringArray = summary.get("loot", PackedStringArray())
+	if not loot.is_empty():
+		lines.append("Mang về Kho đồ: %s" % ", ".join(loot))
+	if int(summary.get("lost_loot", 0)) > 0:
+		lines.append("Mất %d món nhặt trong trận (chỉ giữ khi thắng)" % int(summary.get("lost_loot", 0)))
 	for arena_name: String in summary.get("unlocked", []):
-		lines.append("Mở khoá đấu trường: %s" % arena_name)
+		lines.append("Mở khoá bản đồ: %s" % arena_name)
 	_stats.text = "\n".join(lines)
 
 

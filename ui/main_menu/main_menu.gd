@@ -1,10 +1,11 @@
 extends Control
-## Menu chính: Chơi (chọn lớp + đấu trường) / Cài đặt / Thoát. Tạo nút bằng code.
+## Menu chính: Chơi (chọn lớp + bản đồ) / Cài đặt / Thoát. Tạo nút bằng code.
+## Bản đồ khoá vẫn bấm xem được (hiện điều kiện mở), chỉ nút "Vào trận" bị tắt.
 ## Chỉ phát EventBus (play_requested, quit_requested); đọc nội dung từ GameCatalog (dữ liệu)
 ## và tiến trình đã lưu từ SaveGame (core). App gán [member catalog] trước add_child.
 
 const TITLE := "ĐẤU TRƯỜNG TRO TÀN"
-const SUBTITLE := "Sống sót qua từng đợt quái — chinh phục mọi đấu trường"
+const SUBTITLE := "Hạ quái, đánh boss, mang chiến lợi phẩm sang bản đồ tiếp theo"
 
 var catalog: GameCatalog
 
@@ -79,15 +80,17 @@ func _build_select() -> VBoxContainer:
 
 	var right := VBoxContainer.new()
 	right.custom_minimum_size = Vector2(200, 0)
-	right.add_child(_label("ĐẤU TRƯỜNG", 10, Color(0.85, 0.7, 1.0)))
+	right.add_child(_label("BẢN ĐỒ", 10, Color(0.85, 0.7, 1.0)))
 	var arena_group := ButtonGroup.new()
-	for arena in catalog.arenas:
-		var unlocked := SaveGame.is_arena_unlocked(arena.required_arena)
+	for i in catalog.arenas.size():
+		var arena := catalog.arenas[i]
+		var unlocked := catalog.is_arena_open(arena)
 		var mark := "✓ " if SaveGame.is_arena_cleared(arena.id) else ("" if unlocked else "🔒 ")
-		var b := _button(right, mark + arena.display_name, _select_arena.bind(arena))
+		var b := _button(right, "%d. %s%s" % [i + 1, mark, arena.display_name], _select_arena.bind(arena))
 		b.toggle_mode = true
 		b.button_group = arena_group
-		b.disabled = not unlocked
+		if not unlocked:
+			b.modulate = Color(0.6, 0.58, 0.66)
 	_arena_info = _label("", 8, Color(0.8, 0.78, 0.85))
 	_arena_info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_arena_info.custom_minimum_size = Vector2(200, 44)
@@ -106,7 +109,8 @@ func _build_select() -> VBoxContainer:
 func _select_character(character: CharacterData) -> void:
 	_character = character
 	var s := character.base_stats
-	_character_info.text = "%s\nMáu %d · Tốc %d · Công %d · Chí mạng %d%%" % [character.description, s.max_hp, s.move_speed, s.attack_power, roundi(s.crit_chance * 100.0)]
+	_character_info.text = "%s\nMáu %d · Tốc %d · Công %d · Chí mạng %d%%%s" % [character.description, s.max_hp, s.move_speed,
+		s.attack_power, roundi(s.crit_chance * 100.0), _loadout_text()]
 	_refresh_start()
 
 
@@ -114,12 +118,24 @@ func _select_arena(arena: ArenaData) -> void:
 	_arena = arena
 	var best := SaveGame.best_time(arena.id)
 	var record := "\nKỷ lục: %s" % _format_time(best) if best > 0.0 else ""
-	_arena_info.text = "%s\n%d đợt%s" % [arena.description, arena.waves.size(), record]
+	var lock := catalog.lock_reason(arena)
+	_arena_info.text = "%s\n%d đợt%s%s" % [arena.description, arena.waves.size(), record, ("\n🔒 " + lock) if lock != "" else ""]
 	_refresh_start()
 
 
 func _refresh_start() -> void:
-	_start.disabled = _character == null or _arena == null
+	_start.disabled = _character == null or _arena == null or not catalog.is_arena_open(_arena)
+
+
+## "Mang theo: ..." — bộ đồ giữ lại từ các trận thắng.
+func _loadout_text() -> String:
+	var names := PackedStringArray()
+	var slots := SaveGame.loadout()
+	for slot: String in slots:
+		var item := catalog.find_item(StringName(slots[slot]))
+		if item:
+			names.append(item.display_name)
+	return "" if names.is_empty() else "\nMang theo: " + ", ".join(names)
 
 
 func _start_game() -> void:
@@ -148,7 +164,7 @@ func show_select() -> void:
 		(buttons[0] as Button).button_pressed = true
 	if _arena == null:
 		for i in catalog.arenas.size():
-			if SaveGame.is_arena_unlocked(catalog.arenas[i].required_arena):
+			if catalog.is_arena_open(catalog.arenas[i]):
 				_select_arena(catalog.arenas[i])
 				(buttons[catalog.characters.size() + i] as Button).button_pressed = true
 

@@ -4,6 +4,8 @@ extends Node
 ## Nhiệm vụ DUY NHẤT: lắp ráp hệ thống, tạo người chơi, quản lý pause / kết thúc / ghi kết quả.
 ## KHÔNG chứa luật chơi (sát thương, EXP, sinh quái...) — những thứ đó thuộc về từng System.
 ## Là nơi DUY NHẤT được đổi get_tree().paused. Tạm dừng theo "lý do": lên cấp, menu, hội thoại, kết thúc.
+## Chiến lợi phẩm: đầu trận mặc bộ đồ mang theo (SaveGame.loadout); THẮNG → đồ nhặt được vào Kho đồ + lưu bộ đang mặc.
+## THUA → mất đồ nhặt trong trận.
 
 const PLAYER_SCENE := preload("res://systems/character/player/player.tscn")
 
@@ -18,6 +20,8 @@ const PAUSE_OVER := &"over"
 var first_wave := 0
 ## Tên đấu trường sẽ mở khoá khi thắng trận này — App gán.
 var unlocks: Array[String] = []
+## Tra trang bị theo id (Kho đồ) — App gán.
+var catalog: GameCatalog
 
 @onready var _arena: Arena = $Arena
 
@@ -25,6 +29,9 @@ var _pause_reasons := {}
 var _elapsed := 0.0
 var _kills := 0
 var _level := 1
+var _player: Player
+## Trang bị nhặt được trong trận này.
+var _collected: Array[EquipmentData] = []
 
 
 func _ready() -> void:
@@ -38,12 +45,15 @@ func _ready() -> void:
 	EventBus.arena_cleared.connect(_end_game.bind(true))
 	EventBus.enemy_died.connect(func(_id: StringName, _p: Vector2, _e: int) -> void: _kills += 1)
 	EventBus.exp_changed.connect(func(_c: int, _r: int, level: int) -> void: _level = level)
+	EventBus.item_collected.connect(func(item: EquipmentData) -> void: _collected.append(item))
 
 	_arena.setup(arena_data)
 	var player := PLAYER_SCENE.instantiate() as Player
 	player.data = player_data
 	_arena.add_entity(player, _arena.get_player_spawn_position())
-	player.set_camera_limits(_arena.get_bounds())
+	_player = player
+	_wear_loadout()
+	player.set_camera_limits(_arena.get_camera_bounds())
 	_arena.start(first_wave)
 	EventBus.music_requested.emit(&"battle")
 
@@ -82,6 +92,7 @@ func _end_game(victory: bool) -> void:
 		EventBus.pause_menu_changed.emit(false)
 	_pause_reasons.clear()
 	_set_pause(PAUSE_OVER, true)
+	var loot := _keep_loot() if victory else PackedStringArray()
 	var record := SaveGame.record_run(arena_data.id, victory, _elapsed, _kills)
 	var summary := {
 		"victory": victory,
@@ -92,6 +103,36 @@ func _end_game(victory: bool) -> void:
 		"newly_cleared": record["newly_cleared"],
 		"new_best": record["new_best"],
 		"unlocked": unlocks if record["newly_cleared"] else [],
+		"loot": loot,
+		"lost_loot": 0 if victory else _collected.size(),
 	}
 	EventBus.run_finished.emit(summary)
 	EventBus.game_ended.emit(victory)
+
+
+## Mặc bộ đồ mang theo từ các trận thắng trước (đè lên trang bị khởi đầu của lớp).
+func _wear_loadout() -> void:
+	if catalog == null:
+		return
+	var slots := SaveGame.loadout()
+	for slot: String in slots:
+		var item := catalog.find_item(StringName(slots[slot]))
+		if item:
+			_player.equipment.equip(item)
+
+
+## Thắng: đồ nhặt được vào Kho đồ, bộ đang mặc thành bộ mang theo. Trả về tên các món mới nhặt.
+func _keep_loot() -> PackedStringArray:
+	var names := PackedStringArray()
+	var ids := PackedStringArray()
+	for item in _collected:
+		if not String(item.id) in ids:
+			ids.append(String(item.id))
+			names.append(item.display_name)
+	SaveGame.add_items(ids)
+	if is_instance_valid(_player):
+		var slots := {}
+		for slot: String in _player.equipment.equipped:
+			slots[slot] = String((_player.equipment.equipped[slot] as EquipmentData).id)
+		SaveGame.set_loadout(slots)
+	return names

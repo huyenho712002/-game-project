@@ -10,6 +10,8 @@ extends Node
 const MAIN_MENU := preload("res://ui/main_menu/main_menu.tscn")
 const GAME := preload("res://core/game/game.tscn")
 const SMOKE_TEST := "res://tools/smoke_test.gd"
+## Chỉnh thông số trực tiếp từ Obsidian (chỉ bản chạy thử trong thư mục project).
+const LIVE_TUNING := "res://tools/live_tuning/live_tuning.gd"
 
 @export var catalog: GameCatalog
 
@@ -33,6 +35,7 @@ func _ready() -> void:
 	if "--smoke-test" in OS.get_cmdline_user_args():
 		_run_smoke_test()
 	else:
+		_start_live_tuning()
 		_show_menu()
 
 
@@ -51,6 +54,7 @@ func _start_game(character: CharacterData, arena: ArenaData) -> void:
 	game.arena_data = arena
 	game.first_wave = _first_wave
 	game.unlocks = catalog.unlocked_by(arena.id)
+	game.catalog = catalog
 	_swap(game)
 
 
@@ -60,6 +64,35 @@ func _swap(node: Node) -> void:
 		_current.queue_free()
 	_current = node
 	add_child(node)
+
+
+func _start_live_tuning() -> void:
+	var script: GDScript = load(LIVE_TUNING)
+	if not script.call(&"is_available"):
+		return
+	var live: Node = script.new()
+	live.connect(&"applied", _on_live_tuning_applied)
+	add_child(live)
+
+
+## Note thông số vừa được áp dụng: đang trong trận → chơi lại trận đó với số mới; đang ở menu → dựng lại menu.
+func _on_live_tuning_applied(changes: PackedStringArray, errors: PackedStringArray, _forced: bool) -> void:
+	var text := ""
+	if not errors.is_empty():
+		text = "Thông số lỗi, chưa áp dụng: %s" % errors[0]
+	elif not changes.is_empty():
+		text = "Đã áp dụng: %s%s" % [changes[0], " (+%d)" % (changes.size() - 1) if changes.size() > 1 else ""]
+	else:
+		text = "Chơi lại với thông số hiện tại"
+	if not errors.is_empty():
+		EventBus.toast_requested.emit(text)
+		return
+	if _current is Game and _last_character and _last_arena:
+		_start_game(_last_character, _last_arena)
+		await get_tree().create_timer(0.4).timeout
+		EventBus.toast_requested.emit(text)
+	elif not changes.is_empty():
+		_show_menu()
 
 
 ## Chụp ảnh màn chọn lớp + đấu trường rồi thoát (kiểm tra giao diện menu).

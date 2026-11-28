@@ -7,12 +7,20 @@ extends Resource
 @export_multiline var description := ""
 ## Phải thắng đấu trường có id này mới mở khoá (để trống = mở sẵn).
 @export var required_arena: StringName
-## Kích thước sàn đấu (px).
+## Phải có vật phẩm này trong Kho đồ mới mở khoá (id trang bị, vd. chiến lợi phẩm của boss bản đồ trước). Trống = không cần.
+@export var required_item: StringName
+## Kích thước sàn đấu (px). Có hình nền vẽ sẵn → cỡ cả bức tranh (camera đi trong khung này).
 @export var size := Vector2i(960, 640)
 ## Ô sàn lặp lại (nên là 32×32).
 @export var floor_texture: Texture2D
 ## Màu ánh sáng môi trường (tối = dark fantasy).
 @export var ambient_color := Color(0.5, 0.46, 0.62)
+
+@export_group("Hình nền vẽ sẵn")
+## Scene hình nền nhiều lớp (vd. assets/maps/norse_ruins/norse_ruins.tscn). Có → bỏ sàn lặp + viền.
+@export var backdrop_scene: PackedScene
+## Vùng đi được bên trong bức tranh (px): tường bao, quái sinh trong vùng này. Rỗng = cả [member size].
+@export var walk_area := Rect2i()
 
 @export_group("Props")
 ## Vật thể đặt sẵn trong sân: thùng, bẫy, NPC... (PropPlacement).

@@ -2,6 +2,8 @@ class_name Arena
 extends Node2D
 ## Đấu trường: sàn, tường bao, ánh sáng môi trường, lớp chứa nhân vật (y-sort) và hiệu ứng.
 ## Kích thước/sàn/màu lấy từ ArenaData — tường tự dựng theo kích thước.
+## Bản đồ có hình nền vẽ sẵn (ArenaData.backdrop_scene): bỏ sàn lặp, tường bao quanh walk_area,
+## camera đi trong cả bức tranh (get_camera_bounds), quái + người chơi ở trong vùng đi được (get_bounds).
 
 const WALL_THICKNESS := 32.0
 const BORDER_COLOR := Color(0.02, 0.015, 0.03)
@@ -23,8 +25,14 @@ func _ready() -> void:
 func setup(arena_data: ArenaData) -> void:
 	data = arena_data
 	_ambient.color = data.ambient_color
-	_floor.texture = data.floor_texture
-	_floor.region_rect = Rect2(Vector2.ZERO, Vector2(data.size))
+	if data.backdrop_scene:
+		var backdrop := data.backdrop_scene.instantiate()
+		add_child(backdrop)
+		move_child(backdrop, _floor.get_index())
+		_floor.visible = false
+	else:
+		_floor.texture = data.floor_texture
+		_floor.region_rect = Rect2(Vector2.ZERO, Vector2(data.size))
 	_build_walls()
 	_spawner.setup(data, self)
 	_spawn_props()
@@ -51,7 +59,15 @@ func add_entity(node: Node2D, at: Vector2) -> void:
 	_entities.add_child(node)
 
 
+## Vùng đi được (người chơi, quái, vật phẩm).
 func get_bounds() -> Rect2:
+	if data.walk_area.has_area():
+		return Rect2(data.walk_area)
+	return Rect2(Vector2.ZERO, Vector2(data.size))
+
+
+## Khung camera được đi (cả bức tranh nền).
+func get_camera_bounds() -> Rect2:
 	return Rect2(Vector2.ZERO, Vector2(data.size))
 
 
@@ -62,13 +78,13 @@ func get_player_spawn_position() -> Vector2:
 func _build_walls() -> void:
 	_walls.collision_layer = PhysicsLayers.WORLD
 	_walls.collision_mask = 0
-	var s := Vector2(data.size)
+	var b := get_bounds()
 	var t := WALL_THICKNESS
 	var rects := [
-		Rect2(-t, -t, s.x + 2.0 * t, t),  # trên
-		Rect2(-t, s.y, s.x + 2.0 * t, t), # dưới
-		Rect2(-t, 0.0, t, s.y),           # trái
-		Rect2(s.x, 0.0, t, s.y),          # phải
+		Rect2(b.position.x - t, b.position.y - t, b.size.x + 2.0 * t, t),  # trên
+		Rect2(b.position.x - t, b.end.y, b.size.x + 2.0 * t, t),           # dưới
+		Rect2(b.position.x - t, b.position.y, t, b.size.y),                # trái
+		Rect2(b.end.x, b.position.y, t, b.size.y),                         # phải
 	]
 	for rect: Rect2 in rects:
 		var shape := RectangleShape2D.new()
@@ -80,5 +96,5 @@ func _build_walls() -> void:
 
 
 func _draw() -> void:
-	if data:
+	if data and data.backdrop_scene == null:
 		draw_rect(get_bounds().grow(3.0), BORDER_COLOR, false, 6.0)

@@ -15,6 +15,7 @@ thu-muc: systems/arena/
 | `arena.gd/.tscn` | `Arena` — sàn, tường tự dựng, `CanvasModulate`, lớp `Entities` (y-sort), lớp `Effects` |
 | `wave_spawner.gd` | `WaveSpawner` — hàng chờ sinh quái, kết thúc đợt |
 | `prop_placement.gd` | `PropPlacement` — 1 vật đặt sẵn (scene + vị trí + data) |
+| `map_backdrop.gd` | `MapBackdrop` — gốc scene hình nền vẽ sẵn nhiều lớp; lớp xa trôi theo camera (`drift` theo tên node) |
 
 ## Luật đợt
 - Đợt kết thúc khi đã sinh hết **và** giết hết quái (đếm group `enemy`).
@@ -22,16 +23,21 @@ thu-muc: systems/arena/
 - Quái sinh ngẫu nhiên, cách người chơi ≥ `min_spawn_distance`.
 
 ## API công khai
-`setup(data)`, `start(first_wave = 0)`, `add_entity(node, pos)`, `get_bounds()`, `get_player_spawn_position()`
+`setup(data)`, `start(first_wave = 0)`, `add_entity(node, pos)`, `get_bounds()` (vùng đi được), `get_camera_bounds()` (cả bức tranh), `get_player_spawn_position()`
+
+## Bản đồ có hình nền vẽ sẵn
+`ArenaData.backdrop_scene` (vd. `assets/maps/norse_ruins/norse_ruins.tscn`) → bỏ sàn lặp + viền; `size` = cỡ bức tranh; `walk_area` = vùng đi được (tường bao quanh vùng này, quái sinh trong đó). Lớp tiền cảnh `z_index` 50 (che nhân vật), lớp nền `z_index` -100.
+Thêm bản đồ mới: tạo scene hình nền giống norse_ruins.tscn + 1 file `data/arenas/<id>.tres` + thêm vào `data/catalog.tres`.
 
 ## Đấu trường có sẵn
 | id | Tên | Mở khoá | Đợt | Vật thể |
 |---|---|---|---|---|
-| `arena_01` | Hầm mộ bị lãng quên | sẵn | 4 | Bà Đồng, thùng gỗ, thùng nổ |
+| `norse_ruins` | Tàn tích Bắc Âu (hình nền vẽ sẵn) | sẵn | 3 (boss Jötunn Băng) | — |
+| `arena_01` | Hầm mộ bị lãng quên | thắng norse_ruins + có Đá Rune Băng | 4 | Bà Đồng, thùng gỗ, thùng nổ |
 | `arena_02` | Đầm lầy độc | thắng arena_01 | 4 | Ẩn sĩ, bẫy gai, thùng |
 | `arena_03` | Ngai Tro tàn | thắng arena_02 | 3 (boss) | thùng nổ, thùng gỗ |
 
-Mở khoá: `ArenaData.required_arena` + `SaveGame`. Thứ tự hiện ở menu: `data/catalog.tres`.
+Mở khoá: `ArenaData.required_arena` + `required_item` (id trang bị phải có trong Kho đồ) — kiểm bằng `GameCatalog.is_arena_open`. Thứ tự hiện ở menu: `data/catalog.tres`.
 
 ## Việc tiếp theo
 - [ ] Vật cản, cột đá, đuốc (ánh sáng)
