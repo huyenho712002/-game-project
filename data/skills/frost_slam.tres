@@ -23,6 +23,6 @@ element = "ice"
 radius = 44.0
 telegraph_time = 0.9
 at_target = true
-max_distance = 420.0
+max_distance = 640.0
 lifetime = 0.12
 impact_vfx = ExtResource("frost")

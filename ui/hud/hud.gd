@@ -14,6 +14,7 @@ const TOAST_TIME := 2.2
 @onready var _boss_name: Label = %BossName
 @onready var _boss_bar: ProgressBar = %BossBar
 @onready var _toast: Label = %Toast
+@onready var _toast_box: Control = %ToastBox
 
 var _boss_title := ""
 var _toast_tween: Tween
@@ -32,17 +33,17 @@ func _ready() -> void:
 	EventBus.boss_defeated.connect(func() -> void: _boss_box.visible = false)
 	EventBus.player_equipment_changed.connect(_on_player_equipment_changed)
 	EventBus.toast_requested.connect(show_toast)
-	_wave_label.text = "Chuẩn bị..."
+	_wave_label.text = "CHUẨN BỊ"
 
 
 func show_toast(text: String) -> void:
 	_toast.text = text
 	if _toast_tween:
 		_toast_tween.kill()
-	_toast.modulate.a = 1.0
+	_toast_box.modulate.a = 1.0
 	_toast_tween = create_tween()
 	_toast_tween.tween_interval(TOAST_TIME)
-	_toast_tween.tween_property(_toast, "modulate:a", 0.0, 0.5)
+	_toast_tween.tween_property(_toast_box, "modulate:a", 0.0, 0.5)
 
 
 func _on_player_health_changed(current: float, maximum: float) -> void:
@@ -58,7 +59,7 @@ func _on_exp_changed(current: int, required: int, level: int) -> void:
 
 
 func _on_wave_started(wave_number: int, total_waves: int) -> void:
-	_wave_label.text = "Đợt %d / %d" % [wave_number, total_waves]
+	_wave_label.text = "ĐỢT %d / %d" % [wave_number, total_waves]
 
 
 func _on_boss_spawned(boss_name: String, max_hp: float) -> void:

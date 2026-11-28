@@ -46,6 +46,13 @@ func _ready() -> void:
 		EventBus.boss_spawned.emit(data.display_name, health.maximum)
 
 
+## 2.5D (Arena gọi theo vị trí y): thu nhỏ hình + bóng khi đứng xa. 1 = cỡ gốc.
+func set_depth_scale(depth: float) -> void:
+	sprite.scale = Vector2.ONE * data.sprite_scale * depth
+	sprite.position = data.sprite_offset * depth
+	shadow.scale = Vector2.ONE * data.shadow_scale * depth
+
+
 func is_boss() -> bool:
 	return data.tier in BOSS_TIERS
 

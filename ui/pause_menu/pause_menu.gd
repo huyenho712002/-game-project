@@ -26,7 +26,8 @@ func _ready() -> void:
 	var title := Label.new()
 	title.text = "TẠM DỪNG"
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.add_theme_font_size_override("font_size", 16)
+	title.theme_type_variation = &"BigTitle"
+	title.add_theme_font_size_override("font_size", 24)
 	_menu.add_child(title)
 	_first_button = _button("Tiếp tục", func() -> void: EventBus.pause_toggle_requested.emit())
 	_button("Cài đặt", _open_settings)

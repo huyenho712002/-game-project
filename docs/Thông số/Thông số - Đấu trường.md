@@ -19,7 +19,7 @@ Mỗi đợt có thể gồm nhiều nhóm quái; quái sinh lần lượt theo 
 | Mô tả | Phế tích phủ tuyết dưới cực quang. Draugr thức dậy từ mộ — hạ Jötunn Băng để lấy Đá Rune Băng. |  | `description` |
 | Nghỉ giữa các đợt | 3 | giây | `time_between_waves` |
 | Chờ nhặt đồ trước khi thắng | 3 | giây | `victory_delay` |
-| Quái sinh cách người tối thiểu | 170 | px | `min_spawn_distance` |
+| Quái sinh cách người tối thiểu | 300 | px | `min_spawn_distance` |
 
 ### Đợt quái — Tàn tích Bắc Âu
 

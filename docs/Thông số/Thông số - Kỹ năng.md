@@ -399,7 +399,7 @@ Thông số hiếm (xuyên, nảy, số đạn...) chỉ hiện khi kỹ năng c
 | Hệ số công | 0 | 1 = 100% sức tấn công | `power_ratio` |
 | Đẩy lùi | 190 | px/giây | `knockback` |
 | Nguyên tố | ice | chọn: none, fire, ice, lightning | `element` |
-| Tầm bay | 420 | px | `max_distance` |
+| Tầm bay | 640 | px | `max_distance` |
 | Thời gian tồn tại | 0.12 | giây | `lifetime` |
 | Bán kính | 44 | px (nổ vùng) | `radius` |
 | Báo trước | 0.9 | giây hiện vòng cảnh báo trước khi nổ | `telegraph_time` |
@@ -421,8 +421,8 @@ Thông số hiếm (xuyên, nảy, số đạn...) chỉ hiện khi kỹ năng c
 | Nguyên tố | ice | chọn: none, fire, ice, lightning | `element` |
 | Số đạn | 10 | bắn hình quạt khi > 1 | `projectile_count` |
 | Góc toả | 360 | độ | `spread_degrees` |
-| Tốc độ bay | 120 | px/giây | `speed` |
-| Tầm bay | 420 | px | `max_distance` |
+| Tốc độ bay | 170 | px/giây | `speed` |
+| Tầm bay | 640 | px | `max_distance` |
 | Khoảng cách ra chiêu | 10 | px tính từ người | `spawn_distance` |
 | Gây hiệu ứng | Làm chậm | *(chỉ xem)* |  |
 | Dùng bởi | Jötunn Băng | *(chỉ xem)* |  |

@@ -14,33 +14,39 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-theme_override_constants/margin_left = 6
-theme_override_constants/margin_top = 5
-theme_override_constants/margin_right = 6
-theme_override_constants/margin_bottom = 4
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 3
 
 [node name="Layout" type="VBoxContainer" parent="Root"]
 layout_mode = 2
 mouse_filter = 2
+theme_override_constants/separation = 2
 
 [node name="TopRow" type="HBoxContainer" parent="Root/Layout"]
 layout_mode = 2
 mouse_filter = 2
 
-[node name="HealthBox" type="VBoxContainer" parent="Root/Layout/TopRow"]
+[node name="HealthPanel" type="PanelContainer" parent="Root/Layout/TopRow"]
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/separation = 1
+theme_type_variation = &"LightPanel"
 
-[node name="HealthBar" type="ProgressBar" parent="Root/Layout/TopRow/HealthBox"]
+[node name="HealthBox" type="VBoxContainer" parent="Root/Layout/TopRow/HealthPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="HealthBar" type="ProgressBar" parent="Root/Layout/TopRow/HealthPanel/HealthBox"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(120, 8)
+custom_minimum_size = Vector2(190, 10)
 layout_mode = 2
 mouse_filter = 2
 value = 100.0
 show_percentage = false
 
-[node name="HealthLabel" type="Label" parent="Root/Layout/TopRow/HealthBox"]
+[node name="HealthLabel" type="Label" parent="Root/Layout/TopRow/HealthPanel/HealthBox"]
 unique_name_in_owner = true
 layout_mode = 2
 text = "HP"
@@ -49,8 +55,24 @@ text = "HP"
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
+size_flags_vertical = 0
+theme_type_variation = &"TitleLabel"
 text = "Đợt"
 horizontal_alignment = 1
+
+[node name="LevelPanel" type="PanelContainer" parent="Root/Layout/TopRow"]
+custom_minimum_size = Vector2(190, 0)
+layout_mode = 2
+size_flags_vertical = 0
+mouse_filter = 2
+theme_type_variation = &"LightPanel"
+
+[node name="LevelLabel" type="Label" parent="Root/Layout/TopRow/LevelPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.95, 0.88, 1)
+text = "Cấp 1"
+horizontal_alignment = 2
 
 [node name="BossBox" type="VBoxContainer" parent="Root/Layout"]
 unique_name_in_owner = true
@@ -58,41 +80,45 @@ visible = false
 layout_mode = 2
 size_flags_horizontal = 4
 mouse_filter = 2
-theme_override_constants/separation = 0
+theme_override_constants/separation = 1
 
 [node name="BossName" type="Label" parent="Root/Layout/BossBox"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.7, 0.45, 1)
+theme_type_variation = &"TitleLabel"
+theme_override_colors/font_color = Color(0.62, 0.88, 1, 1)
 text = "Boss"
 horizontal_alignment = 1
 
 [node name="BossBar" type="ProgressBar" parent="Root/Layout/BossBox"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(260, 7)
+custom_minimum_size = Vector2(460, 12)
 layout_mode = 2
 mouse_filter = 2
 theme_type_variation = &"BossBar"
 value = 100.0
 show_percentage = false
 
-[node name="LevelLabel" type="Label" parent="Root/Layout/TopRow"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(120, 0)
-layout_mode = 2
-text = "Cấp 1"
-horizontal_alignment = 2
-
 [node name="Spacer" type="Control" parent="Root/Layout"]
 layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 2
 
-[node name="Toast" type="Label" parent="Root/Layout"]
+[node name="ToastRow" type="CenterContainer" parent="Root/Layout"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="ToastBox" type="PanelContainer" parent="Root/Layout/ToastRow"]
 unique_name_in_owner = true
 modulate = Color(1, 1, 1, 0)
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.88, 0.5, 1)
+mouse_filter = 2
+theme_type_variation = &"LightPanel"
+
+[node name="Toast" type="Label" parent="Root/Layout/ToastRow/ToastBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.55, 1)
 text = "Thông báo"
 horizontal_alignment = 1
 
@@ -109,7 +135,7 @@ script = ExtResource("2")
 
 [node name="ExpBar" type="ProgressBar" parent="Root/Layout"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 5)
+custom_minimum_size = Vector2(0, 8)
 layout_mode = 2
 mouse_filter = 2
 theme_type_variation = &"ExpBar"

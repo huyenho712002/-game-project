@@ -18,6 +18,20 @@
 [ext_resource type="Texture2D" path="res://assets/maps/norse_ruins/foreground.png" id="foreground"]
 [ext_resource type="Texture2D" path="res://assets/maps/norse_ruins/foreground_glow_cold.png" id="foreground_glow_cold"]
 [ext_resource type="Texture2D" path="res://assets/maps/norse_ruins/foreground_glow_warm.png" id="foreground_glow_warm"]
+[ext_resource type="Script" path="res://assets/maps/norse_ruins/flicker_light.gd" id="flicker"]
+[ext_resource type="Texture2D" path="res://assets/ui/norse/vignette.png" id="vignette"]
+
+[sub_resource type="Gradient" id="light_grad"]
+offsets = PackedFloat32Array(0, 0.35, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.45, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="light_tex"]
+gradient = SubResource("light_grad")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
 
 [sub_resource type="ShaderMaterial" id="mat_sky"]
 shader = ExtResource("shader")
@@ -122,6 +136,54 @@ scale_amount_min = 1.0
 scale_amount_max = 2.0
 color = Color(0.45, 0.85, 1, 0.9)
 
+[node name="Lights" type="Node2D" parent="."]
+
+[node name="Brazier" type="PointLight2D" parent="Lights"]
+position = Vector2(806, 452)
+color = Color(1, 0.6, 0.25, 1)
+energy = 0.9
+texture = SubResource("light_tex")
+texture_scale = 2.2
+script = ExtResource("flicker")
+
+[node name="GateFire" type="PointLight2D" parent="Lights"]
+position = Vector2(772, 300)
+color = Color(1, 0.62, 0.3, 1)
+energy = 0.55
+texture = SubResource("light_tex")
+texture_scale = 1.2
+script = ExtResource("flicker")
+
+[node name="RuneLeft" type="PointLight2D" parent="Lights"]
+position = Vector2(70, 440)
+color = Color(0.3, 0.8, 1, 1)
+energy = 0.6
+texture = SubResource("light_tex")
+texture_scale = 1.6
+script = ExtResource("flicker")
+amount = 0.35
+speed = 1.6
+
+[node name="RuneStones" type="PointLight2D" parent="Lights"]
+position = Vector2(150, 470)
+color = Color(0.3, 0.85, 1, 1)
+energy = 0.45
+texture = SubResource("light_tex")
+texture_scale = 1.2
+script = ExtResource("flicker")
+amount = 0.35
+speed = 1.9
+
+[node name="LakeGlow" type="PointLight2D" parent="Lights"]
+position = Vector2(470, 300)
+color = Color(0.35, 0.85, 1, 1)
+energy = 0.4
+texture = SubResource("light_tex")
+texture_scale = 4.0
+script = ExtResource("flicker")
+amount = 0.2
+speed = 0.8
+
 [node name="Lightning" type="Node" parent="."]
 script = ExtResource("lightning")
 targets = Array[NodePath]([NodePath("../Sky"), NodePath("../Far")])
@@ -129,14 +191,25 @@ targets = Array[NodePath]([NodePath("../Sky"), NodePath("../Far")])
 [node name="Weather" type="CanvasLayer" parent="."]
 layer = 6
 
+[node name="Vignette" type="TextureRect" parent="Weather"]
+texture_filter = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("vignette")
+expand_mode = 1
+
 [node name="Snow" type="CPUParticles2D" parent="Weather"]
 texture_filter = 1
-position = Vector2(320, -8)
-amount = 220
+position = Vector2(480, -8)
+amount = 320
 lifetime = 12.0
 preprocess = 12.0
 emission_shape = 3
-emission_rect_extents = Vector2(360, 1)
+emission_rect_extents = Vector2(520, 1)
 direction = Vector2(0.15, 1)
 spread = 12.0
 gravity = Vector2(0, 0)

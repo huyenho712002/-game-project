@@ -5,10 +5,12 @@ extends SceneTree
 ##   Godot --headless --path . --import
 ##   Godot --headless --path . -s res://tools/art_import/norse_import.gd -- --frames
 ##
-## - Chiến binh Bắc Âu: sheet 192px/ô (8 hàng hướng) → thu nhỏ ×0.5 (Lanczos, viền sắc lại) → SpriteFrames.
-## - Quái (Draugr, Jötunn băng): chỉ có 1 ảnh đứng / hướng → tự sinh khung đứng thở, chạy nhún, vung đòn, trúng đòn
-##   bằng cách nghiêng / nén / đẩy ảnh quanh bàn chân. Muốn animation thật: thay sheet rồi chạy lại.
-## - Vật phẩm: tách nền hồng (magenta), cắt sát, thu về icon 24px.
+## GIỮ NGUYÊN TỪNG PIXEL: không thu nhỏ art nhân vật/quái (thu nhỏ làm nhoè pixel art). Chỉ phóng to số NGUYÊN (×2).
+## - Chiến binh Bắc Âu: sheet 192px/ô (8 hàng hướng), dùng nguyên pixel gốc → SpriteFrames.
+## - Quái (Draugr, Jötunn băng): chỉ có 1 ảnh đứng / hướng → tự sinh khung thở / chạy nhún / vung đòn / trúng đòn
+##   chỉ bằng dịch NGUYÊN pixel (dịch hàng, nghiêng bậc thang) trên ảnh gốc, rồi mới phóng ×2 (Jötunn = người khổng lồ).
+##   Muốn animation thật: xuất sheet animation cho quái từ Pixel Forge, thay ảnh rồi chạy lại.
+## - Vật phẩm: tách nền hồng (magenta), cắt sát, thu về icon 32px.
 
 const SRC := "res://art_source/norse"
 const OUT_HERO := "res://assets/sprites/characters/norse_warrior"
@@ -21,7 +23,7 @@ const SRC_ROWS := ["s", "se", "e", "ne", "n", "nw", "w", "sw"]
 const DIRS := ["e", "se", "s", "sw", "w", "nw", "n", "ne"]
 const MONSTER_FILES := {"s": "0_S", "se": "1_SE", "e": "2_E", "ne": "3_NE", "n": "4_N", "nw": "5_NW", "w": "6_W", "sw": "7_SW"}
 
-const HERO_SCALE := 0.5
+const HERO_SCALE := 1
 ## [tên sheet gốc, tên animation trong game, fps, lặp, chỉ lấy N khung đầu (0 = tất cả)]
 const HERO_ANIMS := [
 	["idle", "idle", 3.0, true, 0],
@@ -31,8 +33,8 @@ const HERO_ANIMS := [
 	["lie", "death", 6.0, false, 0],
 ]
 
-## id quái → cỡ ô sau khi thu nhỏ (ô gốc 192px).
-const MONSTERS := {"draugr": 80, "frost_jotunn": 160}
+## id quái → hệ số phóng NGUYÊN (ô gốc 192px). 2 = mỗi pixel thành 2×2.
+const MONSTERS := {"draugr": 1, "frost_jotunn": 2}
 ## Cột trong sheet quái: [animation, cột đầu, số khung, fps, lặp]
 const MONSTER_ANIMS := [
 	["idle", 0, 2, 2.5, true],
@@ -43,7 +45,7 @@ const MONSTER_ANIMS := [
 const MONSTER_COLUMNS := 10
 
 const ITEMS := ["viking_axe", "rune_sword", "round_shield", "rune_stone", "health_potion", "mana_potion", "gold_coins"]
-const ICON_SIZE := 24
+const ICON_SIZE := 32
 
 
 func _initialize() -> void:
@@ -51,14 +53,14 @@ func _initialize() -> void:
 	if "--images" in args:
 		_hero_images()
 		for id: String in MONSTERS:
-			_monster_sheet(id, MONSTERS[id])
+			_monster_sheet(id, 192 * MONSTERS[id])
 		for id: String in ITEMS:
 			_item_icon(id)
 		print("[ART] Xong bước 1 (ảnh). Chạy --import rồi --frames.")
 	elif "--frames" in args:
 		_hero_frames()
 		for id: String in MONSTERS:
-			_monster_frames(id, MONSTERS[id])
+			_monster_frames(id, 192 * MONSTERS[id])
 		print("[ART] Xong bước 2 (SpriteFrames).")
 	else:
 		print("[ART] Thiếu lệnh: --images | --frames")
@@ -71,9 +73,9 @@ func _hero_images() -> void:
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(OUT_HERO))
 	for a: Array in HERO_ANIMS:
 		var img := _load(SRC.path_join("norse_warrior/%s.png" % a[0]))
-		img = _downscale(img, HERO_SCALE)
+		img = _rescale(img, HERO_SCALE)
 		img.save_png(ProjectSettings.globalize_path(OUT_HERO.path_join("norse_warrior_%s.png" % a[1])))
-	var idle := _load(ProjectSettings.globalize_path(OUT_HERO.path_join("norse_warrior_idle.png")))
+	var idle := _load(OUT_HERO.path_join("norse_warrior_idle.png"))
 	var cell := int(192 * HERO_SCALE)
 	_print_feet("norse_warrior", idle.get_region(Rect2i(0, 0, cell, cell)), cell)
 
@@ -100,33 +102,31 @@ func _hero_frames() -> void:
 # ---------------------------------------------------------------- quái
 
 func _monster_sheet(id: String, cell: int) -> void:
+	var factor := cell / 192
 	var out := Image.create_empty(cell * MONSTER_COLUMNS, cell * DIRS.size(), false, Image.FORMAT_RGBA8)
 	for row in DIRS.size():
 		var dir: String = DIRS[row]
-		var base := _downscale(_load(SRC.path_join("%s/%s.png" % [id, MONSTER_FILES[dir]])), cell / 192.0)
+		var base := _load(SRC.path_join("%s/%s.png" % [id, MONSTER_FILES[dir]]))
 		var feet := _feet_y(base)
+		var body := base.get_used_rect()
+		# thở: phần trên ngực (từ đây lên) hạ 1px
+		var chest := body.position.y + int(body.size.y * 0.55)
 		var f := _dir_vector(dir)
-		var s := cell / 96.0  # biên độ chuyển động theo cỡ quái
 		var lean := signf(f.x)
+		# [nghiêng (px lệch ở đỉnh đầu), dời x, dời y, thở]
 		var poses := [
-			# idle: đứng / thở ra (nén nhẹ)
-			[1.0, 1.0, 0.0, 0.0, 0.0],
-			[1.02, 0.975, 0.0, 0.0, 0.0],
-			# run: nhún 4 nhịp, người đổ về hướng chạy
-			[0.98, 1.03, 0.07 * lean, 0.0, -2.0 * s],
-			[1.03, 0.96, 0.04 * lean, 0.0, 0.0],
-			[0.98, 1.03, 0.07 * lean, 0.0, -2.0 * s],
-			[1.03, 0.96, 0.10 * lean, 0.0, 0.0],
-			# attack: lấy đà (ngả ra sau) → vung (lao tới, nén) → thu về
-			[0.97, 1.06, -0.14 * lean, -f.x * 2.0 * s, -f.y * 1.5 * s],
-			[1.06, 0.93, 0.22 * lean, f.x * 6.0 * s, f.y * 4.0 * s],
-			[1.02, 0.98, 0.08 * lean, f.x * 2.0 * s, f.y * 1.5 * s],
-			# hurt: bật ngửa
-			[0.98, 1.0, -0.12 * lean - 0.0, -f.x * 3.0 * s, -f.y * 2.0 * s],
+			[0, 0, 0, false], [0, 0, 0, true],                                      # idle
+			[3 * lean, 0, -2, false], [2 * lean, 0, 0, true],                        # run
+			[3 * lean, 0, -2, false], [4 * lean, 0, 0, true],
+			[-5 * lean, -roundi(f.x * 3), -roundi(f.y * 2), false],                  # attack: lấy đà
+			[8 * lean, roundi(f.x * 9), roundi(f.y * 6), true],                      #         vung
+			[3 * lean, roundi(f.x * 3), roundi(f.y * 2), false],                     #         thu về
+			[-4 * lean, -roundi(f.x * 5), -roundi(f.y * 3), false],                  # hurt
 		]
 		for col in poses.size():
 			var p: Array = poses[col]
-			var frame := _pose(base, Vector2(cell / 2.0, feet), p[0], p[1], p[2], Vector2(p[3], p[4]))
+			var frame := _shift_pose(base, feet, body.size.y, int(p[0]), Vector2i(int(p[1]), int(p[2])), chest if p[3] else -1)
+			frame = _rescale(frame, factor)
 			out.blit_rect(frame, Rect2i(0, 0, cell, cell), Vector2i(col * cell, row * cell))
 	var dir_path := OUT_ENEMY.path_join(id)
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(dir_path))
@@ -147,6 +147,28 @@ func _monster_frames(id: String, cell: int) -> void:
 			for i in a[2]:
 				frames.add_frame(anim, _atlas(tex, Rect2((a[1] + i) * cell, row * cell, cell, cell)))
 	_save(frames, OUT_ENEMY.path_join("%s/%s_frames.tres" % [id, id]))
+
+
+## Tạo dáng chỉ bằng dịch NGUYÊN pixel (không nội suy → giữ nét pixel art):
+## nghiêng = mỗi hàng lệch ngang tỉ lệ độ cao trên chân (đỉnh đầu lệch [param lean_px]); [param move] dời cả hình;
+## [param breathe_row] >= 0 → mọi hàng phía trên hạ 1px (ngực xẹp xuống khi thở ra).
+func _shift_pose(src: Image, feet: int, height: int, lean_px: int, move: Vector2i, breathe_row: int) -> Image:
+	var w := src.get_width()
+	var h := src.get_height()
+	var out := Image.create_empty(w, h, false, Image.FORMAT_RGBA8)
+	for oy in h:
+		var sy := oy - move.y
+		if breathe_row >= 0 and sy <= breathe_row:
+			sy -= 1
+		if sy < 0 or sy >= h:
+			continue
+		var rise := clampf(float(feet - sy) / maxf(1.0, height), 0.0, 1.0)
+		var dx := move.x + roundi(lean_px * rise)
+		for ox in w:
+			var sx := ox - dx
+			if sx >= 0 and sx < w:
+				out.set_pixel(ox, oy, src.get_pixel(sx, sy))
+	return out
 
 
 ## Biến dạng ảnh quanh điểm chân [param pivot]: co giãn (sx, sy), nghiêng (đầu lệch theo shear × chiều cao), dời [param move].
@@ -241,6 +263,17 @@ func _load(path: String) -> Image:
 	var img := Image.load_from_file(ProjectSettings.globalize_path(path))
 	img.convert(Image.FORMAT_RGBA8)
 	return img
+
+
+## Đổi cỡ: 1 = giữ nguyên; số nguyên > 1 = phóng to từng pixel (nearest); khác = thu nhỏ Lanczos (chỉ dùng cho icon).
+func _rescale(img: Image, factor: float) -> Image:
+	if is_equal_approx(factor, 1.0):
+		return img.duplicate() as Image
+	if factor > 1.0 and is_equal_approx(factor, roundf(factor)):
+		var out := img.duplicate() as Image
+		out.resize(img.get_width() * int(factor), img.get_height() * int(factor), Image.INTERPOLATE_NEAREST)
+		return out
+	return _downscale(img, factor)
 
 
 ## Thu nhỏ Lanczos trên màu đã nhân alpha (không viền đen), rồi làm sắc viền: alpha < 0.5 → trong suốt, còn lại đặc.

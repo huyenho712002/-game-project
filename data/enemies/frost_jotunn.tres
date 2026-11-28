@@ -18,8 +18,9 @@
 [sub_resource type="Resource" id="stats"]
 script = ExtResource("2")
 max_hp = 1100.0
-move_speed = 34.0
+move_speed = 50.0
 armor = 3.0
+skill_size = 1.0
 
 [sub_resource type="Resource" id="phase_1"]
 script = ExtResource("9")
@@ -60,12 +61,12 @@ tier = "boss"
 base_stats = SubResource("stats")
 exp_reward = 60
 sprite_frames = ExtResource("3")
-sprite_offset = Vector2(0, -62)
-shadow_scale = 4.0
-body_radius = 18.0
-hurtbox_size = Vector2(52, 92)
+sprite_offset = Vector2(0, -148)
+shadow_scale = 9.0
+body_radius = 40.0
+hurtbox_size = Vector2(110, 210)
 contact_damage = 20.0
-contact_knockback = 220.0
+contact_knockback = 320.0
 brain_scene = ExtResource("4")
 skills = Array[ExtResource("5")]([ExtResource("6"), ExtResource("7"), ExtResource("8")])
 loot_table = Array[ExtResource("11")]([ExtResource("13"), ExtResource("14")])

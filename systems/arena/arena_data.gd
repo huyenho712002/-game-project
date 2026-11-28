@@ -21,6 +21,10 @@ extends Resource
 @export var backdrop_scene: PackedScene
 ## Vùng đi được bên trong bức tranh (px): tường bao, quái sinh trong vùng này. Rỗng = cả [member size].
 @export var walk_area := Rect2i()
+## 2.5D: cỡ nhân vật/quái khi đứng ở mép XA (trên cùng) vùng đi được, mép gần = 1. 0.82 = xa nhỏ hơn 18%. 1 = tắt.
+@export_range(0.5, 1.0) var depth_scale_far := 1.0
+## Độ sáng đèn quanh người chơi (1 = như cũ). Bản đồ sáng (tuyết) nên giảm để không loá trắng.
+@export_range(0.0, 2.0) var player_light := 1.0
 
 @export_group("Props")
 ## Vật thể đặt sẵn trong sân: thùng, bẫy, NPC... (PropPlacement).

@@ -13,7 +13,7 @@ const DEFAULTS := {
 	MASTER_VOLUME: 0.8,
 	MUSIC_VOLUME: 0.7,
 	SFX_VOLUME: 0.8,
-	FULLSCREEN: false,
+	FULLSCREEN: true,  # 1920×1080 = đúng ×2 của 960×540 → pixel sắc nét
 	SCREEN_SHAKE: true,
 }
 

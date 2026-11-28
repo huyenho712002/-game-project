@@ -49,6 +49,17 @@ func _spawn_props() -> void:
 		add_entity(node, placement.position)
 
 
+## 2.5D: ai có hàm công khai set_depth_scale(s) (Player, Enemy) được thu nhỏ dần khi đi lên phía xa.
+func _process(_delta: float) -> void:
+	if data == null or is_equal_approx(data.depth_scale_far, 1.0):
+		return
+	var b := get_bounds()
+	for child in _entities.get_children():
+		if child.has_method(&"set_depth_scale"):
+			var t := clampf(inverse_lerp(b.position.y, b.end.y, (child as Node2D).position.y), 0.0, 1.0)
+			child.call(&"set_depth_scale", lerpf(data.depth_scale_far, 1.0, t))
+
+
 func start(first_wave: int = 0) -> void:
 	_spawner.start(first_wave)
 
@@ -57,6 +68,8 @@ func start(first_wave: int = 0) -> void:
 func add_entity(node: Node2D, at: Vector2) -> void:
 	node.position = at
 	_entities.add_child(node)
+	if node.has_method(&"set_light_scale"):
+		node.call(&"set_light_scale", data.player_light)
 
 
 ## Vùng đi được (người chơi, quái, vật phẩm).

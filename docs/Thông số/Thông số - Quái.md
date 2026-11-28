@@ -65,12 +65,12 @@ Quái không chí mạng (0%) trừ khi đặt Tỉ lệ chí mạng. Đợt qu�
 | Tên hiển thị | Draugr |  | `display_name` |
 | Hạng | normal | chọn: small, normal, elite, mini_boss, boss | `tier` |
 | Máu tối đa | 40 |  | `base_stats/max_hp` |
-| Tốc độ chạy | 48 | px/giây | `base_stats/move_speed` |
+| Tốc độ chạy | 70 | px/giây | `base_stats/move_speed` |
 | Sức tấn công | 0 | dùng cho kỹ năng của quái | `base_stats/attack_power` |
 | Giáp | 1 | trừ thẳng vào mỗi đòn nhận | `base_stats/armor` |
 | EXP rơi ra | 3 |  | `exp_reward` |
 | Sát thương chạm | 9 |  | `contact_damage` |
-| Đẩy lùi khi chạm | 70 | px/giây | `contact_knockback` |
+| Đẩy lùi khi chạm | 110 | px/giây | `contact_knockback` |
 | Tỉ lệ rơi trang bị | 0.04 | 0.3 = 30% | `loot_chance` |
 | Có thể rơi | Kiếm Rune, Khiên tròn | *(chỉ xem)* |  |
 
@@ -145,12 +145,12 @@ Quái không chí mạng (0%) trừ khi đặt Tỉ lệ chí mạng. Đợt qu�
 | Tên hiển thị | Thủ lĩnh Draugr |  | `display_name` |
 | Hạng | elite | chọn: small, normal, elite, mini_boss, boss | `tier` |
 | Máu tối đa | 240 |  | `base_stats/max_hp` |
-| Tốc độ chạy | 44 | px/giây | `base_stats/move_speed` |
+| Tốc độ chạy | 64 | px/giây | `base_stats/move_speed` |
 | Sức tấn công | 0 | dùng cho kỹ năng của quái | `base_stats/attack_power` |
 | Giáp | 3 | trừ thẳng vào mỗi đòn nhận | `base_stats/armor` |
 | EXP rơi ra | 15 |  | `exp_reward` |
 | Sát thương chạm | 16 |  | `contact_damage` |
-| Đẩy lùi khi chạm | 140 | px/giây | `contact_knockback` |
+| Đẩy lùi khi chạm | 220 | px/giây | `contact_knockback` |
 | Tỉ lệ rơi trang bị | 1 | 0.3 = 30% | `loot_chance` |
 | Có thể rơi | Kiếm Rune, Khiên tròn | *(chỉ xem)* |  |
 
@@ -203,12 +203,12 @@ Quái không chí mạng (0%) trừ khi đặt Tỉ lệ chí mạng. Đợt qu�
 | Tên hiển thị | Jötunn Băng |  | `display_name` |
 | Hạng | boss | chọn: small, normal, elite, mini_boss, boss | `tier` |
 | Máu tối đa | 1100 |  | `base_stats/max_hp` |
-| Tốc độ chạy | 34 | px/giây | `base_stats/move_speed` |
+| Tốc độ chạy | 50 | px/giây | `base_stats/move_speed` |
 | Sức tấn công | 10 | dùng cho kỹ năng của quái | `base_stats/attack_power` |
 | Giáp | 3 | trừ thẳng vào mỗi đòn nhận | `base_stats/armor` |
 | EXP rơi ra | 60 |  | `exp_reward` |
 | Sát thương chạm | 20 |  | `contact_damage` |
-| Đẩy lùi khi chạm | 220 | px/giây | `contact_knockback` |
+| Đẩy lùi khi chạm | 320 | px/giây | `contact_knockback` |
 | Tỉ lệ rơi trang bị | 1 | 0.3 = 30% | `loot_chance` |
 | Kỹ năng | Nện băng, Vòng mảnh băng, Vòng băng | *(chỉ xem)* |  |
 | Có thể rơi | Kiếm Rune, Khiên tròn | *(chỉ xem)* |  |
