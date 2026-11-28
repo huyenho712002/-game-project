@@ -67,6 +67,8 @@ func _initialize() -> void:
 	_save(_vignette(), "vignette")
 	_fonts()
 	_shadow()
+	_slash_arc("res://assets/sprites/vfx/slash_arc.png", [Color8(244, 251, 255), Color8(160, 230, 255), Color8(60, 150, 215), Color8(30, 80, 150)])
+	_slash_arc("res://assets/sprites/vfx/fire_arc.png", [Color8(255, 250, 210), Color8(255, 200, 80), Color8(235, 110, 30), Color8(150, 40, 20)])
 	print("[UI] Xong — assets/ui/norse/")
 	quit()
 
@@ -234,6 +236,38 @@ func _vignette() -> Image:
 			a = floorf(a * a * 6.0) / 6.0 * 0.75  # bậc thang kiểu pixel
 			img.set_pixel(x, y, Color(0.02, 0.025, 0.05, a))
 	return img
+
+
+## Vệt chém 48×48 (gốc như ảnh cũ: offset (-8,-24), cong về bên phải): trăng lưỡi liềm 4 tông, nét sắc,
+## mép ngoài sáng nhất, đuôi phía trong mờ dần theo bậc (không mờ nhoè).
+func _slash_arc(path: String, tones: Array) -> void:
+	var s := 48
+	var img := _img(s, s)
+	var outer_c := Vector2(4, 24)
+	var inner_c := Vector2(-3, 24)
+	for y in range(3, s - 3):
+		for x in s:
+			var p := Vector2(x + 0.5, y + 0.5)
+			var d_out := 31.0 - p.distance_to(outer_c)
+			var d_in := p.distance_to(inner_c) - 29.0
+			if d_out < 0.0 or d_in < 0.0:
+				continue
+			var tip := absf(y - 24.0) / 21.0  # 0 ở giữa, 1 ở mũi
+			if d_out > 7.0 * (1.0 - tip * tip) + 0.8:
+				continue
+			var c: Color = tones[3]
+			var a := 0.55
+			if d_out < 1.3:
+				c = tones[0]
+				a = 1.0
+			elif d_out < 2.8:
+				c = tones[1]
+				a = 1.0
+			elif d_out < 4.6:
+				c = tones[2]
+				a = 0.85
+			img.set_pixel(x, y, Color(c, a))
+	img.save_png(ProjectSettings.globalize_path(path))
 
 
 ## Bóng dưới chân (assets/sprites/shared/shadow.png, giữ cỡ 16×6 cũ): elip đậm ở giữa, mờ dần ra mép.

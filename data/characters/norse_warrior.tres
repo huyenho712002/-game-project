@@ -20,7 +20,7 @@ armor = 1.0
 attack_speed = 1.0
 crit_chance = 0.05
 crit_damage = 1.5
-skill_size = 0.8
+skill_size = 1.0
 
 [resource]
 script = ExtResource("1")
@@ -28,7 +28,7 @@ id = &"norse_warrior"
 display_name = "Chiến binh Bắc Âu"
 description = "Rìu Viking, áo lông, máu trâu. Nện đất (K), Vòng băng (L) làm chậm rồi Chém lửa (I) để gây TAN CHẢY."
 sprite_frames = ExtResource("3")
-sprite_offset = Vector2(0, -74)
+sprite_offset = Vector2(0, -73)
 cast_offset = Vector2(0, -46)
 hurtbox_size = Vector2(30, 80)
 base_stats = SubResource("stats")

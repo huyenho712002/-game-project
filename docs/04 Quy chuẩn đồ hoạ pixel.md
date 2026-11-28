@@ -15,7 +15,8 @@ Tổng hợp từ canvas *Tool tạo hình ảnh pixel* + thông số đang dùn
 ## Độ phân giải
 | Mục | Giá trị |
 |---|---|
-| Khung hình game (viewport) | **640 × 360** |
+| Khung hình game (viewport) | **960 × 540** (toàn màn hình 1920×1080 = đúng ×2; chỉ phóng số nguyên, lọc Nearest) |
+| Art từ gói `game_assets.zip` | **giữ nguyên pixel**: nhân vật/quái ô 192px (chân y=169), boss lớn = `sprite_scale` 2.0 (số nguyên). KHÔNG thu nhỏ (làm nhoè) |
 | Phóng to | số nguyên ×2 (1280×720), ×3 (**1920×1080**) |
 | Lọc ảnh | Nearest (giữ cạnh pixel sắc nét) |
 | Ô sàn | 32 × 32 |

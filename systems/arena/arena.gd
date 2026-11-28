@@ -26,7 +26,8 @@ func setup(arena_data: ArenaData) -> void:
 	data = arena_data
 	_ambient.color = data.ambient_color
 	if data.backdrop_scene:
-		var backdrop := data.backdrop_scene.instantiate()
+		var backdrop := data.backdrop_scene.instantiate() as Node2D
+		backdrop.modulate = data.scenery_tint
 		add_child(backdrop)
 		move_child(backdrop, _floor.get_index())
 		_floor.visible = false
@@ -46,6 +47,7 @@ func _spawn_props() -> void:
 		var node := placement.scene.instantiate() as Node2D
 		if placement.data and "data" in node:
 			node.set(&"data", placement.data)
+		node.modulate = data.scenery_tint
 		add_entity(node, placement.position)
 
 

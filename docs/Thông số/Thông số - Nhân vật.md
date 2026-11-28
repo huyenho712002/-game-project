@@ -23,7 +23,7 @@ tags: [thong-so, tu-dong]
 | Tốc đánh | 1 | 1 = thường; 1.5 = đánh thường hồi nhanh hơn 50% | `base_stats/attack_speed` |
 | Tỉ lệ chí mạng | 0.05 | 0.05 = 5% | `base_stats/crit_chance` |
 | Sát thương chí mạng | 1.5 | 1.5 = 150% sát thương | `base_stats/crit_damage` |
-| Cỡ kỹ năng | 0.8 | 0.4 = mọi đòn/kỹ năng to hơn 40% | `base_stats/skill_size` |
+| Cỡ kỹ năng | 1 | 0.4 = mọi đòn/kỹ năng to hơn 40% | `base_stats/skill_size` |
 | Bất tử sau khi trúng đòn | 0.5 | giây | `invincibility_time` |
 | Gia tốc | 2000 | px/giây² — cao = bẻ lái gắt | `acceleration` |
 | Lướt: tốc độ | 480 | px/giây | `dash_speed` |

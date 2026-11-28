@@ -152,7 +152,7 @@ Quái không chí mạng (0%) trừ khi đặt Tỉ lệ chí mạng. Đợt qu�
 | Sát thương chạm | 16 |  | `contact_damage` |
 | Đẩy lùi khi chạm | 220 | px/giây | `contact_knockback` |
 | Tỉ lệ rơi trang bị | 1 | 0.3 = 30% | `loot_chance` |
-| Có thể rơi | Kiếm Rune, Khiên tròn | *(chỉ xem)* |  |
+| Có thể rơi | Kiếm Rune, Khiên tròn, Mũ sừng | *(chỉ xem)* |  |
 
 ## Chúa tể Tro tàn · `ash_lord`
 
@@ -211,7 +211,7 @@ Quái không chí mạng (0%) trừ khi đặt Tỉ lệ chí mạng. Đợt qu�
 | Đẩy lùi khi chạm | 320 | px/giây | `contact_knockback` |
 | Tỉ lệ rơi trang bị | 1 | 0.3 = 30% | `loot_chance` |
 | Kỹ năng | Nện băng, Vòng mảnh băng, Vòng băng | *(chỉ xem)* |  |
-| Có thể rơi | Kiếm Rune, Khiên tròn | *(chỉ xem)* |  |
+| Có thể rơi | Kiếm Rune, Bùa Mjölnir | *(chỉ xem)* |  |
 | Luôn rơi | Đá Rune Băng | *(chỉ xem)* |  |
 | Pha 1 · Tên pha | Thức giấc |  | `phases/0/display_name` |
 | Pha 1 · Bắt đầu khi máu còn | 1 | 0.5 = 50% | `phases/0/hp_ratio` |

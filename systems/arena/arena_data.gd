@@ -25,6 +25,9 @@ extends Resource
 @export_range(0.5, 1.0) var depth_scale_far := 1.0
 ## Độ sáng đèn quanh người chơi (1 = như cũ). Bản đồ sáng (tuyết) nên giảm để không loá trắng.
 @export_range(0.0, 2.0) var player_light := 1.0
+## Nhuộm hình nền + vật trang trí (ban đêm: tối xanh). Nhân vật KHÔNG bị nhuộm → nổi bật trên nền.
+## Dùng kèm ambient_color sáng (gần trắng). Trắng = không nhuộm.
+@export var scenery_tint := Color.WHITE
 
 @export_group("Props")
 ## Vật thể đặt sẵn trong sân: thùng, bẫy, NPC... (PropPlacement).

@@ -21,6 +21,9 @@ const MOVING_THRESHOLD := 5.0
 
 ## Hành động một lần (attack, hurt...) đang chạy — chặn idle/run đến khi xong.
 var _locked := false
+## Hành động đang phát (idle/run/attack...) — đổi HƯỚNG trong cùng hành động thì giữ nguyên khung đang chạy,
+## không quay về khung 0 (quái đuổi theo đổi hướng liên tục sẽ bị "đứng hình" nếu reset).
+var _action := &""
 
 
 func _ready() -> void:
@@ -48,7 +51,13 @@ func _play(action: StringName, facing: Vector2) -> bool:
 		return false
 	sprite.flip_h = resolved["flip"]
 	if sprite.animation != resolved["name"] or not sprite.is_playing():
+		var same_action := action == _action and sprite.is_playing()
+		var frame := sprite.frame
+		var progress := sprite.frame_progress
 		sprite.play(resolved["name"])
+		if same_action:
+			sprite.set_frame_and_progress(mini(frame, sprite.sprite_frames.get_frame_count(sprite.animation) - 1), progress)
+	_action = action
 	return true
 
 

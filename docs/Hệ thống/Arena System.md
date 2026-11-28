@@ -27,6 +27,7 @@ thu-muc: systems/arena/
 
 ## Bản đồ có hình nền vẽ sẵn
 `ArenaData.backdrop_scene` (vd. `assets/maps/norse_ruins/norse_ruins.tscn`) → bỏ sàn lặp + viền; `size` = cỡ bức tranh; `walk_area` = vùng đi được (tường bao quanh vùng này, quái sinh trong đó). Lớp tiền cảnh `z_index` 50 (che nhân vật), lớp nền `z_index` -100.
+2.5D / ánh sáng (ArenaData): `depth_scale_far` (nhỏ dần về phía xa, 1 = tắt — giữ 1 để pixel sắc), `player_light` (độ sáng đèn quanh người chơi), `scenery_tint` (nhuộm nền + vật trang trí; nhân vật không bị nhuộm → dùng kèm `ambient_color` sáng).
 Thêm bản đồ mới: tạo scene hình nền giống norse_ruins.tscn + 1 file `data/arenas/<id>.tres` + thêm vào `data/catalog.tres`.
 
 ## Đấu trường có sẵn

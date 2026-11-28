@@ -29,11 +29,13 @@ Bản đồ đầu tiên dùng art thật ngoài `D:\Project Game` (hình nền,
 - Kiếm Rune +9 công +8% chí mạng · Khiên tròn +3 giáp +25 máu · Đá Rune Băng +25% sát thương chí mạng
 - Vùng đi được: `walk_area = Rect2i(100, 345, 760, 160)` trong ảnh 960×540
 
-## Art
-- Nguồn gốc giữ trong `art_source/norse/` (Godot bỏ qua). Chuyển đổi: `tools/art_import/norse_import.gd` (đọc đầu file).
-- Quái chỉ có 1 ảnh/hướng → công cụ tự sinh khung thở / chạy nhún / vung đòn / trúng đòn bằng nghiêng–nén ảnh.
-  Có sheet animation thật → thay ảnh, chạy lại công cụ, không sửa code.
-- Bình máu, bình mana, túi vàng đã có icon (`assets/sprites/items/norse/`) nhưng **chưa dùng** (chưa có mana / tiền).
+## Art (gói `D:\Project Game\game_assets.zip`)
+- Nhập / cập nhật: `Godot --headless --path . -s res://tools/art_import/import_game_assets.gd -- "D:/Project Game/game_assets.zip"` rồi `--import`.
+  Tải bản zip mới → chạy lại là xong (ghi đè ảnh cùng tên), không sửa code.
+- Nhân vật + quái: animation thật 8 hướng (idle, run/walk, attack, hurt, death), ô 192px, **giữ nguyên pixel**. Jötunn phóng ×2 (`sprite_scale = 2`).
+- Nền: 5 lớp pixel art (2×2 điểm ảnh / pixel), scene game `assets/maps/norse_ruins/norse_ruins.tscn` thêm đèn (lò lửa, rune, hồ băng), vignette, tuyết.
+- Vật trang trí (`assets/props/norse/`): thông tuyết, cột đổ, cờ chiến, đuốc lửa/đuốc băng (có đèn, `lit/`), thùng gỗ, cây chết, cây phát sáng — đặt trong `data/arenas/norse_ruins.tres › props`, xếp trước/sau nhân vật theo y.
+- Icon 48px: rìu, kiếm rune, khiên, đá rune, mũ sừng, bùa Mjölnir **đang dùng**; bình máu/mana, vàng, chìa sắt, cuộn giấy cổ, thịt nướng, rương báu **chưa dùng** (chưa có túi đồ tiêu hao / tiền / rương).
 
 ## Hệ thống liên quan
 - [[Arena System]] (hình nền vẽ sẵn, vùng đi được, điều kiện mở bằng vật phẩm)

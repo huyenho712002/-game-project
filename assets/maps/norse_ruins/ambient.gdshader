@@ -37,6 +37,12 @@ float fbm(vec2 p) {
 	return v;
 }
 
+varying vec4 v_modulate;
+
+void vertex() {
+	v_modulate = COLOR;  // màu nhuộm (modulate) của node
+}
+
 void fragment() {
 	vec2 uv = (floor(UV / TEXTURE_PIXEL_SIZE) + 0.5) * TEXTURE_PIXEL_SIZE;
 	vec4 base = texture(TEXTURE, uv);
@@ -60,5 +66,5 @@ void fragment() {
 	col += vec3(0.60, 0.70, 1.0) * lightning;
 
 	col = floor(col * levels + 0.5) / levels;
-	COLOR = vec4(col, base.a);
+	COLOR = vec4(col, base.a) * v_modulate;  // giữ modulate (ArenaData.scenery_tint nhuộm đêm cho nền)
 }
