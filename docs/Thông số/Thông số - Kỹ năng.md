@@ -313,6 +313,22 @@ Thông số hiếm (xuyên, nảy, số đạn...) chỉ hiện khi kỹ năng c
 
 ## Kỹ năng quái và boss
 
+### Chém rỉ sét · `draugr_cleave`
+
+%% res://data/skills/draugr_cleave.tres %%
+| Thông số | Giá trị | Giải thích | Mã |
+|---|---:|---|---|
+| Tên hiển thị | Chém rỉ sét |  | `display_name` |
+| Mô tả | Draugr vung kiếm rỉ chém ngang sau khi nhấp nháy báo trước. |  | `description` |
+| Hồi chiêu | 1.8 | giây | `cooldown` |
+| Sát thương gốc | 10 | sát thương = gốc + công × hệ số | `base_damage` |
+| Hệ số công | 0 | 1 = 100% sức tấn công | `power_ratio` |
+| Đẩy lùi | 170 | px/giây | `knockback` |
+| Nguyên tố | none | chọn: none, fire, ice, lightning | `element` |
+| Thời gian tồn tại | 0.18 | giây | `lifetime` |
+| Khoảng cách ra chiêu | 2 | px tính từ người | `spawn_distance` |
+| Dùng bởi | Draugr | *(chỉ xem)* |  |
+
 ### Tên xương · `bone_arrow`
 
 %% res://data/skills/bone_arrow.tres %%

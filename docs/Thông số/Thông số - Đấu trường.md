@@ -16,7 +16,7 @@ Mỗi đợt có thể gồm nhiều nhóm quái; quái sinh lần lượt theo 
 | Thông số | Giá trị | Giải thích | Mã |
 |---|---:|---|---|
 | Tên hiển thị | Tàn tích Bắc Âu |  | `display_name` |
-| Mô tả | Phế tích phủ tuyết dưới cực quang. Draugr thức dậy từ mộ — hạ Jötunn Băng để lấy Đá Rune Băng. |  | `description` |
+| Mô tả | Đi qua phế tích phủ tuyết dưới cực quang: dẹp từng toán Draugr chặn đường, cuối đường là Jötunn Băng giữ Đá Rune Băng. |  | `description` |
 | Nghỉ giữa các đợt | 3 | giây | `time_between_waves` |
 | Chờ nhặt đồ trước khi thắng | 3 | giây | `victory_delay` |
 | Quái sinh cách người tối thiểu | 300 | px | `min_spawn_distance` |
@@ -26,18 +26,21 @@ Mỗi đợt có thể gồm nhiều nhóm quái; quái sinh lần lượt theo 
 %% res://data/arenas/norse_ruins.tres %%
 | Thông số | Giá trị | Giải thích | Mã |
 |---|---:|---|---|
-| Đợt 1 · Draugr · Số lượng | 6 |  | `waves/0/entries/0/count` |
-| Đợt 1 · Draugr · Giãn cách sinh | 1 | giây | `waves/0/entries/0/spawn_interval` |
+| Đợt 1 · Draugr · Số lượng | 4 |  | `waves/0/entries/0/count` |
+| Đợt 1 · Draugr · Giãn cách sinh | 1.2 | giây | `waves/0/entries/0/spawn_interval` |
 | Đợt 1 · Draugr · Chờ trước khi sinh | 0 | giây | `waves/0/entries/0/start_delay` |
-| Đợt 2 · Draugr · Số lượng | 12 |  | `waves/1/entries/0/count` |
-| Đợt 2 · Draugr · Giãn cách sinh | 0.7 | giây | `waves/1/entries/0/spawn_interval` |
+| Đợt 2 · Draugr · Số lượng | 7 |  | `waves/1/entries/0/count` |
+| Đợt 2 · Draugr · Giãn cách sinh | 1 | giây | `waves/1/entries/0/spawn_interval` |
 | Đợt 2 · Draugr · Chờ trước khi sinh | 0 | giây | `waves/1/entries/0/start_delay` |
-| Đợt 2 · Thủ lĩnh Draugr · Số lượng | 1 |  | `waves/1/entries/1/count` |
-| Đợt 2 · Thủ lĩnh Draugr · Giãn cách sinh | 0.8 | giây | `waves/1/entries/1/spawn_interval` |
-| Đợt 2 · Thủ lĩnh Draugr · Chờ trước khi sinh | 5 | giây | `waves/1/entries/1/start_delay` |
-| Đợt 3 · Jötunn Băng · Số lượng | 1 |  | `waves/2/entries/0/count` |
-| Đợt 3 · Jötunn Băng · Giãn cách sinh | 0.8 | giây | `waves/2/entries/0/spawn_interval` |
-| Đợt 3 · Jötunn Băng · Chờ trước khi sinh | 0 | giây | `waves/2/entries/0/start_delay` |
+| Đợt 3 · Draugr · Số lượng | 5 |  | `waves/2/entries/0/count` |
+| Đợt 3 · Draugr · Giãn cách sinh | 1 | giây | `waves/2/entries/0/spawn_interval` |
+| Đợt 3 · Draugr · Chờ trước khi sinh | 0 | giây | `waves/2/entries/0/start_delay` |
+| Đợt 3 · Thủ lĩnh Draugr · Số lượng | 1 |  | `waves/2/entries/1/count` |
+| Đợt 3 · Thủ lĩnh Draugr · Giãn cách sinh | 0.8 | giây | `waves/2/entries/1/spawn_interval` |
+| Đợt 3 · Thủ lĩnh Draugr · Chờ trước khi sinh | 4 | giây | `waves/2/entries/1/start_delay` |
+| Đợt 4 · Jötunn Băng · Số lượng | 1 |  | `waves/3/entries/0/count` |
+| Đợt 4 · Jötunn Băng · Giãn cách sinh | 0.8 | giây | `waves/3/entries/0/spawn_interval` |
+| Đợt 4 · Jötunn Băng · Chờ trước khi sinh | 0 | giây | `waves/3/entries/0/start_delay` |
 
 ## Hầm mộ bị lãng quên · `arena_01`
 

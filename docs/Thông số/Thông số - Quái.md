@@ -69,9 +69,10 @@ Quái không chí mạng (0%) trừ khi đặt Tỉ lệ chí mạng. Đợt qu�
 | Sức tấn công | 0 | dùng cho kỹ năng của quái | `base_stats/attack_power` |
 | Giáp | 1 | trừ thẳng vào mỗi đòn nhận | `base_stats/armor` |
 | EXP rơi ra | 3 |  | `exp_reward` |
-| Sát thương chạm | 9 |  | `contact_damage` |
+| Sát thương chạm | 3 |  | `contact_damage` |
 | Đẩy lùi khi chạm | 110 | px/giây | `contact_knockback` |
 | Tỉ lệ rơi trang bị | 0.04 | 0.3 = 30% | `loot_chance` |
+| Kỹ năng | Chém rỉ sét | *(chỉ xem)* |  |
 | Có thể rơi | Kiếm Rune, Khiên tròn | *(chỉ xem)* |  |
 
 ## Quỷ đói · `ghoul`

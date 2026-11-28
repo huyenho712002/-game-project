@@ -20,14 +20,14 @@ func configure_hitbox(hitbox: HitboxComponent) -> void:
 	hitbox.element = StringName(context.skill.element)
 	hitbox.crit_chance = context.crit_chance
 	hitbox.crit_damage = context.crit_damage
-	hitbox.source = context.caster
+	hitbox.source = context.caster if is_instance_valid(context.caster) else null
 
 
 ## Gói sát thương cho các effect gây đòn trực tiếp (không qua HitboxComponent) — vd sét chuỗi.
 func make_damage_info(direction: Vector2) -> DamageInfo:
 	var info := DamageInfo.new()
 	info.amount = context.damage
-	info.source = context.caster
+	info.source = context.caster if is_instance_valid(context.caster) else null
 	info.direction = direction.normalized()
 	info.knockback = context.skill.knockback
 	info.statuses = context.skill.statuses

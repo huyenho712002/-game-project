@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://systems/skill/skill_data.gd" id="1"]
+[ext_resource type="PackedScene" path="res://systems/skill/effects/melee_slash.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://systems/vfx/particles/hit_spark.tscn" id="3"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/slash.wav" id="sound"]
+
+[resource]
+script = ExtResource("1")
+id = &"draugr_cleave"
+display_name = "Chém rỉ sét"
+description = "Draugr vung kiếm rỉ chém ngang sau khi nhấp nháy báo trước."
+cast_sound = ExtResource("sound")
+effect_scene = ExtResource("2")
+cooldown = 1.8
+base_damage = 10.0
+power_ratio = 0.0
+knockback = 170.0
+spawn_distance = 2.0
+lifetime = 0.18
+impact_vfx = ExtResource("3")

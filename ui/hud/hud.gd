@@ -17,6 +17,9 @@ const TOAST_TIME := 2.2
 @onready var _toast_box: Control = %ToastBox
 
 var _boss_title := ""
+## Màn cuộn ngang: mũi tên "TIẾN LÊN" nhấp nháy ở mép phải khi được đi tiếp.
+var _go_label: Label
+var _go_time := 0.0
 var _toast_tween: Tween
 
 
@@ -34,6 +37,22 @@ func _ready() -> void:
 	EventBus.player_equipment_changed.connect(_on_player_equipment_changed)
 	EventBus.toast_requested.connect(show_toast)
 	_wave_label.text = "CHUẨN BỊ"
+	EventBus.stage_gate_changed.connect(func(open: bool) -> void: _go_label.visible = open)
+	_go_label = Label.new()
+	_go_label.text = "TIẾN LÊN ➜"
+	_go_label.theme_type_variation = &"TitleLabel"
+	_go_label.add_theme_font_size_override("font_size", 32)
+	_go_label.set_anchors_and_offsets_preset(Control.PRESET_CENTER_RIGHT)
+	_go_label.offset_left = -190.0
+	_go_label.offset_right = -16.0
+	_go_label.visible = false
+	add_child(_go_label)
+
+
+func _process(delta: float) -> void:
+	if _go_label.visible:
+		_go_time += delta
+		_go_label.modulate.a = 0.45 + 0.55 * absf(sin(_go_time * 3.0))
 
 
 func show_toast(text: String) -> void:

@@ -13,7 +13,9 @@ uniform vec4 fog_color : source_color = vec4(0.70, 0.80, 0.95, 1.0);
 uniform float rune_strength = 0.55;
 uniform float torch_strength = 0.45;
 uniform float lightning = 0.0;           // set by lightning.gd
-uniform float levels = 24.0;             // posterize steps per channel
+uniform float levels = 24.0;
+// Màn cuộn ngang: bỏ lề px mỗi bên của ảnh (lề kéo giãn dành cho parallax) khi lặp soi gương. 0 = không lặp.
+uniform float tile_margin = 0.0;             // posterize steps per channel
 
 float hash(vec2 p) {
 	return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
@@ -45,7 +47,14 @@ void vertex() {
 
 void fragment() {
 	vec2 uv = (floor(UV / TEXTURE_PIXEL_SIZE) + 0.5) * TEXTURE_PIXEL_SIZE;
-	vec4 base = texture(TEXTURE, uv);
+	// Màn cuộn ngang: Sprite2D dùng region rộng hơn ảnh (UV.x > 1) → lặp ảnh kiểu soi gương (ảnh, ảnh lật, ảnh...)
+	// để chỗ nối liền mạch. tuv = toạ độ đã gập dùng để đọc ảnh + ảnh phát sáng; uv giữ nguyên cho hiệu ứng (cực quang, sương).
+	float tex_w = 1.0 / TEXTURE_PIXEL_SIZE.x;
+	float inner = tex_w - 2.0 * tile_margin;
+	float t_tile = (uv.x * tex_w - tile_margin) / inner;
+	float fold = 1.0 - abs(mod(t_tile, 2.0) - 1.0);
+	vec2 tuv = vec2((tile_margin + fold * inner) / tex_w, uv.y);
+	vec4 base = texture(TEXTURE, tuv);
 	vec3 col = base.rgb;
 	float t = TIME;
 
@@ -60,8 +69,8 @@ void fragment() {
 
 	float pulse = 0.55 + 0.45 * sin(t * 1.6 + uv.x * 23.0 + uv.y * 7.0);
 	float flicker = 0.55 + 0.45 * noise(vec2(t * 9.0, floor(uv.x * 60.0)));
-	col += vec3(0.30, 0.75, 1.0) * texture(glow_cold, uv).r * pulse * rune_strength;
-	col += vec3(1.0, 0.55, 0.20) * texture(glow_warm, uv).r * flicker * torch_strength;
+	col += vec3(0.30, 0.75, 1.0) * texture(glow_cold, tuv).r * pulse * rune_strength;
+	col += vec3(1.0, 0.55, 0.20) * texture(glow_warm, tuv).r * flicker * torch_strength;
 
 	col += vec3(0.60, 0.70, 1.0) * lightning;
 

@@ -67,6 +67,8 @@ signal wave_started(wave_number: int, total_waves: int)
 signal wave_cleared(wave_number: int)
 ## WaveSpawner -> Game
 signal arena_cleared
+## WaveSpawner (màn cuộn ngang) -> HUD: open = hết quái nhóm này, được đi tiếp sang phải ("TIẾN LÊN →")
+signal stage_gate_changed(open: bool)
 
 # ---------------------------------------------------------------- Skill
 ## SkillCasterComponent (của Player) -> HUD

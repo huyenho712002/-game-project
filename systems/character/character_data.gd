@@ -15,6 +15,9 @@ extends Resource
 @export var cast_offset := Vector2(0, -18)
 ## Vùng nhận đòn (rộng × cao, tính từ chân lên).
 @export var hurtbox_size := Vector2(14, 34)
+## Nhảy (phím Space): độ cao (px) + thời gian bay (giây). Đang bay = né đòn dưới đất. 0 = không nhảy.
+@export var jump_height := 0.0
+@export var jump_time := 0.55
 @export var base_stats: CharacterStats
 ## Gia tốc di chuyển (px/s²). Cao = phản hồi nhanh.
 @export var acceleration := 1400.0

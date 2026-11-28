@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://systems/enemy_ai/brains/brawler_brain.gd" id="1"]
+
+[node name="BrawlerBrain" type="Node"]
+script = ExtResource("1")

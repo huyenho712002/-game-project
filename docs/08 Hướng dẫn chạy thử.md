@@ -19,7 +19,8 @@ tags: [game, huong-dan]
 | Phím | Tác dụng |
 |---|---|
 | W A S D / mũi tên | Di chuyển 8 hướng |
-| J / Space / chuột trái | Đòn cơ bản (Chém) |
+| J / chuột trái | Đòn cơ bản (Chém) |
+| Space | Nhảy (bay qua đòn đánh dưới đất) — lớp có `jump_height` > 0 |
 | K / Q / chuột phải | Kỹ năng 1 (Băng tiễn — bắn xa, làm chậm, hồi 2s) |
 | L / E | Kỹ năng 2 |
 | I / C | Kỹ năng 3 |

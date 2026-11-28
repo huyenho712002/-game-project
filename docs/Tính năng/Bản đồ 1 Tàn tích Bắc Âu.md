@@ -13,6 +13,10 @@ Game chuyển sang **chinh phục từng bản đồ**: hạ quái → đánh bo
 Bản đồ đầu tiên dùng art thật ngoài `D:\Project Game` (hình nền, quái, vật phẩm, nhân vật Bắc Âu).
 
 ## Cách hoạt động
+- **Kiểu chơi: beat'em up cuộn ngang 2.5D** — đi từ trái sang phải qua 4 màn hình; đi lên/xuống trong dải đường; J chém, K/L/I kỹ năng, **Space nhảy** (bay qua đòn), Shift lướt.
+- 4 toán quái chặn đường (x = 480 / 1440 / 2400 / 3360): tới nơi thì màn hình khoá, quái tràn vào từ 2 bên; hạ hết → "TIẾN LÊN ➜".
+  Toán 1: 4 Draugr · Toán 2: 7 Draugr · Toán 3: 5 Draugr + Thủ lĩnh · Cuối đường: **Jötunn Băng** cạnh rương báu.
+- Draugr đi vào cùng hàng với bạn, **nhấp nháy rồi chém** → đi lệch hàng, nhảy hoặc lướt để né.
 - Menu → **Chơi** → chọn lớp (mặc định **Chiến binh Bắc Âu**) + **Bản đồ** → Vào trận.
 - **Bản đồ 1 — Tàn tích Bắc Âu**: hình nền vẽ sẵn nhiều lớp (cực quang, phế tích, hồ băng), tuyết rơi, sét xa, rune phát sáng.
   Chỉ đi trong dải tuyết phía dưới (tường vô hình); camera thấy cả phế tích phía trên. Lớp trời/núi trôi nhẹ khi chạy ngang (chiều sâu).

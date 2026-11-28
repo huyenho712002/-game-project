@@ -8,85 +8,168 @@
 [ext_resource type="Resource" path="res://data/enemies/draugr_chieftain.tres" id="chief"]
 [ext_resource type="Resource" path="res://data/enemies/frost_jotunn.tres" id="boss"]
 [ext_resource type="Script" path="res://systems/arena/prop_placement.gd" id="pp"]
-[ext_resource type="PackedScene" path="res://assets/props/norse/snowy_pine.tscn" id="prop_0"]
-[ext_resource type="PackedScene" path="res://assets/props/norse/broken_pillar.tscn" id="prop_1"]
-[ext_resource type="PackedScene" path="res://assets/props/norse/war_banner.tscn" id="prop_2"]
-[ext_resource type="PackedScene" path="res://assets/props/norse/lit/fire_torch_lit.tscn" id="prop_3"]
-[ext_resource type="PackedScene" path="res://assets/props/norse/lit/blue_torch_lit.tscn" id="prop_4"]
-[ext_resource type="PackedScene" path="res://assets/props/norse/wooden_barrel.tscn" id="prop_5"]
-[ext_resource type="PackedScene" path="res://assets/props/norse/glowing_plant.tscn" id="prop_6"]
-[ext_resource type="PackedScene" path="res://assets/props/norse/dead_tree.tscn" id="prop_7"]
+[ext_resource type="PackedScene" path="res://assets/props/norse/snowy_pine.tscn" id="p_pine"]
+[ext_resource type="PackedScene" path="res://assets/props/norse/broken_pillar.tscn" id="p_pillar"]
+[ext_resource type="PackedScene" path="res://assets/props/norse/lit/fire_torch_lit.tscn" id="p_ftorch"]
+[ext_resource type="PackedScene" path="res://assets/props/norse/lit/blue_torch_lit.tscn" id="p_btorch"]
+[ext_resource type="PackedScene" path="res://assets/props/norse/glowing_plant.tscn" id="p_plant"]
+[ext_resource type="PackedScene" path="res://assets/props/norse/war_banner.tscn" id="p_banner"]
+[ext_resource type="PackedScene" path="res://assets/props/norse/wooden_barrel.tscn" id="p_barrel"]
+[ext_resource type="PackedScene" path="res://assets/props/norse/dead_tree.tscn" id="p_deadtree"]
+[ext_resource type="PackedScene" path="res://assets/props/norse/rune_stone.tscn" id="p_rune"]
+[ext_resource type="PackedScene" path="res://assets/props/norse/treasure_chest.tscn" id="p_chest"]
 
 [sub_resource type="Resource" id="deco_0"]
 script = ExtResource("pp")
-scene = ExtResource("prop_0")
-position = Vector2(18, 352)
+scene = ExtResource("p_pine")
+position = Vector2(30, 352)
 
 [sub_resource type="Resource" id="deco_1"]
 script = ExtResource("pp")
-scene = ExtResource("prop_0")
-position = Vector2(948, 360)
+scene = ExtResource("p_pillar")
+position = Vector2(210, 340)
 
 [sub_resource type="Resource" id="deco_2"]
 script = ExtResource("pp")
-scene = ExtResource("prop_1")
-position = Vector2(150, 342)
+scene = ExtResource("p_ftorch")
+position = Vector2(420, 336)
 
 [sub_resource type="Resource" id="deco_3"]
 script = ExtResource("pp")
-scene = ExtResource("prop_2")
-position = Vector2(820, 340)
+scene = ExtResource("p_plant")
+position = Vector2(300, 522)
 
 [sub_resource type="Resource" id="deco_4"]
 script = ExtResource("pp")
-scene = ExtResource("prop_3")
-position = Vector2(330, 336)
+scene = ExtResource("p_btorch")
+position = Vector2(60, 506)
 
 [sub_resource type="Resource" id="deco_5"]
 script = ExtResource("pp")
-scene = ExtResource("prop_3")
-position = Vector2(640, 336)
+scene = ExtResource("p_banner")
+position = Vector2(780, 340)
 
 [sub_resource type="Resource" id="deco_6"]
 script = ExtResource("pp")
-scene = ExtResource("prop_4")
-position = Vector2(70, 506)
+scene = ExtResource("p_barrel")
+position = Vector2(900, 470)
 
 [sub_resource type="Resource" id="deco_7"]
 script = ExtResource("pp")
-scene = ExtResource("prop_5")
-position = Vector2(880, 440)
+scene = ExtResource("p_barrel")
+position = Vector2(925, 488)
 
 [sub_resource type="Resource" id="deco_8"]
 script = ExtResource("pp")
-scene = ExtResource("prop_5")
-position = Vector2(905, 458)
+scene = ExtResource("p_pine")
+position = Vector2(962, 338)
 
 [sub_resource type="Resource" id="deco_9"]
 script = ExtResource("pp")
-scene = ExtResource("prop_6")
-position = Vector2(230, 520)
+scene = ExtResource("p_ftorch")
+position = Vector2(1260, 336)
 
 [sub_resource type="Resource" id="deco_10"]
 script = ExtResource("pp")
-scene = ExtResource("prop_6")
-position = Vector2(700, 528)
+scene = ExtResource("p_deadtree")
+position = Vector2(1180, 535)
 
 [sub_resource type="Resource" id="deco_11"]
 script = ExtResource("pp")
-scene = ExtResource("prop_6")
-position = Vector2(520, 345)
+scene = ExtResource("p_plant")
+position = Vector2(1500, 345)
 
 [sub_resource type="Resource" id="deco_12"]
 script = ExtResource("pp")
-scene = ExtResource("prop_7")
-position = Vector2(935, 535)
+scene = ExtResource("p_pillar")
+position = Vector2(1650, 342)
+
+[sub_resource type="Resource" id="deco_13"]
+script = ExtResource("pp")
+scene = ExtResource("p_btorch")
+position = Vector2(1560, 508)
+
+[sub_resource type="Resource" id="deco_14"]
+script = ExtResource("pp")
+scene = ExtResource("p_pine")
+position = Vector2(1922, 338)
+
+[sub_resource type="Resource" id="deco_15"]
+script = ExtResource("pp")
+scene = ExtResource("p_rune")
+position = Vector2(2080, 345)
+
+[sub_resource type="Resource" id="deco_16"]
+script = ExtResource("pp")
+scene = ExtResource("p_ftorch")
+position = Vector2(2240, 336)
+
+[sub_resource type="Resource" id="deco_17"]
+script = ExtResource("pp")
+scene = ExtResource("p_barrel")
+position = Vector2(2300, 500)
+
+[sub_resource type="Resource" id="deco_18"]
+script = ExtResource("pp")
+scene = ExtResource("p_plant")
+position = Vector2(2150, 525)
+
+[sub_resource type="Resource" id="deco_19"]
+script = ExtResource("pp")
+scene = ExtResource("p_banner")
+position = Vector2(2620, 340)
+
+[sub_resource type="Resource" id="deco_20"]
+script = ExtResource("pp")
+scene = ExtResource("p_deadtree")
+position = Vector2(2760, 535)
+
+[sub_resource type="Resource" id="deco_21"]
+script = ExtResource("pp")
+scene = ExtResource("p_pine")
+position = Vector2(2882, 338)
+
+[sub_resource type="Resource" id="deco_22"]
+script = ExtResource("pp")
+scene = ExtResource("p_btorch")
+position = Vector2(2990, 508)
+
+[sub_resource type="Resource" id="deco_23"]
+script = ExtResource("pp")
+scene = ExtResource("p_ftorch")
+position = Vector2(3120, 336)
+
+[sub_resource type="Resource" id="deco_24"]
+script = ExtResource("pp")
+scene = ExtResource("p_ftorch")
+position = Vector2(3600, 336)
+
+[sub_resource type="Resource" id="deco_25"]
+script = ExtResource("pp")
+scene = ExtResource("p_rune")
+position = Vector2(3300, 342)
+
+[sub_resource type="Resource" id="deco_26"]
+script = ExtResource("pp")
+scene = ExtResource("p_banner")
+position = Vector2(3760, 345)
+
+[sub_resource type="Resource" id="deco_27"]
+script = ExtResource("pp")
+scene = ExtResource("p_pine")
+position = Vector2(3820, 360)
+
+[sub_resource type="Resource" id="deco_28"]
+script = ExtResource("pp")
+scene = ExtResource("p_chest")
+position = Vector2(3700, 470)
 
 [sub_resource type="Resource" id="w1_draugr"]
 script = ExtResource("3")
 enemy = ExtResource("draugr")
-count = 6
-spawn_interval = 1.0
+count = 4
+spawn_interval = 1.2
+start_delay = 0.0
 
 [sub_resource type="Resource" id="wave_1"]
 script = ExtResource("2")
@@ -95,42 +178,59 @@ entries = Array[ExtResource("3")]([SubResource("w1_draugr")])
 [sub_resource type="Resource" id="w2_draugr"]
 script = ExtResource("3")
 enemy = ExtResource("draugr")
-count = 12
-spawn_interval = 0.7
-
-[sub_resource type="Resource" id="w2_chief"]
-script = ExtResource("3")
-enemy = ExtResource("chief")
-count = 1
-start_delay = 5.0
+count = 7
+spawn_interval = 1.0
+start_delay = 0.0
 
 [sub_resource type="Resource" id="wave_2"]
 script = ExtResource("2")
-entries = Array[ExtResource("3")]([SubResource("w2_draugr"), SubResource("w2_chief")])
+entries = Array[ExtResource("3")]([SubResource("w2_draugr")])
 
-[sub_resource type="Resource" id="w3_boss"]
+[sub_resource type="Resource" id="w3_draugr"]
 script = ExtResource("3")
-enemy = ExtResource("boss")
+enemy = ExtResource("draugr")
+count = 5
+spawn_interval = 1.0
+start_delay = 0.0
+
+[sub_resource type="Resource" id="w3_chief"]
+script = ExtResource("3")
+enemy = ExtResource("chief")
 count = 1
+spawn_interval = 0.8
+start_delay = 4.0
 
 [sub_resource type="Resource" id="wave_3"]
 script = ExtResource("2")
-entries = Array[ExtResource("3")]([SubResource("w3_boss")])
+entries = Array[ExtResource("3")]([SubResource("w3_draugr"), SubResource("w3_chief")])
+
+[sub_resource type="Resource" id="w4_boss"]
+script = ExtResource("3")
+enemy = ExtResource("boss")
+count = 1
+spawn_interval = 0.8
+start_delay = 0.0
+
+[sub_resource type="Resource" id="wave_4"]
+script = ExtResource("2")
+entries = Array[ExtResource("3")]([SubResource("w4_boss")])
 
 [resource]
 script = ExtResource("1")
 id = &"norse_ruins"
 display_name = "Tàn tích Bắc Âu"
-description = "Phế tích phủ tuyết dưới cực quang. Draugr thức dậy từ mộ — hạ Jötunn Băng để lấy Đá Rune Băng."
-size = Vector2i(960, 540)
+description = "Đi qua phế tích phủ tuyết dưới cực quang: dẹp từng toán Draugr chặn đường, cuối đường là Jötunn Băng giữ Đá Rune Băng."
+size = Vector2i(3840, 540)
 ambient_color = Color(0.88, 0.9, 1, 1)
 scenery_tint = Color(0.6, 0.64, 0.84, 1)
 backdrop_scene = ExtResource("backdrop")
-props = Array[ExtResource("pp")]([SubResource("deco_0"), SubResource("deco_1"), SubResource("deco_2"), SubResource("deco_3"), SubResource("deco_4"), SubResource("deco_5"), SubResource("deco_6"), SubResource("deco_7"), SubResource("deco_8"), SubResource("deco_9"), SubResource("deco_10"), SubResource("deco_11"), SubResource("deco_12")])
-walk_area = Rect2i(60, 330, 840, 200)
+props = Array[ExtResource("pp")]([SubResource("deco_0"), SubResource("deco_1"), SubResource("deco_2"), SubResource("deco_3"), SubResource("deco_4"), SubResource("deco_5"), SubResource("deco_6"), SubResource("deco_7"), SubResource("deco_8"), SubResource("deco_9"), SubResource("deco_10"), SubResource("deco_11"), SubResource("deco_12"), SubResource("deco_13"), SubResource("deco_14"), SubResource("deco_15"), SubResource("deco_16"), SubResource("deco_17"), SubResource("deco_18"), SubResource("deco_19"), SubResource("deco_20"), SubResource("deco_21"), SubResource("deco_22"), SubResource("deco_23"), SubResource("deco_24"), SubResource("deco_25"), SubResource("deco_26"), SubResource("deco_27"), SubResource("deco_28")])
+waves = Array[ExtResource("2")]([SubResource("wave_1"), SubResource("wave_2"), SubResource("wave_3"), SubResource("wave_4")])
+walk_area = Rect2i(20, 330, 3800, 200)
+scroll_stage = true
+encounter_x = PackedFloat32Array(480, 1440, 2400, 3360)
 depth_scale_far = 1.0
 player_light = 0.3
-waves = Array[ExtResource("2")]([SubResource("wave_1"), SubResource("wave_2"), SubResource("wave_3")])
 time_between_waves = 3.0
 victory_delay = 3.0
 min_spawn_distance = 300.0

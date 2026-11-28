@@ -16,6 +16,11 @@ const BORDER_COLOR := Color(0.02, 0.015, 0.03)
 @onready var _spawner: WaveSpawner = $WaveSpawner
 
 var data: ArenaData
+## Màn cuộn ngang: mép trái camera đã đi tới (không lùi lại) + tâm màn hình đang khoá (-1 = không khoá).
+var _scroll_left := 0.0
+var _lock_center := -1.0
+var _view_width := 960.0
+var _limits := Rect2()
 
 
 func _ready() -> void:
@@ -63,7 +68,56 @@ func _process(_delta: float) -> void:
 
 
 func start(first_wave: int = 0) -> void:
+	_view_width = get_viewport_rect().size.x
+	if data.scroll_stage and first_wave > 0 and first_wave < data.encounter_x.size():
+		var player := get_tree().get_first_node_in_group(Groups.PLAYER) as Node2D
+		if player:
+			player.position.x = data.encounter_x[first_wave] - _view_width * 0.35
+			_scroll_left = clampf(player.position.x - _view_width / 2.0, 0.0, data.size.x - _view_width)
 	_spawner.start(first_wave)
+
+
+## Màn cuộn ngang: khoá màn hình quanh [param center_x] (WaveSpawner gọi khi bắt đầu đợt).
+func lock_screen(center_x: float) -> void:
+	_lock_center = clampf(center_x, _view_width / 2.0, data.size.x - _view_width / 2.0)
+
+
+## Mở khoá: được đi tiếp sang phải.
+func unlock_screen() -> void:
+	if _lock_center >= 0.0:
+		_scroll_left = maxf(_scroll_left, _lock_center - _view_width / 2.0)
+	_lock_center = -1.0
+
+
+## Khung đang nhìn thấy (màn cuộn ngang) — quái sinh ngay ngoài mép khung này.
+func get_view_rect() -> Rect2:
+	if not data.scroll_stage:
+		return get_camera_bounds()
+	var left := _lock_center - _view_width / 2.0 if _lock_center >= 0.0 else _scroll_left
+	return Rect2(left, 0.0, _view_width, data.size.y)
+
+
+func _physics_process(_delta: float) -> void:
+	if data == null or not data.scroll_stage:
+		return
+	var player := get_tree().get_first_node_in_group(Groups.PLAYER) as Node2D
+	if player == null:
+		return
+	var max_left := data.size.x - _view_width
+	_scroll_left = clampf(maxf(_scroll_left, player.position.x - _view_width / 2.0), 0.0, max_left)
+	var left := _scroll_left
+	var right := float(data.size.x)
+	if _lock_center >= 0.0:
+		left = _lock_center - _view_width / 2.0
+		right = _lock_center + _view_width / 2.0
+	var limits := Rect2(left, 0.0, right - left, data.size.y)
+	if limits != _limits:
+		_limits = limits
+		if player.has_method(&"set_camera_limits"):
+			player.call(&"set_camera_limits", limits, false)
+	# không cho đi ra khỏi khung đang xem (trái: không lùi; phải: khi đang khoá)
+	var margin := 24.0
+	player.position.x = clampf(player.position.x, left + margin, (right if _lock_center >= 0.0 else left + _view_width) - margin)
 
 
 ## Thêm nhân vật/quái vào lớp y-sort.
@@ -87,6 +141,9 @@ func get_camera_bounds() -> Rect2:
 
 
 func get_player_spawn_position() -> Vector2:
+	if data.scroll_stage:
+		var b := get_bounds()
+		return Vector2(b.position.x + 120.0, b.get_center().y)
 	return get_bounds().get_center()
 
 
