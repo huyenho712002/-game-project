@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://systems/skill/skill_data.gd" id="1"]
+[ext_resource type="PackedScene" path="res://systems/skill/effects/projectile.tscn" id="scene"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/frost.wav" id="sound"]
+[ext_resource type="Script" path="res://systems/status/status_effect_data.gd" id="st"]
+[ext_resource type="Resource" path="res://data/status/slow.tres" id="slow"]
+
+[resource]
+script = ExtResource("1")
+id = &"ice_shard_ring"
+display_name = "Vòng mảnh băng"
+description = "Jötunn bắn mảnh băng toả tròn."
+cast_sound = ExtResource("sound")
+effect_scene = ExtResource("scene")
+cooldown = 3.5
+base_damage = 8.0
+power_ratio = 0.0
+knockback = 50.0
+statuses = Array[ExtResource("st")]([ExtResource("slow")])
+element = "ice"
+spawn_distance = 10.0
+speed = 170.0
+max_distance = 640.0
+projectile_count = 10
+spread_degrees = 360.0

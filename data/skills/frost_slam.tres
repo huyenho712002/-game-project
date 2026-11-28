@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://systems/skill/skill_data.gd" id="1"]
+[ext_resource type="PackedScene" path="res://systems/skill/effects/area_blast.tscn" id="scene"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/slam.wav" id="sound"]
+[ext_resource type="Script" path="res://systems/status/status_effect_data.gd" id="st"]
+[ext_resource type="Resource" path="res://data/status/slow.tres" id="slow"]
+[ext_resource type="PackedScene" path="res://systems/vfx/particles/frost_burst.tscn" id="frost"]
+
+[resource]
+script = ExtResource("1")
+id = &"frost_slam"
+display_name = "Nện băng"
+description = "Jötunn nện gậy băng xuống chỗ người chơi sau khi báo trước, làm chậm."
+cast_sound = ExtResource("sound")
+effect_scene = ExtResource("scene")
+cooldown = 3.0
+base_damage = 16.0
+power_ratio = 0.0
+knockback = 190.0
+statuses = Array[ExtResource("st")]([ExtResource("slow")])
+element = "ice"
+radius = 44.0
+telegraph_time = 0.9
+at_target = true
+max_distance = 640.0
+lifetime = 0.12
+impact_vfx = ExtResource("frost")

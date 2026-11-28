@@ -10,6 +10,35 @@ tags: [thong-so, tu-dong]
 
 Mỗi đợt có thể gồm nhiều nhóm quái; quái sinh lần lượt theo Giãn cách sinh.
 
+## Tàn tích Bắc Âu · `norse_ruins`
+
+%% res://data/arenas/norse_ruins.tres %%
+| Thông số | Giá trị | Giải thích | Mã |
+|---|---:|---|---|
+| Tên hiển thị | Tàn tích Bắc Âu |  | `display_name` |
+| Mô tả | Phế tích phủ tuyết dưới cực quang. Draugr thức dậy từ mộ — hạ Jötunn Băng để lấy Đá Rune Băng. |  | `description` |
+| Nghỉ giữa các đợt | 3 | giây | `time_between_waves` |
+| Chờ nhặt đồ trước khi thắng | 3 | giây | `victory_delay` |
+| Quái sinh cách người tối thiểu | 300 | px | `min_spawn_distance` |
+
+### Đợt quái — Tàn tích Bắc Âu
+
+%% res://data/arenas/norse_ruins.tres %%
+| Thông số | Giá trị | Giải thích | Mã |
+|---|---:|---|---|
+| Đợt 1 · Draugr · Số lượng | 6 |  | `waves/0/entries/0/count` |
+| Đợt 1 · Draugr · Giãn cách sinh | 1 | giây | `waves/0/entries/0/spawn_interval` |
+| Đợt 1 · Draugr · Chờ trước khi sinh | 0 | giây | `waves/0/entries/0/start_delay` |
+| Đợt 2 · Draugr · Số lượng | 12 |  | `waves/1/entries/0/count` |
+| Đợt 2 · Draugr · Giãn cách sinh | 0.7 | giây | `waves/1/entries/0/spawn_interval` |
+| Đợt 2 · Draugr · Chờ trước khi sinh | 0 | giây | `waves/1/entries/0/start_delay` |
+| Đợt 2 · Thủ lĩnh Draugr · Số lượng | 1 |  | `waves/1/entries/1/count` |
+| Đợt 2 · Thủ lĩnh Draugr · Giãn cách sinh | 0.8 | giây | `waves/1/entries/1/spawn_interval` |
+| Đợt 2 · Thủ lĩnh Draugr · Chờ trước khi sinh | 5 | giây | `waves/1/entries/1/start_delay` |
+| Đợt 3 · Jötunn Băng · Số lượng | 1 |  | `waves/2/entries/0/count` |
+| Đợt 3 · Jötunn Băng · Giãn cách sinh | 0.8 | giây | `waves/2/entries/0/spawn_interval` |
+| Đợt 3 · Jötunn Băng · Chờ trước khi sinh | 0 | giây | `waves/2/entries/0/start_delay` |
+
 ## Hầm mộ bị lãng quên · `arena_01`
 
 %% res://data/arenas/arena_01.tres %%
@@ -20,6 +49,7 @@ Mỗi đợt có thể gồm nhiều nhóm quái; quái sinh lần lượt theo 
 | Nghỉ giữa các đợt | 3 | giây | `time_between_waves` |
 | Chờ nhặt đồ trước khi thắng | 2.5 | giây | `victory_delay` |
 | Quái sinh cách người tối thiểu | 200 | px | `min_spawn_distance` |
+| Mở khoá khi | thắng Tàn tích Bắc Âu + có Đá Rune Băng | *(chỉ xem)* |  |
 
 ### Đợt quái — Hầm mộ bị lãng quên
 
@@ -70,6 +100,7 @@ Mỗi đợt có thể gồm nhiều nhóm quái; quái sinh lần lượt theo 
 | Nghỉ giữa các đợt | 3.5 | giây | `time_between_waves` |
 | Chờ nhặt đồ trước khi thắng | 2.5 | giây | `victory_delay` |
 | Quái sinh cách người tối thiểu | 220 | px | `min_spawn_distance` |
+| Mở khoá khi | thắng Hầm mộ bị lãng quên | *(chỉ xem)* |  |
 
 ### Đợt quái — Đầm lầy độc
 
@@ -111,6 +142,7 @@ Mỗi đợt có thể gồm nhiều nhóm quái; quái sinh lần lượt theo 
 | Nghỉ giữa các đợt | 4 | giây | `time_between_waves` |
 | Chờ nhặt đồ trước khi thắng | 2.5 | giây | `victory_delay` |
 | Quái sinh cách người tối thiểu | 220 | px | `min_spawn_distance` |
+| Mở khoá khi | thắng Đầm lầy độc | *(chỉ xem)* |  |
 
 ### Đợt quái — Ngai Tro tàn
 

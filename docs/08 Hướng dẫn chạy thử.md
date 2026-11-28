@@ -13,6 +13,7 @@ tags: [game, huong-dan]
 - Bấm **F5** (hoặc nút ▶ góc trên phải). Main scene là `core/app/app.tscn` → vào **Menu chính** → Chơi → chọn lớp + đấu trường → Vào trận.
 - Tiến trình (đấu trường đã thắng, kỷ lục) + cài đặt lưu ở `%APPDATA%Godotpp_userdataGame Projectsave.cfg`. Xoá file này = chơi lại từ đầu.
 - Dừng: **F8** hoặc đóng cửa sổ game.
+- **Chỉnh thông số khi đang chơi**: sửa note `Thông số/...` trong Obsidian rồi lưu → game tự áp dụng và chơi lại trận. Trong cửa sổ game bấm **F5** = chơi lại ngay. Xem [[Chỉnh thông số trực tiếp]].
 
 ## Điều khiển
 | Phím | Tác dụng |

@@ -1,74 +1,177 @@
 [gd_resource type="Theme" format=3]
 
-[sub_resource type="StyleBoxFlat" id="bar_bg"]
-bg_color = Color(0.06, 0.05, 0.08, 0.9)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.25, 0.2, 0.3, 1)
+[ext_resource type="FontFile" path="res://assets/fonts/vt323.res" id="font"]
+[ext_resource type="FontVariation" path="res://assets/fonts/tiny5_bold.tres" id="font_title"]
+[ext_resource type="Texture2D" path="res://assets/ui/norse/panel.png" id="t_panel"]
+[ext_resource type="Texture2D" path="res://assets/ui/norse/panel_light.png" id="t_panel_light"]
+[ext_resource type="Texture2D" path="res://assets/ui/norse/button_normal.png" id="t_btn"]
+[ext_resource type="Texture2D" path="res://assets/ui/norse/button_hover.png" id="t_btn_hover"]
+[ext_resource type="Texture2D" path="res://assets/ui/norse/button_pressed.png" id="t_btn_pressed"]
+[ext_resource type="Texture2D" path="res://assets/ui/norse/button_disabled.png" id="t_btn_disabled"]
+[ext_resource type="Texture2D" path="res://assets/ui/norse/focus.png" id="t_focus"]
+[ext_resource type="Texture2D" path="res://assets/ui/norse/bar_frame.png" id="t_bar"]
+[ext_resource type="Texture2D" path="res://assets/ui/norse/bar_hp.png" id="t_hp"]
+[ext_resource type="Texture2D" path="res://assets/ui/norse/bar_boss.png" id="t_boss"]
+[ext_resource type="Texture2D" path="res://assets/ui/norse/bar_exp.png" id="t_exp"]
 
-[sub_resource type="StyleBoxFlat" id="hp_fill"]
-bg_color = Color(0.78, 0.16, 0.22, 1)
+[sub_resource type="StyleBoxTexture" id="panel"]
+texture = ExtResource("t_panel")
+texture_margin_left = 12.0
+texture_margin_top = 12.0
+texture_margin_right = 12.0
+texture_margin_bottom = 12.0
+content_margin_left = 12.0
+content_margin_top = 9.0
+content_margin_right = 12.0
+content_margin_bottom = 9.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
 
-[sub_resource type="StyleBoxFlat" id="exp_fill"]
-bg_color = Color(0.45, 0.75, 1, 1)
+[sub_resource type="StyleBoxTexture" id="panel_light"]
+texture = ExtResource("t_panel_light")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+content_margin_left = 7.0
+content_margin_top = 3.0
+content_margin_right = 7.0
+content_margin_bottom = 4.0
 
-[sub_resource type="StyleBoxFlat" id="boss_fill"]
-bg_color = Color(0.85, 0.35, 0.1, 1)
-
-[sub_resource type="StyleBoxFlat" id="panel"]
-bg_color = Color(0.08, 0.06, 0.11, 0.95)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.55, 0.42, 0.75, 1)
+[sub_resource type="StyleBoxTexture" id="btn"]
+texture = ExtResource("t_btn")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 6.0
+texture_margin_bottom = 6.0
 content_margin_left = 10.0
-content_margin_top = 8.0
+content_margin_top = 1.0
 content_margin_right = 10.0
-content_margin_bottom = 8.0
-
-[sub_resource type="StyleBoxFlat" id="button_normal"]
-bg_color = Color(0.14, 0.11, 0.19, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.35, 0.28, 0.45, 1)
-content_margin_left = 6.0
-content_margin_top = 3.0
-content_margin_right = 6.0
 content_margin_bottom = 3.0
 
-[sub_resource type="StyleBoxFlat" id="button_hover"]
-bg_color = Color(0.24, 0.18, 0.33, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.85, 0.7, 1, 1)
-content_margin_left = 6.0
-content_margin_top = 3.0
-content_margin_right = 6.0
+[sub_resource type="StyleBoxTexture" id="btn_hover"]
+texture = ExtResource("t_btn_hover")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 6.0
+texture_margin_bottom = 6.0
+content_margin_left = 10.0
+content_margin_top = 1.0
+content_margin_right = 10.0
 content_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxTexture" id="btn_pressed"]
+texture = ExtResource("t_btn_pressed")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 6.0
+texture_margin_bottom = 6.0
+content_margin_left = 10.0
+content_margin_top = 2.0
+content_margin_right = 10.0
+content_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxTexture" id="btn_disabled"]
+texture = ExtResource("t_btn_disabled")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 6.0
+texture_margin_bottom = 6.0
+content_margin_left = 10.0
+content_margin_top = 1.0
+content_margin_right = 10.0
+content_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxTexture" id="focus"]
+texture = ExtResource("t_focus")
+texture_margin_left = 3.0
+texture_margin_top = 3.0
+texture_margin_right = 3.0
+texture_margin_bottom = 3.0
+draw_center = false
+
+[sub_resource type="StyleBoxTexture" id="bar_bg"]
+texture = ExtResource("t_bar")
+texture_margin_left = 3.0
+texture_margin_top = 3.0
+texture_margin_right = 3.0
+texture_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxTexture" id="hp_fill"]
+texture = ExtResource("t_hp")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 2.0
+axis_stretch_horizontal = 1
+
+[sub_resource type="StyleBoxTexture" id="boss_fill"]
+texture = ExtResource("t_boss")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 2.0
+axis_stretch_horizontal = 1
+
+[sub_resource type="StyleBoxTexture" id="exp_fill"]
+texture = ExtResource("t_exp")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 2.0
+axis_stretch_horizontal = 1
+
+[sub_resource type="StyleBoxEmpty" id="empty"]
 
 [resource]
-default_font_size = 10
-Button/styles/normal = SubResource("button_normal")
-Button/styles/hover = SubResource("button_hover")
-Button/styles/focus = SubResource("button_hover")
-Button/styles/pressed = SubResource("button_hover")
-Button/styles/disabled = SubResource("button_normal")
+default_font = ExtResource("font")
+default_font_size = 16
+Button/colors/font_color = Color(0.91, 0.86, 0.75, 1)
+Button/colors/font_hover_color = Color(1, 0.9, 0.6, 1)
+Button/colors/font_focus_color = Color(1, 0.9, 0.6, 1)
+Button/colors/font_pressed_color = Color(0.9, 0.72, 0.36, 1)
+Button/colors/font_hover_pressed_color = Color(1, 0.9, 0.6, 1)
+Button/colors/font_disabled_color = Color(0.45, 0.46, 0.5, 1)
+Button/colors/font_outline_color = Color(0.03, 0.03, 0.05, 1)
+Button/constants/outline_size = 0
+Button/styles/normal = SubResource("btn")
+Button/styles/hover = SubResource("btn_hover")
+Button/styles/pressed = SubResource("btn_pressed")
+Button/styles/hover_pressed = SubResource("btn_pressed")
+Button/styles/disabled = SubResource("btn_disabled")
+Button/styles/focus = SubResource("focus")
 BossBar/base_type = &"ProgressBar"
 BossBar/styles/background = SubResource("bar_bg")
 BossBar/styles/fill = SubResource("boss_fill")
 ExpBar/base_type = &"ProgressBar"
 ExpBar/styles/background = SubResource("bar_bg")
 ExpBar/styles/fill = SubResource("exp_fill")
-Label/colors/font_shadow_color = Color(0, 0, 0, 0.85)
+Label/colors/font_color = Color(0.9, 0.86, 0.78, 1)
+Label/colors/font_shadow_color = Color(0.02, 0.02, 0.04, 0.9)
 Label/constants/shadow_offset_x = 1
 Label/constants/shadow_offset_y = 1
+TitleLabel/base_type = &"Label"
+TitleLabel/colors/font_color = Color(0.95, 0.76, 0.38, 1)
+TitleLabel/colors/font_outline_color = Color(0.12, 0.06, 0.02, 1)
+TitleLabel/colors/font_shadow_color = Color(0, 0, 0, 0.8)
+TitleLabel/constants/outline_size = 0
+TitleLabel/constants/shadow_offset_x = 1
+TitleLabel/constants/shadow_offset_y = 1
+TitleLabel/font_sizes/font_size = 16
+BigTitle/base_type = &"Label"
+BigTitle/colors/font_color = Color(0.95, 0.76, 0.38, 1)
+BigTitle/colors/font_outline_color = Color(0.12, 0.06, 0.02, 1)
+BigTitle/colors/font_shadow_color = Color(0, 0, 0, 0.8)
+BigTitle/constants/outline_size = 2
+BigTitle/constants/shadow_offset_x = 0
+BigTitle/constants/shadow_offset_y = 2
+BigTitle/font_sizes/font_size = 32
+BigTitle/fonts/font = ExtResource("font_title")
 PanelContainer/styles/panel = SubResource("panel")
+LightPanel/base_type = &"PanelContainer"
+LightPanel/styles/panel = SubResource("panel_light")
 ProgressBar/styles/background = SubResource("bar_bg")
 ProgressBar/styles/fill = SubResource("hp_fill")
+ProgressBar/colors/font_color = Color(1, 1, 1, 1)
+TooltipPanel/styles/panel = SubResource("panel_light")
+HSeparator/styles/separator = SubResource("empty")

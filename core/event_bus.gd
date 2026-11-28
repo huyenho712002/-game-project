@@ -37,6 +37,8 @@ signal reaction_triggered(reaction_name: String, position: Vector2, color: Color
 signal enemy_died(enemy_id: StringName, position: Vector2, exp_reward: int)
 ## Enemy (rơi trang bị khi chết) -> PickupSpawner
 signal equipment_dropped(item: EquipmentData, position: Vector2)
+## Pickup (người chơi nhặt trang bị) -> Game (giữ chiến lợi phẩm khi thắng)
+signal item_collected(item: EquipmentData)
 ## BossBrain (gọi đệ tử) -> WaveSpawner
 signal enemy_spawn_requested(enemy: EnemyData, position: Vector2)
 ## Enemy (tier boss) -> HUD (thanh máu boss), AudioSystem (nhạc boss)

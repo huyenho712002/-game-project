@@ -1,0 +1,220 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://systems/arena/map_backdrop.gd" id="backdrop"]
+[ext_resource type="Shader" path="res://assets/maps/norse_ruins/ambient.gdshader" id="shader"]
+[ext_resource type="Script" path="res://assets/maps/norse_ruins/lightning.gd" id="lightning"]
+[ext_resource type="Texture2D" path="res://assets/maps/norse_ruins/sky.png" id="sky"]
+[ext_resource type="Texture2D" path="res://assets/maps/norse_ruins/sky_glow_cold.png" id="sky_glow_cold"]
+[ext_resource type="Texture2D" path="res://assets/maps/norse_ruins/sky_glow_warm.png" id="sky_glow_warm"]
+[ext_resource type="Texture2D" path="res://assets/maps/norse_ruins/far.png" id="far"]
+[ext_resource type="Texture2D" path="res://assets/maps/norse_ruins/far_glow_cold.png" id="far_glow_cold"]
+[ext_resource type="Texture2D" path="res://assets/maps/norse_ruins/far_glow_warm.png" id="far_glow_warm"]
+[ext_resource type="Texture2D" path="res://assets/maps/norse_ruins/mid.png" id="mid"]
+[ext_resource type="Texture2D" path="res://assets/maps/norse_ruins/mid_glow_cold.png" id="mid_glow_cold"]
+[ext_resource type="Texture2D" path="res://assets/maps/norse_ruins/mid_glow_warm.png" id="mid_glow_warm"]
+[ext_resource type="Texture2D" path="res://assets/maps/norse_ruins/ground.png" id="ground"]
+[ext_resource type="Texture2D" path="res://assets/maps/norse_ruins/ground_glow_cold.png" id="ground_glow_cold"]
+[ext_resource type="Texture2D" path="res://assets/maps/norse_ruins/ground_glow_warm.png" id="ground_glow_warm"]
+[ext_resource type="Texture2D" path="res://assets/maps/norse_ruins/foreground.png" id="foreground"]
+[ext_resource type="Texture2D" path="res://assets/maps/norse_ruins/foreground_glow_cold.png" id="foreground_glow_cold"]
+[ext_resource type="Texture2D" path="res://assets/maps/norse_ruins/foreground_glow_warm.png" id="foreground_glow_warm"]
+[ext_resource type="Script" path="res://assets/maps/norse_ruins/flicker_light.gd" id="flicker"]
+[ext_resource type="Texture2D" path="res://assets/ui/norse/vignette.png" id="vignette"]
+
+[sub_resource type="Gradient" id="light_grad"]
+offsets = PackedFloat32Array(0, 0.35, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.45, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="light_tex"]
+gradient = SubResource("light_grad")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="ShaderMaterial" id="mat_sky"]
+shader = ExtResource("shader")
+shader_parameter/glow_cold = ExtResource("sky_glow_cold")
+shader_parameter/glow_warm = ExtResource("sky_glow_warm")
+shader_parameter/aurora_strength = 0.35
+shader_parameter/fog_strength = 0.0
+
+[sub_resource type="ShaderMaterial" id="mat_far"]
+shader = ExtResource("shader")
+shader_parameter/glow_cold = ExtResource("far_glow_cold")
+shader_parameter/glow_warm = ExtResource("far_glow_warm")
+shader_parameter/aurora_strength = 0.0
+shader_parameter/fog_strength = 0.22
+
+[sub_resource type="ShaderMaterial" id="mat_mid"]
+shader = ExtResource("shader")
+shader_parameter/glow_cold = ExtResource("mid_glow_cold")
+shader_parameter/glow_warm = ExtResource("mid_glow_warm")
+shader_parameter/aurora_strength = 0.0
+shader_parameter/fog_strength = 0.12
+
+[sub_resource type="ShaderMaterial" id="mat_ground"]
+shader = ExtResource("shader")
+shader_parameter/glow_cold = ExtResource("ground_glow_cold")
+shader_parameter/glow_warm = ExtResource("ground_glow_warm")
+shader_parameter/aurora_strength = 0.0
+shader_parameter/fog_strength = 0.0
+
+[sub_resource type="ShaderMaterial" id="mat_foreground"]
+shader = ExtResource("shader")
+shader_parameter/glow_cold = ExtResource("foreground_glow_cold")
+shader_parameter/glow_warm = ExtResource("foreground_glow_warm")
+shader_parameter/aurora_strength = 0.0
+shader_parameter/fog_strength = 0.0
+
+[node name="NorseRuins" type="Node2D"]
+texture_filter = 1
+script = ExtResource("backdrop")
+drift = {
+"Far": 0.15,
+"Foreground": -0.08,
+"Mid": 0.07,
+"Sky": 0.25
+}
+center_x = 480.0
+
+[node name="Sky" type="Sprite2D" parent="."]
+z_index = -100
+material = SubResource("mat_sky")
+position = Vector2(-120, 0)
+
+texture = ExtResource("sky")
+centered = false
+
+[node name="Far" type="Sprite2D" parent="."]
+z_index = -99
+material = SubResource("mat_far")
+position = Vector2(-120, 0)
+
+texture = ExtResource("far")
+centered = false
+
+[node name="Mid" type="Sprite2D" parent="."]
+z_index = -98
+material = SubResource("mat_mid")
+position = Vector2(-120, 0)
+
+texture = ExtResource("mid")
+centered = false
+
+[node name="Ground" type="Sprite2D" parent="."]
+z_index = -97
+material = SubResource("mat_ground")
+position = Vector2(-120, 0)
+
+texture = ExtResource("ground")
+centered = false
+
+[node name="Foreground" type="Sprite2D" parent="."]
+z_index = 50
+material = SubResource("mat_foreground")
+position = Vector2(-120, 0)
+
+texture = ExtResource("foreground")
+centered = false
+
+[node name="Sparks" type="CPUParticles2D" parent="."]
+z_index = 40
+position = Vector2(480, 432)
+amount = 40
+lifetime = 9.0
+preprocess = 9.0
+emission_shape = 3
+emission_rect_extents = Vector2(440, 90)
+direction = Vector2(0, -1)
+spread = 30.0
+gravity = Vector2(0, -2)
+initial_velocity_min = 4.0
+initial_velocity_max = 12.0
+scale_amount_min = 1.0
+scale_amount_max = 2.0
+color = Color(0.45, 0.85, 1, 0.9)
+
+[node name="Lights" type="Node2D" parent="."]
+
+[node name="Brazier" type="PointLight2D" parent="Lights"]
+position = Vector2(806, 452)
+color = Color(1, 0.6, 0.25, 1)
+energy = 0.9
+texture = SubResource("light_tex")
+texture_scale = 2.2
+script = ExtResource("flicker")
+
+[node name="GateFire" type="PointLight2D" parent="Lights"]
+position = Vector2(772, 300)
+color = Color(1, 0.62, 0.3, 1)
+energy = 0.55
+texture = SubResource("light_tex")
+texture_scale = 1.2
+script = ExtResource("flicker")
+
+[node name="RuneLeft" type="PointLight2D" parent="Lights"]
+position = Vector2(70, 440)
+color = Color(0.3, 0.8, 1, 1)
+energy = 0.6
+texture = SubResource("light_tex")
+texture_scale = 1.6
+script = ExtResource("flicker")
+amount = 0.35
+speed = 1.6
+
+[node name="RuneStones" type="PointLight2D" parent="Lights"]
+position = Vector2(150, 470)
+color = Color(0.3, 0.85, 1, 1)
+energy = 0.45
+texture = SubResource("light_tex")
+texture_scale = 1.2
+script = ExtResource("flicker")
+amount = 0.35
+speed = 1.9
+
+[node name="LakeGlow" type="PointLight2D" parent="Lights"]
+position = Vector2(470, 300)
+color = Color(0.35, 0.85, 1, 1)
+energy = 0.4
+texture = SubResource("light_tex")
+texture_scale = 4.0
+script = ExtResource("flicker")
+amount = 0.2
+speed = 0.8
+
+[node name="Lightning" type="Node" parent="."]
+script = ExtResource("lightning")
+targets = Array[NodePath]([NodePath("../Sky"), NodePath("../Far")])
+
+[node name="Weather" type="CanvasLayer" parent="."]
+layer = 6
+
+[node name="Vignette" type="TextureRect" parent="Weather"]
+texture_filter = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("vignette")
+expand_mode = 1
+
+[node name="Snow" type="CPUParticles2D" parent="Weather"]
+texture_filter = 1
+position = Vector2(480, -8)
+amount = 320
+lifetime = 12.0
+preprocess = 12.0
+emission_shape = 3
+emission_rect_extents = Vector2(520, 1)
+direction = Vector2(0.15, 1)
+spread = 12.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 18.0
+initial_velocity_max = 40.0
+scale_amount_min = 1.0
+scale_amount_max = 2.0
+color = Color(0.92, 0.96, 1, 0.85)

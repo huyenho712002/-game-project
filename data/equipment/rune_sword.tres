@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://systems/equipment/equipment_data.gd" id="1"]
+[ext_resource type="Script" path="res://systems/character/stat_modifier.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/items/norse/rune_sword.png" id="icon"]
+
+[sub_resource type="Resource" id="m1"]
+script = ExtResource("2")
+stat = "attack_power"
+flat = 9.0
+
+[sub_resource type="Resource" id="m2"]
+script = ExtResource("2")
+stat = "crit_chance"
+flat = 0.08
+
+[resource]
+script = ExtResource("1")
+id = &"rune_sword"
+display_name = "Kiếm Rune"
+slot = "weapon"
+description = "+9 tấn công, +8% chí mạng"
+modifiers = Array[ExtResource("2")]([SubResource("m1"), SubResource("m2")])
+icon = ExtResource("icon")

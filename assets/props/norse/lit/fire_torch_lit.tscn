@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/props/norse/fire_torch.tscn" id="prop"]
+[ext_resource type="Script" path="res://assets/maps/norse_ruins/flicker_light.gd" id="flicker"]
+
+[sub_resource type="Gradient" id="grad"]
+offsets = PackedFloat32Array(0, 0.35, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.45, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="tex"]
+gradient = SubResource("grad")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[node name="fire_torch_lit" type="Node2D"]
+
+[node name="Prop" parent="." instance=ExtResource("prop")]
+
+[node name="Light" type="PointLight2D" parent="."]
+position = Vector2(0, -70)
+color = Color(1, 0.6, 0.25, 1)
+energy = 0.8
+texture = SubResource("tex")
+texture_scale = 1.6
+script = ExtResource("flicker")

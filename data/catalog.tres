@@ -11,8 +11,24 @@
 [ext_resource type="Resource" path="res://data/arenas/arena_03.tres" id="9"]
 [ext_resource type="Resource" path="res://data/characters/samurai.tres" id="10"]
 [ext_resource type="Resource" path="res://data/characters/hero_a.tres" id="11"]
+[ext_resource type="Resource" path="res://data/characters/norse_warrior.tres" id="12"]
+[ext_resource type="Resource" path="res://data/arenas/norse_ruins.tres" id="13"]
+[ext_resource type="Script" path="res://systems/equipment/equipment_data.gd" id="14"]
+[ext_resource type="Resource" path="res://data/equipment/viking_axe.tres" id="e1"]
+[ext_resource type="Resource" path="res://data/equipment/rune_sword.tres" id="e2"]
+[ext_resource type="Resource" path="res://data/equipment/round_shield.tres" id="e3"]
+[ext_resource type="Resource" path="res://data/equipment/rune_stone.tres" id="e4"]
+[ext_resource type="Resource" path="res://data/equipment/rusty_sword.tres" id="e5"]
+[ext_resource type="Resource" path="res://data/equipment/flame_blade.tres" id="e6"]
+[ext_resource type="Resource" path="res://data/equipment/leather_armor.tres" id="e7"]
+[ext_resource type="Resource" path="res://data/equipment/bone_armor.tres" id="e8"]
+[ext_resource type="Resource" path="res://data/equipment/iron_helmet.tres" id="e9"]
+[ext_resource type="Resource" path="res://data/equipment/wind_cape.tres" id="e10"]
+[ext_resource type="Resource" path="res://data/equipment/horned_helmet.tres" id="e11"]
+[ext_resource type="Resource" path="res://data/equipment/mjolnir_amulet.tres" id="e12"]
 
 [resource]
 script = ExtResource("1")
-characters = Array[ExtResource("2")]([ExtResource("4"), ExtResource("5"), ExtResource("6"), ExtResource("10"), ExtResource("11")])
-arenas = Array[ExtResource("3")]([ExtResource("7"), ExtResource("8"), ExtResource("9")])
+characters = Array[ExtResource("2")]([ExtResource("12"), ExtResource("4"), ExtResource("5"), ExtResource("6"), ExtResource("10"), ExtResource("11")])
+arenas = Array[ExtResource("3")]([ExtResource("13"), ExtResource("7"), ExtResource("8"), ExtResource("9")])
+items = Array[ExtResource("14")]([ExtResource("e1"), ExtResource("e2"), ExtResource("e3"), ExtResource("e4"), ExtResource("e5"), ExtResource("e6"), ExtResource("e7"), ExtResource("e8"), ExtResource("e9"), ExtResource("e10"), ExtResource("e11"), ExtResource("e12")])

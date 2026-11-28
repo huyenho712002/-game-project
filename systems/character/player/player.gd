@@ -15,9 +15,11 @@ extends CharacterBody2D
 @onready var anim: AnimationComponent = $AnimationComponent
 @onready var dash: DashComponent = $DashComponent
 @onready var camera: Camera2D = $Camera2D
+@onready var shadow: Sprite2D = $Shadow
 
 ## Hướng đang nhìn (dùng cho animation 8 hướng).
 var facing := Vector2.DOWN
+var _shadow_base := Vector2.ONE
 
 
 func _ready() -> void:
@@ -33,6 +35,13 @@ func _ready() -> void:
 	anim.sprite.sprite_frames = data.sprite_frames
 	anim.sprite.position = data.sprite_offset
 	anim.sprite.scale = Vector2.ONE * data.sprite_scale
+	caster.cast_offset = data.cast_offset
+	var hurt_rect := RectangleShape2D.new()
+	hurt_rect.size = data.hurtbox_size
+	var hurt_shape := hurtbox.get_node(^"CollisionShape2D") as CollisionShape2D
+	hurt_shape.shape = hurt_rect
+	hurt_shape.position = Vector2(0, -data.hurtbox_size.y / 2.0)
+	_shadow_base = shadow.scale
 	hurtbox.invincibility_time = data.invincibility_time
 	stats.setup(data.base_stats)
 	dash.setup(data)
@@ -42,6 +51,20 @@ func _ready() -> void:
 
 	EventBus.player_spawned.emit(self)
 	EventBus.player_skills_changed.emit(caster.get_all_skills())
+
+
+## Arena gọi khi đặt người chơi vào bản đồ: nhân độ sáng đèn quanh người (bản đồ tuyết sáng → giảm).
+func set_light_scale(factor: float) -> void:
+	var light := get_node_or_null(^"Light") as PointLight2D
+	if light:
+		light.energy *= factor
+
+
+## 2.5D (Arena gọi theo vị trí y): thu nhỏ hình + bóng khi đứng xa. 1 = cỡ gốc.
+func set_depth_scale(depth: float) -> void:
+	anim.sprite.scale = Vector2.ONE * data.sprite_scale * depth
+	anim.sprite.position = data.sprite_offset * depth
+	shadow.scale = _shadow_base * depth
 
 
 func set_camera_limits(bounds: Rect2) -> void:

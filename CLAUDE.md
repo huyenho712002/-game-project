@@ -68,6 +68,7 @@ Không đoán. Nếu tài liệu và code mâu thuẫn: **code là sự thật**
 - Godot: `D:\Tools\Godot\Godot_v4.7.2-stable_win64.exe`. Main scene: `core/app/app.tscn` (App: menu ↔ trận).
 - Smoke test thêm tham số: `--smoke-class=mage --smoke-arena=arena_03 --smoke-wave=3 --smoke-god --smoke-seconds=120`; ảnh menu (không headless): `--smoke-menu-shot=<png>`. Đụng tới boss / lớp / đấu trường → chạy đúng tham số đó.
 - Thông số Obsidian ↔ data: `Godot --headless --path . res://tools/stats_sync/stats_sync.tscn -- --check | --import | --export [--force]`. Import có lỗi → không ghi gì. Export bỏ qua note có sửa tay chưa áp dụng (trừ `--force`). Người dùng tự chạy được: `tools/stats_sync/ap_dung_thong_so.bat`.
+- Art thật Bắc Âu: `tools/art_import/import_game_assets.gd -- <zip>` (gói game_assets.zip → assets/), `tools/art_import/norse_ui.gd` (vẽ bộ khung UI + font). Khung hình 960×540, KHÔNG thu nhỏ art pixel.
 - Art/âm tạm: `tools/generate_placeholder_art.gd`, `tools/generate_placeholder_sfx.gd` — KHÔNG chạy lại khi đã có art/âm thật (ghi đè).
 - MCP server `godot` (khai báo trong `.mcp.json`, cần Node.js): chạy/dừng project, đọc debug output, tạo scene/node.
 - Godot editor có thể đang mở: sửa `.tscn`/`.tres` xong nhắc người dùng chọn **Reload** trong Godot; đừng sửa file mà họ đang sửa dở chưa lưu.

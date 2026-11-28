@@ -18,6 +18,11 @@ Có **3 cách** sửa — chọn cách nào cũng được, kết quả như nha
 | [[Thông số - Nguyên tố và hiệu ứng]] | Phản ứng nguyên tố, bỏng/độc/chậm/choáng... |
 | [[Thông số - Khác]] | Rung màn hình, khựng hình, ngọc EXP, âm thanh, NPC |
 
+## Cách 0 — Obsidian khi game ĐANG CHẠY (thấy ngay)
+1. Godot → **F5** chạy game.
+2. Sửa số trong note → lưu. 1–2 giây sau game tự ghi vào `data/*.tres`, **chơi lại trận** với số mới và báo *"Đã áp dụng: ..."*.
+3. Gõ sai → game báo lỗi, không ghi gì. Trong cửa sổ game bấm **F5** = chơi lại ngay.
+
 ## Cách 1 — Obsidian (dễ nhất)
 1. Mở note ở trên, sửa số ở cột **Giá trị**. Không sửa cột **Mã**.
 2. Bảo AI: **"áp dụng thông số"** — hoặc tự nhấp đúp file `tools/stats_sync/ap_dung_thong_so.bat`.

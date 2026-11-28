@@ -85,6 +85,8 @@ func _page_enemies() -> String:
 			rows.append(p.info("Chạm gây hiệu ứng", _names(e.contact_statuses)))
 		if not e.loot_table.is_empty():
 			rows.append(p.info("Có thể rơi", _names(e.loot_table)))
+		if not e.guaranteed_loot.is_empty():
+			rows.append(p.info("Luôn rơi", _names(e.guaranteed_loot)))
 		for i in e.phases.size():
 			var phase: BossPhaseData = e.phases[i]
 			for r: Dictionary in p.fields(phase, F.BOSS_PHASE, "phases/%d/" % i):
@@ -99,7 +101,13 @@ func _page_enemies() -> String:
 func _page_arenas() -> String:
 	var p := Page.new("Thông số - Đấu trường", "Mỗi đợt có thể gồm nhiều nhóm quái; quái sinh lần lượt theo Giãn cách sinh.")
 	for a: ArenaData in _catalog.arenas:
-		p.section(2, _title(a), a, p.fields(a, F.ARENA))
+		var arena_rows := p.fields(a, F.ARENA)
+		if a.required_arena != &"" or a.required_item != &"":
+			var item := _catalog.find_item(a.required_item)
+			var need := _catalog.find_arena(a.required_arena)
+			arena_rows.append(p.info("Mở khoá khi", "thắng %s%s" % [need.display_name if need else "-",
+				" + có %s" % item.display_name if item else ""]))
+		p.section(2, _title(a), a, arena_rows)
 		var rows := []
 		for w in a.waves.size():
 			var wave: WaveData = a.waves[w]

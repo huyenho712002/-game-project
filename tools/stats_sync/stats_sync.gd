@@ -37,6 +37,20 @@ func _check() -> int:
 	return 1
 
 
+## Dùng từ trong game (tools/live_tuning): áp dụng note vào dữ liệu đang chạy + ghi .tres.
+## Trả về {"changes": PackedStringArray "Nơi: cũ → mới", "errors": PackedStringArray}. Có lỗi → không ghi gì.
+func import_notes() -> Dictionary:
+	var diff := _collect("")
+	var result := {"changes": PackedStringArray(), "errors": PackedStringArray(diff.errors)}
+	if diff.changes.is_empty() or not diff.errors.is_empty():
+		return result
+	for c: Dictionary in diff.changes:
+		result.changes.append("%s (%s): %s → %s" % [c.where, String(c.res).get_file().get_basename(), Codec.format(c.old), Codec.format(c.new)])
+	if _import() != 0:
+		result.errors.append("Không lưu được dữ liệu (xem Output của Godot).")
+	return result
+
+
 func _import() -> int:
 	var diff := _collect("")
 	_print_diff(diff)

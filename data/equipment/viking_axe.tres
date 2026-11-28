@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://systems/equipment/equipment_data.gd" id="1"]
+[ext_resource type="Script" path="res://systems/character/stat_modifier.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/items/norse/viking_axe.png" id="icon"]
+
+[sub_resource type="Resource" id="m1"]
+script = ExtResource("2")
+stat = "attack_power"
+flat = 6.0
+
+[resource]
+script = ExtResource("1")
+id = &"viking_axe"
+display_name = "Rìu Viking"
+slot = "weapon"
+description = "+6 tấn công"
+modifiers = Array[ExtResource("2")]([SubResource("m1")])
+icon = ExtResource("icon")

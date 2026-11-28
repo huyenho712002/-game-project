@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://systems/enemy_ai/enemy_data.gd" id="1"]
+[ext_resource type="Script" path="res://systems/character/character_stats.gd" id="2"]
+[ext_resource type="Script" path="res://systems/status/status_effect_data.gd" id="2_egfjm"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/enemies/draugr/draugr_frames.tres" id="3"]
+[ext_resource type="Script" path="res://systems/equipment/equipment_data.gd" id="4"]
+[ext_resource type="Resource" path="res://data/equipment/rune_sword.tres" id="5"]
+[ext_resource type="Resource" path="res://data/equipment/round_shield.tres" id="6"]
+[ext_resource type="Script" path="res://systems/enemy_ai/boss_phase_data.gd" id="6_rpech"]
+[ext_resource type="Script" path="res://systems/skill/skill_data.gd" id="8_8c1im"]
+
+[sub_resource type="Resource" id="stats"]
+script = ExtResource("2")
+max_hp = 40.0
+move_speed = 70.0
+attack_power = 0.0
+armor = 1.0
+
+[resource]
+script = ExtResource("1")
+id = &"draugr"
+display_name = "Draugr"
+tier = "normal"
+base_stats = SubResource("stats")
+exp_reward = 3
+sprite_frames = ExtResource("3")
+sprite_offset = Vector2(0, -73)
+shadow_scale = 2.6
+body_radius = 14.0
+hurtbox_size = Vector2(36, 100)
+contact_damage = 9.0
+contact_knockback = 110.0
+loot_table = Array[ExtResource("4")]([ExtResource("5"), ExtResource("6")])
+loot_chance = 0.04

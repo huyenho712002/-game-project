@@ -11,6 +11,10 @@ extends Resource
 @export var sprite_offset := Vector2(0, -22)
 ## Phóng to/thu nhỏ sprite (1 = giữ nguyên). Art lớn hơn chuẩn 32×48 (vd. từ Pixel Forge) → nhỏ hơn 1.
 @export var sprite_scale := 1.0
+## Điểm xuất chiêu so với chân (ngang ngực). Nhân vật cao (vd. 96px) → kéo lên.
+@export var cast_offset := Vector2(0, -18)
+## Vùng nhận đòn (rộng × cao, tính từ chân lên).
+@export var hurtbox_size := Vector2(14, 34)
 @export var base_stats: CharacterStats
 ## Gia tốc di chuyển (px/s²). Cao = phản hồi nhanh.
 @export var acceleration := 1400.0

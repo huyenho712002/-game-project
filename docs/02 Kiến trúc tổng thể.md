@@ -97,6 +97,7 @@ File: `core/event_bus.gd`. **Thêm/sửa signal phải cập nhật bảng này.
 | `damage_taken(target, amount, position, is_critical)` | HurtboxComponent, StatusComponent | VfxSpawner, GameFeel, AudioSystem |
 | `enemy_died(enemy_id, position, exp_reward)` | Enemy | PickupSpawner, VfxSpawner, AudioSystem, GameFeel |
 | `equipment_dropped(item, position)` | Enemy | PickupSpawner |
+| `item_collected(item)` | Pickup | Game (Kho đồ khi thắng) |
 | `enemy_spawn_requested(enemy, position)` | BossBrain | WaveSpawner |
 | `boss_spawned(boss_name, max_hp)` | Enemy (boss) | HUD, AudioSystem |
 | `boss_health_changed(current, maximum)` | Enemy (boss) | HUD |

@@ -73,5 +73,6 @@ func _collect(player: Player) -> void:
 		Kind.ITEM:
 			if item:
 				player.equipment.equip(item)
+				EventBus.item_collected.emit(item)
 	EventBus.pickup_collected.emit(KIND_NAMES[kind], global_position)
 	queue_free()
