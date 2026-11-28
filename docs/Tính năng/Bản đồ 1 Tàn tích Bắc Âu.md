@@ -4,7 +4,7 @@ trang_thai: Xong
 giai_doan: 6
 he_thong: "[[Arena System]]"
 nhanh: "tinh-nang/map-1-tan-tich-bac-au"
-commit: ""
+commit: "b824605, 37c1271, 827402c (merge 562ff74)"
 ---
 # Bản đồ 1 — Tàn tích Bắc Âu (chinh phục bản đồ)
 

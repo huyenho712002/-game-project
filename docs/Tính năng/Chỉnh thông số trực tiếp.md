@@ -4,7 +4,7 @@ trang_thai: Xong
 giai_doan: 6
 he_thong: "[[Core]]"
 nhanh: "tinh-nang/map-1-tan-tich-bac-au"
-commit: ""
+commit: "b824605"
 ---
 # Chỉnh thông số trực tiếp (Obsidian → game đang chạy)
 
