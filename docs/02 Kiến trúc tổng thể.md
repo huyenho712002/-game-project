@@ -111,6 +111,7 @@ File: `core/event_bus.gd`. **Thêm/sửa signal phải cập nhật bảng này.
 | `wave_started(wave_number, total_waves)` | WaveSpawner | HUD |
 | `wave_cleared(wave_number)` | WaveSpawner | PickupSpawner |
 | `arena_cleared()` | WaveSpawner | Game |
+| `stage_gate_changed(open)` | WaveSpawner (màn cuộn ngang) | HUD ("TIẾN LÊN ➜") |
 | `skill_cooldown_changed(slot, remaining, total)` | SkillCasterComponent (Player) | HUD |
 | `skill_cast(skill, position)` | SkillCasterComponent | AudioSystem |
 | `heal_dropped(amount, position)` | (vật thể môi trường) | PickupSpawner |

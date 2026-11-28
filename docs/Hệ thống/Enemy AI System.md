@@ -20,7 +20,7 @@ thu-muc: systems/enemy_ai/
 
 ## Nguyên tắc
 - **Brain chỉ trả về vận tốc mong muốn** (`get_desired_velocity`). Không tự di chuyển, không gây sát thương.
-- `Enemy` cộng vận tốc brain + đẩy lùi, xử lý chết, phát `enemy_died`, rơi đồ (`loot_table`, `loot_chance` → `equipment_dropped`; `guaranteed_loot` luôn rơi đủ, vd. chìa khoá bản đồ). `EnemyData.sprite_scale` phóng to sprite (biến thể tinh anh).
+- `Enemy` cộng vận tốc brain + đẩy lùi, xử lý chết, phát `enemy_died`, `BrawlerBrain` (brains/brawler_brain): vào cùng hàng với người chơi, nhấp nháy báo trước rồi chém ngang (kỹ năng slot 0) — Draugr dùng. rơi đồ (`loot_table`, `loot_chance` → `equipment_dropped`; `guaranteed_loot` luôn rơi đủ, vd. chìa khoá bản đồ). `EnemyData.sprite_scale` phóng to sprite (biến thể tinh anh).
 - Brain ra đòn qua API của Enemy: `cast_skill(slot, dir, target)`, `is_skill_ready(slot)`, `set_warning(on)`. Kỹ năng quái: `EnemyData.skills` (SkillCasterComponent phe địch).
 - Boss (`tier` = `boss`/`mini_boss`): phát `boss_spawned`, `boss_health_changed`, `boss_defeated`; ít bị đẩy lùi. Đổi pha → `boss_phase_changed`, bất tử 1s. Gọi đệ tử → `enemy_spawn_requested` (WaveSpawner sinh).
 - Sát thương chạm = `ContactHitbox` (HitboxComponent) dùng `contact_damage`, `contact_statuses`.

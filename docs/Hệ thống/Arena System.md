@@ -25,6 +25,10 @@ thu-muc: systems/arena/
 ## API công khai
 `setup(data)`, `start(first_wave = 0)`, `add_entity(node, pos)`, `get_bounds()` (vùng đi được), `get_camera_bounds()` (cả bức tranh), `get_player_spawn_position()`
 
+## Màn cuộn ngang (beat'em up 2.5D)
+`ArenaData.scroll_stage = true`, `size.x` = chiều dài màn, `encounter_x[i]` = điểm kích hoạt đợt i.
+Người chơi đi sang phải, camera đi theo và không lùi lại. Tới `encounter_x[i]` → `Arena.lock_screen()` khoá khung hình, quái tràn vào từ 2 mép (`get_view_rect`); hết quái → `unlock_screen()` + `EventBus.stage_gate_changed(true)` (HUD hiện "TIẾN LÊN ➜"). Đợt cuối = boss → thắng. Nền dài: các lớp dùng `region` rộng + shader `ambient.gdshader` lặp ảnh soi gương (bỏ lề `tile_margin`), `MapBackdrop.tiles` nhân đèn cho từng ô; tiền cảnh chỉ ở đầu + cuối màn; cây thông đặt ở chỗ nối ô.
+
 ## Bản đồ có hình nền vẽ sẵn
 `ArenaData.backdrop_scene` (vd. `assets/maps/norse_ruins/norse_ruins.tscn`) → bỏ sàn lặp + viền; `size` = cỡ bức tranh; `walk_area` = vùng đi được (tường bao quanh vùng này, quái sinh trong đó). Lớp tiền cảnh `z_index` 50 (che nhân vật), lớp nền `z_index` -100.
 2.5D / ánh sáng (ArenaData): `depth_scale_far` (nhỏ dần về phía xa, 1 = tắt — giữ 1 để pixel sắc), `player_light` (độ sáng đèn quanh người chơi), `scenery_tint` (nhuộm nền + vật trang trí; nhân vật không bị nhuộm → dùng kèm `ambient_color` sáng).

@@ -2,6 +2,8 @@ class_name WaveSpawner
 extends Node
 ## Sinh quái theo ArenaData.waves. Dùng đồng hồ riêng trong _process (tự dừng khi game pause).
 ## Đợt kết thúc = hàng chờ rỗng + không còn quái sống (group Groups.ENEMY).
+## Màn cuộn ngang (ArenaData.scroll_stage): đợt i bắt đầu khi người chơi đi tới encounter_x[i] → khoá màn hình,
+## quái tràn vào từ 2 mép; hết quái → mở khoá + báo HUD "TIẾN LÊN".
 
 const ENEMY_SCENE := preload("res://systems/enemy_ai/enemy.tscn")
 const MAX_SPAWN_TRIES := 12
@@ -19,6 +21,8 @@ var _next_wave_at := -1.0
 ## Thời điểm báo thắng (-1 = chưa hẹn).
 var _victory_at := -1.0
 var _running := false
+## Màn cuộn ngang: đang chờ người chơi đi tới điểm kích hoạt đợt kế.
+var _waiting_trigger := false
 var _rng := RandomNumberGenerator.new()
 
 
@@ -33,7 +37,11 @@ func setup(data: ArenaData, arena: Arena) -> void:
 func start(first_wave: int = 0) -> void:
 	_running = true
 	_wave_index = clampi(first_wave, 0, maxi(0, _data.waves.size() - 1)) - 1
-	_next_wave_at = _clock + FIRST_WAVE_DELAY
+	if _data.scroll_stage:
+		_waiting_trigger = true
+		EventBus.stage_gate_changed.emit(true)
+	else:
+		_next_wave_at = _clock + FIRST_WAVE_DELAY
 
 
 func _process(delta: float) -> void:
@@ -49,6 +57,16 @@ func _process(delta: float) -> void:
 
 	while not _queue.is_empty() and _queue[0]["at"] <= _clock:
 		_spawn(_queue.pop_front()["enemy"])
+
+	if _waiting_trigger:
+		var player := get_tree().get_first_node_in_group(Groups.PLAYER) as Node2D
+		var next := _wave_index + 1
+		if player and next < _data.encounter_x.size() and player.global_position.x >= _data.encounter_x[next]:
+			_waiting_trigger = false
+			_arena.lock_screen(_data.encounter_x[next])
+			EventBus.stage_gate_changed.emit(false)
+			_start_next_wave()
+		return
 
 	if _next_wave_at >= 0.0:
 		if _clock >= _next_wave_at:
@@ -73,6 +91,10 @@ func _on_wave_finished() -> void:
 	EventBus.wave_cleared.emit(_wave_index + 1)
 	if _wave_index + 1 >= _data.waves.size():
 		_victory_at = _clock + _data.victory_delay
+	elif _data.scroll_stage:
+		_arena.unlock_screen()
+		_waiting_trigger = true
+		EventBus.stage_gate_changed.emit(true)
 	else:
 		_next_wave_at = _clock + _data.time_between_waves
 
@@ -95,6 +117,12 @@ func _spawn(enemy_data: EnemyData) -> void:
 
 func _pick_spawn_position() -> Vector2:
 	var area := _arena.get_bounds().grow(-_data.spawn_margin)
+	if _data.scroll_stage:
+		# tràn vào từ mép trái/phải khung đang xem, ở độ sâu ngẫu nhiên trong dải đường
+		var view := _arena.get_view_rect()
+		var from_right := _rng.randf() < 0.6
+		var x := view.end.x + 30.0 if from_right else view.position.x - 30.0
+		return Vector2(clampf(x, area.position.x, area.end.x), _rng.randf_range(area.position.y, area.end.y))
 	var player := get_tree().get_first_node_in_group(Groups.PLAYER) as Node2D
 	var best := area.get_center()
 	var best_distance := -1.0

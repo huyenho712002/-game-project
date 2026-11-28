@@ -29,6 +29,13 @@ extends Resource
 ## Dùng kèm ambient_color sáng (gần trắng). Trắng = không nhuộm.
 @export var scenery_tint := Color.WHITE
 
+@export_group("Màn cuộn ngang (beat'em up)")
+## Bật: bản đồ dài theo chiều ngang (size.x = chiều dài màn), camera cuộn theo người chơi và không lùi lại.
+## Mỗi đợt quái bắt đầu khi người chơi đi tới encounter_x[i] → khoá màn hình quanh điểm đó tới khi hạ hết.
+@export var scroll_stage := false
+## Toạ độ x kích hoạt từng đợt (cùng thứ tự với waves).
+@export var encounter_x: PackedFloat32Array = []
+
 @export_group("Props")
 ## Vật thể đặt sẵn trong sân: thùng, bẫy, NPC... (PropPlacement).
 @export var props: Array[PropPlacement] = []

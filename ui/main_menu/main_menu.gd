@@ -236,7 +236,7 @@ func _show_settings() -> void:
 func _footer_text() -> String:
 	var runs := int(SaveGame.get_value("stats", "runs", 0))
 	var kills := int(SaveGame.get_value("stats", "kills", 0))
-	return "WASD di chuyển · J/K/L/I kỹ năng · Shift lướt · F nói chuyện · Esc tạm dừng\nĐã chơi %d trận · hạ %d quái" % [runs, kills]
+	return "WASD di chuyển · J đánh · K/L/I kỹ năng · Space nhảy · Shift lướt · F nói chuyện · Esc tạm dừng\nĐã chơi %d trận · hạ %d quái" % [runs, kills]
 
 
 func _format_time(seconds: float) -> String:

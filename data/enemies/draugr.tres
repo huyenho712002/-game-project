@@ -5,6 +5,9 @@
 [ext_resource type="Script" path="res://systems/status/status_effect_data.gd" id="2_egfjm"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/enemies/draugr/draugr_frames.tres" id="3"]
 [ext_resource type="Script" path="res://systems/equipment/equipment_data.gd" id="4"]
+[ext_resource type="PackedScene" path="res://systems/enemy_ai/brains/brawler_brain.tscn" id="brain"]
+[ext_resource type="Script" path="res://systems/skill/skill_data.gd" id="sk"]
+[ext_resource type="Resource" path="res://data/skills/draugr_cleave.tres" id="cleave"]
 [ext_resource type="Resource" path="res://data/equipment/rune_sword.tres" id="5"]
 [ext_resource type="Resource" path="res://data/equipment/round_shield.tres" id="6"]
 [ext_resource type="Script" path="res://systems/enemy_ai/boss_phase_data.gd" id="6_rpech"]
@@ -29,7 +32,9 @@ sprite_offset = Vector2(0, -73)
 shadow_scale = 2.6
 body_radius = 14.0
 hurtbox_size = Vector2(36, 100)
-contact_damage = 9.0
+contact_damage = 3.0
 contact_knockback = 110.0
+brain_scene = ExtResource("brain")
+skills = Array[ExtResource("sk")]([ExtResource("cleave")])
 loot_table = Array[ExtResource("4")]([ExtResource("5"), ExtResource("6")])
 loot_chance = 0.04

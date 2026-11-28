@@ -15,6 +15,8 @@ const SKILL_1 := &"skill_1"
 const SKILL_2 := &"skill_2"
 const SKILL_3 := &"skill_3"
 const DASH := &"dash"
+## Nhảy (màn cuộn ngang): bay qua đòn đánh dưới đất.
+const JUMP := &"jump"
 const INTERACT := &"interact"
 const PAUSE := &"pause"
 const RESTART := &"restart"
@@ -27,11 +29,12 @@ const _KEY_BINDINGS := {
 	MOVE_RIGHT: [KEY_D, KEY_RIGHT],
 	MOVE_UP: [KEY_W, KEY_UP],
 	MOVE_DOWN: [KEY_S, KEY_DOWN],
-	ATTACK: [KEY_J, KEY_SPACE],
+	ATTACK: [KEY_J],
 	SKILL_1: [KEY_K, KEY_Q],
 	SKILL_2: [KEY_L, KEY_E],
 	SKILL_3: [KEY_I, KEY_C],
 	DASH: [KEY_SHIFT],
+	JUMP: [KEY_SPACE],
 	INTERACT: [KEY_F],
 	PAUSE: [KEY_ESCAPE, KEY_P],
 	RESTART: [KEY_R],

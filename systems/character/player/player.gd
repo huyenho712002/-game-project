@@ -19,6 +19,8 @@ extends CharacterBody2D
 
 ## Hướng đang nhìn (dùng cho animation 8 hướng).
 var facing := Vector2.DOWN
+## Nhảy: thời gian đã bay (-1 = đang đứng đất).
+var _jump_t := -1.0
 var _shadow_base := Vector2.ONE
 
 
@@ -67,18 +69,43 @@ func set_depth_scale(depth: float) -> void:
 	shadow.scale = _shadow_base * depth
 
 
-func set_camera_limits(bounds: Rect2) -> void:
+## [param snap] = true: camera nhảy ngay tới chỗ mới (vào trận); false: trượt mượt (màn cuộn ngang khoá/mở).
+func set_camera_limits(bounds: Rect2, snap: bool = true) -> void:
 	camera.limit_left = int(bounds.position.x)
 	camera.limit_top = int(bounds.position.y)
 	camera.limit_right = int(bounds.end.x)
 	camera.limit_bottom = int(bounds.end.y)
-	camera.reset_smoothing()
+	if snap:
+		camera.reset_smoothing()
+
+
+func is_airborne() -> bool:
+	return _jump_t >= 0.0
+
+
+func _update_jump(delta: float) -> void:
+	if _jump_t < 0.0:
+		if data.jump_height > 0.0 and Input.is_action_just_pressed(GameInput.JUMP) and not dash.is_dashing():
+			_jump_t = 0.0
+			hurtbox.grant_invincibility(data.jump_time * 0.8)
+			anim.play_action(&"jump", facing)
+		return
+	_jump_t += delta
+	var k := _jump_t / data.jump_time
+	if k >= 1.0:
+		_jump_t = -1.0
+		anim.sprite.position = data.sprite_offset
+		anim.play_action(&"land", facing)
+		return
+	anim.sprite.position = data.sprite_offset + Vector2(0, -sin(k * PI) * data.jump_height)
 
 
 func _physics_process(delta: float) -> void:
 	if health.is_dead:
 		return
 	var stunned := status.is_stunned()
+	if not stunned:
+		_update_jump(delta)
 	var input := Vector2.ZERO
 	if not stunned:
 		input = Input.get_vector(GameInput.MOVE_LEFT, GameInput.MOVE_RIGHT, GameInput.MOVE_UP, GameInput.MOVE_DOWN)

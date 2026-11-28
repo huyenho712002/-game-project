@@ -57,7 +57,7 @@ func _physics_process(_delta: float) -> void:
 func _build_info(hurtbox: HurtboxComponent) -> DamageInfo:
 	var info := DamageInfo.new()
 	info.amount = damage
-	info.source = source
+	info.source = source if is_instance_valid(source) else null  # người ra đòn có thể đã chết khi đạn còn bay
 	info.knockback = knockback
 	info.statuses = statuses
 	info.element = element

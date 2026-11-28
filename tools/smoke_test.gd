@@ -120,7 +120,11 @@ func _drive_bot() -> void:
 		player.hurtbox.grant_invincibility(1.0)
 	var angle := _elapsed * 1.3
 	var move := Vector2(cos(angle), sin(angle))
+	if get_tree().get_nodes_in_group(Groups.ENEMY).is_empty():
+		move = Vector2(1.0, sin(angle) * 0.5)  # màn cuộn ngang: không có quái → đi tiếp sang phải
 	_press_toward(move)
+	if fmod(_elapsed, 3.0) < 0.05:
+		Input.action_press(GameInput.JUMP)
 	# Chế độ headless không có chuột -> gọi thẳng SkillCaster, ngắm quái gần nhất.
 	var target := _nearest_enemy(player.global_position)
 	if target:
@@ -140,7 +144,7 @@ func _press_toward(v: Vector2) -> void:
 
 
 func _release_all() -> void:
-	for action: StringName in [GameInput.MOVE_LEFT, GameInput.MOVE_RIGHT, GameInput.MOVE_UP, GameInput.MOVE_DOWN, GameInput.DASH]:
+	for action: StringName in [GameInput.MOVE_LEFT, GameInput.MOVE_RIGHT, GameInput.MOVE_UP, GameInput.MOVE_DOWN, GameInput.DASH, GameInput.JUMP]:
 		Input.action_release(action)
 
 
