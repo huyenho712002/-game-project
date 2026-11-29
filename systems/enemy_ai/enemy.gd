@@ -82,6 +82,7 @@ func _apply_data() -> void:
 	sprite.position = data.sprite_offset
 	sprite.scale = Vector2.ONE * data.sprite_scale
 	sprite.self_modulate = data.tint
+	sprite.material = Player.OUTLINE_MATERIAL
 	shadow.scale = Vector2.ONE * data.shadow_scale
 
 	# Shape tạo mới cho từng con — không sửa shape dùng chung của scene.

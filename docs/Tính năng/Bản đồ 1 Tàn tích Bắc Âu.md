@@ -31,13 +31,16 @@ Bản đồ đầu tiên dùng art thật ngoài `D:\Project Game` (hình nền,
 - Chiến binh Bắc Âu: máu 120, tốc 92, công 10, giáp 1 — mang Rìu Viking (+6 công)
 - Draugr: máu 40, chạm 9 · Thủ lĩnh Draugr: máu 240, chạm 16, luôn rơi đồ · Jötunn Băng: máu 1100, giáp 3
 - Kiếm Rune +9 công +8% chí mạng · Khiên tròn +3 giáp +25 máu · Đá Rune Băng +25% sát thương chí mạng
-- Vùng đi được: `walk_area = Rect2i(100, 345, 760, 160)` trong ảnh 960×540
+- Vùng đi được: `walk_area = Rect2i(20, 330, 3800, 175)` (dải đường dài 4 màn hình; mép dưới chừa chỗ thanh kỹ năng)
 
 ## Art (gói `D:\Project Game\game_assets.zip`)
 - Nhập / cập nhật: `Godot --headless --path . -s res://tools/art_import/import_game_assets.gd -- "D:/Project Game/game_assets.zip"` rồi `--import`.
   Tải bản zip mới → chạy lại là xong (ghi đè ảnh cùng tên), không sửa code.
 - Nhân vật + quái: animation thật 8 hướng (idle, run/walk, attack, hurt, death), ô 192px, **giữ nguyên pixel**. Jötunn phóng ×2 (`sprite_scale = 2`).
-- Nền: 5 lớp pixel art (2×2 điểm ảnh / pixel), scene game `assets/maps/norse_ruins/norse_ruins.tscn` thêm đèn (lò lửa, rune, hồ băng), vignette, tuyết.
+- Nền: 5 lớp, **ép đúng lưới pixel 2×2 + 32 màu** (`tools/art_import/pixel_grid.gd`; import zip tự làm, chạy tay: `-s res://tools/art_import/pixelate_backdrop.gd -- assets/maps/norse_ruins 32`). Tiền cảnh (rễ cây) chỉ ở đầu + cuối màn.
+- Nhân vật + quái: **viền đen 1 pixel + ánh trăng hắt mép** (`assets/shaders/character_outline.gdshader`) → tách khỏi nền; animation 8 hướng giữ nguyên.
+- Giới hạn của art hiện tại (không sửa được bằng code): các khung trong cùng animation vẽ không khớp nhau (mũ/rìu đổi giữa khung), idle/hurt chỉ 2 khung → cần art vẽ từ 1 dáng gốc.
+- Nền gốc: scene game `assets/maps/norse_ruins/norse_ruins.tscn` thêm đèn (lò lửa, rune, hồ băng), vignette, tuyết.
 - Vật trang trí (`assets/props/norse/`): thông tuyết, cột đổ, cờ chiến, đuốc lửa/đuốc băng (có đèn, `lit/`), thùng gỗ, cây chết, cây phát sáng — đặt trong `data/arenas/norse_ruins.tres › props`, xếp trước/sau nhân vật theo y.
 - Icon 48px: rìu, kiếm rune, khiên, đá rune, mũ sừng, bùa Mjölnir **đang dùng**; bình máu/mana, vàng, chìa sắt, cuộn giấy cổ, thịt nướng, rương báu **chưa dùng** (chưa có túi đồ tiêu hao / tiền / rương).
 
