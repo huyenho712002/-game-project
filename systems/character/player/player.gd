@@ -6,6 +6,9 @@ extends CharacterBody2D
 
 @export var data: CharacterData
 
+## Viền đen 1 pixel + ánh viền — tách nhân vật khỏi nền.
+const OUTLINE_MATERIAL := preload("res://assets/shaders/character_outline.tres")
+
 @onready var stats: StatsComponent = $StatsComponent
 @onready var health: HealthComponent = $HealthComponent
 @onready var status: StatusComponent = $StatusComponent
@@ -37,12 +40,14 @@ func _ready() -> void:
 	anim.sprite.sprite_frames = data.sprite_frames
 	anim.sprite.position = data.sprite_offset
 	anim.sprite.scale = Vector2.ONE * data.sprite_scale
+	anim.sprite.material = OUTLINE_MATERIAL
 	caster.cast_offset = data.cast_offset
 	var hurt_rect := RectangleShape2D.new()
 	hurt_rect.size = data.hurtbox_size
 	var hurt_shape := hurtbox.get_node(^"CollisionShape2D") as CollisionShape2D
 	hurt_shape.shape = hurt_rect
 	hurt_shape.position = Vector2(0, -data.hurtbox_size.y / 2.0)
+	shadow.scale *= data.sprite_scale
 	_shadow_base = shadow.scale
 	hurtbox.invincibility_time = data.invincibility_time
 	stats.setup(data.base_stats)

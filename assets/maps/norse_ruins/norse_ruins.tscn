@@ -132,15 +132,18 @@ position = Vector2(-120, 0)
 
 texture = ExtResource("foreground")
 centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 600, 540)
 
 [node name="ForegroundEnd" type="Sprite2D" parent="."]
 z_index = 50
 material = SubResource("mat_foreground")
-position = Vector2(2760, 0)
+position = Vector2(3360, 0)
 
 texture = ExtResource("foreground")
 centered = false
-flip_h = true
+region_enabled = true
+region_rect = Rect2(600, 0, 600, 540)
 
 [node name="Sparks" type="CPUParticles2D" parent="."]
 z_index = 40

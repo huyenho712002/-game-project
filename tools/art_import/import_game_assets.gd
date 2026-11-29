@@ -5,7 +5,7 @@ extends SceneTree
 ##   Godot --headless --path . --import
 ##
 ## Gói zip               →  project
-##   backgrounds/<map>/    →  assets/maps/<map>/            (ảnh lớp + shader; scene <map>.tscn của game giữ nguyên)
+##   backgrounds/<map>/    →  assets/maps/<map>/            (ảnh lớp ép về lưới pixel 2×2 + 32 màu; scene <map>.tscn của game giữ nguyên)
 ##   characters/<tên>/     →  assets/sprites/characters/<tên>/
 ##   monsters/<tên>/       →  assets/sprites/enemies/<tên>/  (animation walk_* đổi tên thành run_* cho AnimationComponent)
 ##   items/*.png           →  assets/sprites/items/norse/    (icon 48×48)
@@ -43,6 +43,8 @@ func _initialize() -> void:
 			data = _rewrite(data.get_string_from_utf8(), path.trim_prefix(ROOT)).to_utf8_buffer()
 		elif path.ends_with(".png") and (path.contains("/monsters/") or path.contains("/characters/")):
 			data = _clean_fringe(data)
+		elif path.ends_with(".png") and path.contains("/backgrounds/") and not path.contains("_glow"):
+			data = _pixel_grid(data)
 		DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(target.get_base_dir()))
 		var f := FileAccess.open(ProjectSettings.globalize_path(target), FileAccess.WRITE)
 		f.store_buffer(data)
@@ -80,6 +82,14 @@ func _target(rel: String) -> String:
 
 
 ## Xoá pixel viền còn sót màu nền tách (hồng magenta / xanh lá) ở mép hình — chấm lấm tấm quanh nhân vật.
+## Tranh nền vẽ mềm → đúng lưới pixel 2×2 + 32 màu (PixelGrid), cùng cỡ pixel với nhân vật phóng ×2.
+func _pixel_grid(png: PackedByteArray) -> PackedByteArray:
+	var img := Image.new()
+	if img.load_png_from_buffer(png) != OK:
+		return png
+	return PixelGrid.snap(img, 2, 32).save_png_to_buffer()
+
+
 func _clean_fringe(png: PackedByteArray) -> PackedByteArray:
 	var img := Image.new()
 	if img.load_png_from_buffer(png) != OK:

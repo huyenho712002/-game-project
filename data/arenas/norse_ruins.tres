@@ -42,7 +42,7 @@ position = Vector2(300, 522)
 [sub_resource type="Resource" id="deco_4"]
 script = ExtResource("pp")
 scene = ExtResource("p_btorch")
-position = Vector2(60, 506)
+position = Vector2(110, 334)
 
 [sub_resource type="Resource" id="deco_5"]
 script = ExtResource("pp")
@@ -52,12 +52,12 @@ position = Vector2(780, 340)
 [sub_resource type="Resource" id="deco_6"]
 script = ExtResource("pp")
 scene = ExtResource("p_barrel")
-position = Vector2(900, 470)
+position = Vector2(880, 340)
 
 [sub_resource type="Resource" id="deco_7"]
 script = ExtResource("pp")
 scene = ExtResource("p_barrel")
-position = Vector2(925, 488)
+position = Vector2(925, 346)
 
 [sub_resource type="Resource" id="deco_8"]
 script = ExtResource("pp")
@@ -72,7 +72,7 @@ position = Vector2(1260, 336)
 [sub_resource type="Resource" id="deco_10"]
 script = ExtResource("pp")
 scene = ExtResource("p_deadtree")
-position = Vector2(1180, 535)
+position = Vector2(1180, 332)
 
 [sub_resource type="Resource" id="deco_11"]
 script = ExtResource("pp")
@@ -87,7 +87,7 @@ position = Vector2(1650, 342)
 [sub_resource type="Resource" id="deco_13"]
 script = ExtResource("pp")
 scene = ExtResource("p_btorch")
-position = Vector2(1560, 508)
+position = Vector2(1560, 334)
 
 [sub_resource type="Resource" id="deco_14"]
 script = ExtResource("pp")
@@ -107,7 +107,7 @@ position = Vector2(2240, 336)
 [sub_resource type="Resource" id="deco_17"]
 script = ExtResource("pp")
 scene = ExtResource("p_barrel")
-position = Vector2(2300, 500)
+position = Vector2(2300, 344)
 
 [sub_resource type="Resource" id="deco_18"]
 script = ExtResource("pp")
@@ -122,7 +122,7 @@ position = Vector2(2620, 340)
 [sub_resource type="Resource" id="deco_20"]
 script = ExtResource("pp")
 scene = ExtResource("p_deadtree")
-position = Vector2(2760, 535)
+position = Vector2(2760, 332)
 
 [sub_resource type="Resource" id="deco_21"]
 script = ExtResource("pp")
@@ -132,7 +132,7 @@ position = Vector2(2882, 338)
 [sub_resource type="Resource" id="deco_22"]
 script = ExtResource("pp")
 scene = ExtResource("p_btorch")
-position = Vector2(2990, 508)
+position = Vector2(2990, 334)
 
 [sub_resource type="Resource" id="deco_23"]
 script = ExtResource("pp")
@@ -162,7 +162,7 @@ position = Vector2(3820, 360)
 [sub_resource type="Resource" id="deco_28"]
 script = ExtResource("pp")
 scene = ExtResource("p_chest")
-position = Vector2(3700, 470)
+position = Vector2(3700, 338)
 
 [sub_resource type="Resource" id="w1_draugr"]
 script = ExtResource("3")
@@ -226,7 +226,7 @@ scenery_tint = Color(0.6, 0.64, 0.84, 1)
 backdrop_scene = ExtResource("backdrop")
 props = Array[ExtResource("pp")]([SubResource("deco_0"), SubResource("deco_1"), SubResource("deco_2"), SubResource("deco_3"), SubResource("deco_4"), SubResource("deco_5"), SubResource("deco_6"), SubResource("deco_7"), SubResource("deco_8"), SubResource("deco_9"), SubResource("deco_10"), SubResource("deco_11"), SubResource("deco_12"), SubResource("deco_13"), SubResource("deco_14"), SubResource("deco_15"), SubResource("deco_16"), SubResource("deco_17"), SubResource("deco_18"), SubResource("deco_19"), SubResource("deco_20"), SubResource("deco_21"), SubResource("deco_22"), SubResource("deco_23"), SubResource("deco_24"), SubResource("deco_25"), SubResource("deco_26"), SubResource("deco_27"), SubResource("deco_28")])
 waves = Array[ExtResource("2")]([SubResource("wave_1"), SubResource("wave_2"), SubResource("wave_3"), SubResource("wave_4")])
-walk_area = Rect2i(20, 330, 3800, 200)
+walk_area = Rect2i(20, 330, 3800, 175)
 scroll_stage = true
 encounter_x = PackedFloat32Array(480, 1440, 2400, 3360)
 depth_scale_far = 1.0
